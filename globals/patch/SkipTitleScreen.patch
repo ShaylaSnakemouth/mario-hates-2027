@@ -1,0 +1,4 @@
+@Function 0000F750
+{
+    LI        A0, 0E
+}
