@@ -1,0 +1,160 @@
+@ $Script_8024FD70
+{
+	Call  DisablePlayerInput    ( .True )
+	Thread
+		Wait  5`
+		Call  SetMusicTrack ( 00000000 .Song:MailCall 00000000 00000008 )
+	EndThread
+	Call  InterpPlayerYaw   (  90`  0` )
+	Call  SetPlayerPos  (  -50`  30`  -80` )
+	Call  SetNpcPos     ( 00000001  220`  30`  -80` )
+	Call  SetNpcPos     ( 00000000  720`  220`  -150` )
+	Call  SetNpcYaw     ( 00000000  270` )
+	Call  EnableGroup   ( ~Model:g94 .False )
+	Call  EnableGroup   ( ~Model:g100 .True )
+	Call  UseSettingsFrom   ( .Cam:Default  550`  0`  20` )
+	Call  SetPanTarget  ( .Cam:Default  550`  0`  20` )
+	Call  SetCamDistance    ( .Cam:Default  550` )
+	Call  SetCamPitch   ( .Cam:Default *Fixed[15.0] *Fixed[-14.0] )
+	Call  SetCamSpeed   ( .Cam:Default *Fixed[90.0] )
+	Call  PanToTarget   ( .Cam:Default 00000000 00000001 )
+	Wait  1`
+	Call  SetCamDistance    ( .Cam:Default  450` )
+	Call  SetCamSpeed   ( .Cam:Default *Fixed[0.7] )
+	Call  PanToTarget   ( .Cam:Default 00000000 00000001 )
+	Thread
+		Wait  10`
+		Call  MakeLerp  ( 00000000 00000046 0000003C .Easing:Linear )
+		Loop
+			Call  UpdateLerp ( )
+			Call  TranslateGroup    ( ~Model:g108 *Var0 00000000 00000000 )
+			SetF  *Var2  00000000
+			SubF  *Var2  *Var0
+			Call  TranslateGroup    ( ~Model:g106 *Var2 00000000 00000000 )
+			If  *Var1  ==  00000000
+				BreakLoop
+			EndIf
+			Wait  1`
+		EndLoop
+	EndThread
+	Thread
+		Wait  30`
+		Call  MakeLerp  ( 00000000 00000032 00000028 .Easing:Linear )
+		Loop
+			Call  UpdateLerp ( )
+			Call  TranslateGroup    ( ~Model:g109 *Var0 00000000 00000000 )
+			SetF  *Var2  00000000
+			SubF  *Var2  *Var0
+			Call  TranslateGroup    ( ~Model:g107 *Var2 00000000 00000000 )
+			If  *Var1  ==  00000000
+				BreakLoop
+			EndIf
+			Wait  1`
+		EndLoop
+	EndThread
+	Thread
+		Wait  50`
+		Call  MakeLerp  ( 00000000 00000032 00000028 .Easing:Linear )
+		Loop
+			Call  UpdateLerp ( )
+			Call  TranslateGroup    ( ~Model:g105 *Var0 00000000 00000000 )
+			Call  TranslateGroup    ( ~Model:g102 *Var0 00000000 00000000 )
+			SetF  *Var2  00000000
+			SubF  *Var2  *Var0
+			Call  TranslateGroup    ( ~Model:g103 *Var2 00000000 00000000 )
+			Call  TranslateGroup    ( ~Model:g104 *Var2 00000000 00000000 )
+			Call  TranslateGroup    ( ~Model:g101 *Var2 00000000 00000000 )
+			If  *Var1  ==  00000000
+				BreakLoop
+			EndIf
+			Wait  1`
+		EndLoop
+	EndThread
+	Wait  500` % REMEMBER TO UNCOMMENT
+    Wait 15`
+    Call GetNpcPos ( 00000001 *Var0 *Var1 *Var2 )
+    Call SetPlayerPos ( *Var0 *Var1 *Var2 )
+    Call SetNpcPos ( 00000001 0 -1000` 0 )
+    Call  PlaySoundAtPlayer     ( .Sound:EmoteQuestion 00000000 )
+    Wait 25`
+	Exec  $Script_8024FCE4
+	Wait  45`
+    Call SetPlayerSpeed ( *Fixed[4.0] )
+    Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_1 0` )
+    Call SetPlayerAnimation ( 00010028 )
+    Wait 25`
+    Call PlayerMoveTo ( 430` -165` 0` )
+    Wait 5`
+    Call  PlaySoundAtPlayer     ( .Sound:SouncCheckMailbox 00000000 )
+    Thread
+        Call  TranslateModel    ( ~Model:o222 00000001 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o223 00000001 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o224 00000001 00000000 00000000 )
+        Wait  1`
+        Call  TranslateModel    ( ~Model:o222 FFFFFFFE 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o223 FFFFFFFE 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o224 FFFFFFFE 00000000 00000000 )
+        Wait  1`
+        Call  TranslateModel    ( ~Model:o222 00000001 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o223 00000001 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o224 00000001 00000000 00000000 )
+        Wait  1`
+        Call  TranslateModel    ( ~Model:o222 FFFFFFFE 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o223 FFFFFFFE 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o224 FFFFFFFE 00000000 00000000 )
+        Wait  1`
+        Call  TranslateModel    ( ~Model:o222 00000000 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o223 00000000 00000000 00000000 )
+        Call  TranslateModel    ( ~Model:o224 00000000 00000000 00000000 )
+    EndThread
+    Wait 15`
+    Call  ShowEmote     ( 00000000 .Emote:Ellipsis  0`  60` .False  0` 0` 0` 0` )
+    Wait 75`
+    Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_2 0` )
+    Call SetPlayerAnimation ( 0001002A )
+    Wait 25`
+    Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_3 0` )
+    Call SetPlayerAnimation ( 0001002A )
+    Wait 30`
+    Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_4 0` )
+    Call SetPlayerAnimation ( 00010028 )
+	Wait  40`
+	
+	Call  ClearAmbientSounds    ( 000000FA )
+	Call  GotoMapSpecial    ( $ASCII_80253008 00000003 00000007 ) % osr_00
+	Wait  15`
+	Call  ClearAmbientSounds    ( 000000FA )
+	Wait  100`
+	Return
+	End
+}
+
+@ $Script_8024FB88
+{
+    Call  ShowEmote     ( 00000000 .Emote:Question  -45`  39` .False  0` 0` 0` 0` )
+    Call  PlaySoundAtCollider   ( ~Collider:o246 .Sound:BasicDoorOpen 00000000 )
+    Call  MakeLerp  ( 00000000 00000050 0000000E .Easing:QuadraticOut )
+    Loop
+    	Call  UpdateLerp ( )
+    	Call  RotateGroup   ( ~Model:g14 *Var0 00000000 00000001 00000000 )
+    	Wait  1`
+    	If  *Var1  ==  00000000
+    		BreakLoop
+    	EndIf
+    EndLoop
+    
+    Wait 45`
+
+    Call  MakeLerp  ( 00000050 00000000 00000008 .Easing:QuadraticOut )
+    Loop
+    	Call  UpdateLerp ( )
+    	Call  RotateGroup   ( ~Model:g14 *Var0 00000000 00000001 00000000 )
+    	Wait  1`
+    	If  *Var1  ==  00000000
+    		BreakLoop
+    	EndIf
+    EndLoop
+    Call  PlaySoundAtCollider   ( ~Collider:o246 .Sound:BasicDoorClose 00000000 )
+    Return
+    End
+}
