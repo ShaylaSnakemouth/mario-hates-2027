@@ -1,6 +1,8 @@
 @ $Script_8024FD70
 {
 	Call  DisablePlayerInput    ( .True )
+	Exec $Script_DinoFoot_Handler
+	Call EnableModel ( ~Model:Dino_Imprint .False )
 	Thread
 		Wait  5`
 		Call  SetMusicTrack ( 00000000 .Song:MailCall 00000000 00000008 )
@@ -117,12 +119,24 @@
     Call SetPlayerAnimation ( 0001002A )
     Wait 30`
     Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_4 0` )
+	Call InterpPlayerYaw ( 127` 0` )
     Call SetPlayerAnimation ( 00010028 )
 	Wait  40`
+
+	%
+	% DINO STOMP ANIM
+	%
+	Thread
+		Wait 8`
+    	Call SetPlayerAnimation ( 0001002B )
+	EndThread
+	Exec $Script_DinoFootRotate
+	ExecWait $Script_DinoFootMove
+
+	%
+	% DINO STOMP ANIM
+	%
 	
-	Call  ClearAmbientSounds    ( 000000FA )
-	Call  GotoMapSpecial    ( $ASCII_80253008 00000003 00000007 ) % osr_00
-	Wait  15`
 	Call  ClearAmbientSounds    ( 000000FA )
 	Wait  100`
 	Return
@@ -157,4 +171,113 @@
     Call  PlaySoundAtCollider   ( ~Collider:o246 .Sound:BasicDoorClose 00000000 )
     Return
     End
+}
+
+#new:Script $Script_DinoFootMove
+{
+	Call  MakeLerp  ( 400` 0` 25` .Easing:QuadraticOut )
+	Loop
+		Set *MapVar[0] *Var0
+		Set *MapVar[1] *Var0
+		Call  UpdateLerp ( )
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+
+	Wait 45`
+	Wait 15`
+
+	Call  MakeLerp  ( 0` -400` 40` .Easing:QuadraticIn )
+	Loop
+		Set *MapVar[0] *Var0
+		Mul *Var0 -1`
+		Set *MapVar[1] *Var0
+		Call  UpdateLerp ( )
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+	Return
+	End
+}
+
+#new:Script $Script_DinoFootRotate
+{
+	Call  MakeLerp  ( -25` 0` 25` .Easing:Linear )
+	Loop
+		Call  UpdateLerp ( )
+		Set *MapVar[2] *Var0
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+	Call DisablePlayerPhysics ( .True )
+	
+	Call GetPlayerPos ( *MapVar[4] *MapVar[5] *MapVar[6] )
+	Call SetPlayerPos ( *MapVar[4] -1000` *MapVar[6] )
+	
+	Call PlaySoundAtPlayer ( 00002129 00000000 )
+	Call PlayEffect ( ~FX:ShockWave:Clouds ~Vec3D:Pos_SandVFX 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+	Call EnableModel ( ~Model:Dino_Imprint .True )
+	Thread
+		Call ShakeCam ( .Cam:Default 1 25` *Fixed[1.0] )
+		Wait 45`
+		Exec $Script_MarioFallFromFoot
+	EndThread
+	Wait 45`
+	Wait 15`
+
+	Call  MakeLerp  ( 0` 25` 25` .Easing:QuadraticIn )
+	Loop
+		Call  UpdateLerp ( )
+		Set *MapVar[2] *Var0
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+	Return
+	End
+}
+
+#new:Script $Script_DinoFoot_Handler
+{
+	Set *MapVar[0] 400`
+	Loop 
+		Call TranslateGroup ( ~Model:DinoFoot_Group *MapVar[0] *MapVar[1] 0` )
+		Call RotateGroup ( ~Model:DinoFoot_Group *MapVar[2] 1` 0` 1` )
+		Wait 1`
+	EndLoop
+	Return
+	End
+}
+
+#new:Script $Script_MarioFallFromFoot
+{
+	Wait 5`
+	Sub *MapVar[4] 15`
+	Add *MapVar[5] 10`
+	Sub *MapVar[6] 30`
+	Call SetPlayerPos ( *MapVar[4] *MapVar[5] *MapVar[6] )
+	Call  HidePlayerShadow  ( .True )
+	Call  802D286C  ( 00002800 )
+	Call  802D2520  ( 00010002 00000005 00000005 00000001 00000001 00000000 )
+	Wait  100`
+	Call  802D2520  ( 00010002 00000000 00000000 00000000 00000000 00000000 )
+	Sub *MapVar[5] 10`
+	Call SetPlayerPos ( *MapVar[4] *MapVar[5] *MapVar[6] )
+	Call  HidePlayerShadow  ( .False )
+	Call  SetPlayerAnimation    ( .PlayerAnim:BeforeJump )
+	Wait  10`
+	Call  SetPlayerAnimation    ( .PlayerAnim:MidairStill
+	Call  GetPlayerPos      ( *Var0 *Var1 *Var2 )
+	Call  SetPlayerJumpscale    ( *Fixed[1.0] )
+	Call  PlayerJump        ( *Var0 *Var1 *Var2  10` )
+	Call  SetPlayerAnimation    ( 00010002 )
+	Return
+	End
 }
