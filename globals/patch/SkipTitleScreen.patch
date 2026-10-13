@@ -1,4 +1,25 @@
+% after logos, go to file select instead of intro
 @Function 0000F750
 {
     LI        A0, 0E
+}
+
+
+% disable the "Cancel" button
+
+% 001662A0 --> 80245A40
+% $Function_filemenu_main_handle_input[4CC]
+@Hook 0016676C
+{
+    % if we want to play a custom sound effect on cancel, that could would go here
+    
+    J 802468E8 % at the point where cancel (by menu option) is normally handled, jump to offset EA8 instead
+}
+
+
+% 001662A0 --> 80245A40
+% $Function_filemenu_main_handle_input[F20]
+@Hook 001671C0
+{
+    J 80246B10 % at the point where cancel (by B press) is normally handled, jump to the end of the func instead
 }
