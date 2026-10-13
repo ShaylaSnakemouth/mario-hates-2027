@@ -1,25 +1,49 @@
-% after logos, go to file select instead of intro
-@Function 0000F750
-{
-    LI        A0, 0E
-}
-
-
-% disable the "Cancel" button
+% disable the "Cancel" button on the file select menu
 
 % 001662A0 --> 80245A40
 % $Function_filemenu_main_handle_input[4CC]
 @Hook 0016676C
 {
-    % if we want to play a custom sound effect on cancel, that could would go here
-    
-    J 802468E8 % at the point where cancel (by menu option) is normally handled, jump to offset EA8 instead
-}
+    % if we want to play a custom sound effect on cancel, that would go here
 
+    J 802468E8 % at the point where cancel (by menu option) is normally handled, jump to offset EA8 instead
+    NOP
+}
 
 % 001662A0 --> 80245A40
 % $Function_filemenu_main_handle_input[F20]
 @Hook 001671C0
 {
     J 80246B10 % at the point where cancel (by B press) is normally handled, jump to the end of the func instead
+    NOP
+}
+
+% 000121F0 --> 80036DF0
+% $Function_state_init_title_screen
+@Function 80036DF0
+{
+    % remove call to game_mode_set_fpDrawAuxUI
+    [25C] NOP
+    [260] NOP
+
+    % remove call to bgm_set_song(SONG_MAIN_THEME)
+    [294] NOP
+    [298] NOP
+}
+
+% 000124B4 --> 800370B4
+% $Function_state_step_title_screen
+@Function 800370B4
+{
+    % speed up the bg fade in (from 6 to 48)
+    [110] LI        A0, 48`
+    
+    % skip title screen regardless of button inputs
+    [188] J 800370B4[1DC]
+    [18C] NOP
+
+    % remove call to sfx_play_sound(SOUND_FILE_MENU_IN)
+    [1FC] NOP
+    [200] NOP
+
 }
