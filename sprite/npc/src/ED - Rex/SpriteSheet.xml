@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SpriteSheet maxComponents="1" paletteGroups="1">
+	<PaletteList>
+		<Palette id="0" src="palette_00.png"/>
+	</PaletteList>
+	<RasterList>
+		<Raster id="0" palette="0" src="raster_00.png"/>
+		<Raster id="1" palette="0" src="raster_01.png"/>
+		<Raster id="2" palette="0" src="raster_02.png"/>
+		<Raster id="3" palette="0" src="raster_03.png"/>
+	</RasterList>
+	<AnimationList>
+		<Animation name="Still">
+			<Component xyz="0,0,0">
+				<Command val="1000"/>
+				<Command val="2"/>
+				<Command val="2000"/>
+			</Component>
+		</Animation>
+		<Animation name="Idle">
+			<Component xyz="0,0,0">
+				<Command val="1000"/>
+				<Command val="10"/>
+				<Command val="1001"/>
+				<Command val="10"/>
+				<Command val="2000"/>
+			</Component>
+		</Animation>
+		<Animation name="Walking">
+			<Component xyz="0,0,0">
+				<Command val="1000"/>
+				<Command val="6"/>
+				<Command val="1002"/>
+				<Command val="6"/>
+				<Command val="1003"/>
+				<Command val="6"/>
+				<Command val="1002"/>
+				<Command val="6"/>
+				<Command val="2000"/>
+			</Component>
+		</Animation>
+		<Animation name="Running">
+			<Component xyz="0,0,0">
+				<Command val="1000"/>
+				<Command val="2"/>
+				<Command val="1002"/>
+				<Command val="2"/>
+				<Command val="1003"/>
+				<Command val="3"/>
+				<Command val="1002"/>
+				<Command val="3"/>
+				<Command val="2000"/>
+			</Component>
+		</Animation>
+		<Animation name="Hurt">
+			<Component xyz="0,0,0">
+			</Component>
+		</Animation>
+	</AnimationList>
+</SpriteSheet>
