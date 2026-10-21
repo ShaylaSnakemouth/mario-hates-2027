@@ -1,6 +1,6 @@
 #new:FormationTable $FormationTable_NYE {
     "2027Boss" 00000004 $Formation_00 $Stage_Nye00 00000000
-    "Rex" 00000004 $Formation_01 $Stage_Nye00 00000000
+    "Rex" 00000001 $Formation_01 $Stage_Nye00 00000000
 	00000000 00000000 00000000 00000000 00000000
 }
 
@@ -186,7 +186,7 @@
 }
 
 #new:PartsTable $PartsTable_Rex {
-    00800000 01000000 F04000FF $IdleAnimations_Two $DefenseTable_Two 00000000 00000000 00F00000 00000000 
+    00800000 01000000 F04000FF $IdleAnimations_Rex $DefenseTable_Rex 00000000 00000000 00F00000 00000000 
 }
 
 #new:PartsTable $PartsTable_Two {

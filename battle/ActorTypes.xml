@@ -216,4 +216,5 @@
 	<ActorType desc="Two" id="D4" name="00290083" tattle="001C0096" sfxIncrement="30,30"/>
 	<ActorType desc="Zero" id="D5" name="00290084" tattle="001C0097" sfxIncrement="30,30"/>
 	<ActorType desc="Seven" id="D6" name="00290085" tattle="001C0098" sfxIncrement="30,30"/>
+	<ActorType desc="Rex" id="D7" name="00290086" tattle="001C0099" sfxIncrement="30,30"/>
 </ActorTypes>

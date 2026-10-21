@@ -37,3 +37,15 @@
 	hits you five times at different[BR]
 	speeds.[Wait][End]
 }
+
+#message:1C:099
+{
+	[Style Right]
+	This is a Rex. It kind of resembles[BR]
+	a Yoshi.[BR]
+	[Wait][Next]
+	It has 22 HP, and 0 DEF.[BR]
+	[Wait][Next]
+	It shrinks every time you[BR]
+	jump on it![Wait][End]
+}
