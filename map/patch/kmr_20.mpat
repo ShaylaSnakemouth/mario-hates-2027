@@ -136,7 +136,7 @@
 	% DINO STOMP ANIM
 	%
 
-	Wait 115`
+	Wait 85`
 
 	Call DisablePlayerPhysics ( .False )
 	Call ResetCam ( .Cam:Default *Fixed[2.0] )
