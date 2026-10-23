@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="kmr_20" author="unnamed" background="kmr_bg" textures="kmr_tex">
 	<Editor>
-		<Camera pos="573.158508,117.271454,103.338669" pitch="21.160019" yaw="331.239777"/>
-		<Camera pos="479.922058,65536.000000,-96.496681"/>
-		<Camera pos="65536.000000,-139.824234,-72.496185"/>
+		<Camera pos="797.167358,194.511215,-172.883301" pitch="31.639996" yaw="295.919952"/>
+		<Camera pos="585.033813,65536.000000,-221.088882"/>
+		<Camera pos="65536.000000,12.198353,-721.193787"/>
 		<Camera pos="512.714661,-5.685539,65536.000000"/>
 	</Editor>
 	<ModelTree>
-		<Node name="Root" id="117">
+		<Node name="Root" id="12F">
 			<Node name="g1" id="10E">
 				<Node name="g19" id="6C">
 					<Node name="g97" id="1">
@@ -355,10 +355,34 @@
 				<Node name="DinoLeg" id="114"/>
 			</Node>
 			<Node name="Dino_Imprint" id="116"/>
+			<Node name="o368" id="117"/>
+			<Node name="o368" id="118"/>
+			<Node name="Split Model" id="119"/>
+			<Node name="Planar GridModel" id="11A"/>
+			<Node name="o352" id="11B"/>
+			<Node name="o349" id="11C"/>
+			<Node name="o367" id="11D"/>
+			<Node name="o368" id="11E"/>
+			<Node name="o369" id="11F"/>
+			<Node name="DrawnModel" id="120"/>
+			<Node name="DrawnModel" id="121"/>
+			<Node name="DrawnModel" id="122"/>
+			<Node name="o363" id="123"/>
+			<Node name="o362" id="124"/>
+			<Node name="o337" id="125"/>
+			<Node name="o339" id="126"/>
+			<Node name="o338" id="127"/>
+			<Node name="o336" id="128"/>
+			<Node name="o345" id="129"/>
+			<Node name="o341" id="12A"/>
+			<Node name="o340" id="12B"/>
+			<Node name="o306" id="12C"/>
+			<Node name="CubeModel" id="12D"/>
+			<Node name="Split Model" id="12E"/>
 		</Node>
 	</ModelTree>
 	<ColliderTree>
-		<Node name="Root" id="2B">
+		<Node name="Root" id="33">
 			<Node name="g72" id="2A">
 				<Node name="g73" id="C">
 					<Node name="o307" id="0"/>
@@ -409,6 +433,14 @@
 					<Node name="o240" id="28"/>
 				</Node>
 			</Node>
+			<Node name="MeshCollider" id="2B"/>
+			<Node name="tree1" id="2C"/>
+			<Node name="HullCollider" id="2D"/>
+			<Node name="Split Collider" id="2E"/>
+			<Node name="Split Collider" id="2F"/>
+			<Node name="NewLZ_Coll" id="30"/>
+			<Node name="HullCollider" id="31"/>
+			<Node name="DrawnCollider" id="32"/>
 		</Node>
 	</ColliderTree>
 	<ZoneTree>
@@ -425,7 +457,7 @@
 		</Node>
 	</ZoneTree>
 	<MarkerTree>
-		<Node name="Root" id="22">
+		<Node name="Root" id="23">
 			<Node name="Entrances" id="4">
 				<Node name="Entry0" id="FFFFFFFF"/>
 				<Node name="Entry1" id="0"/>
@@ -464,6 +496,7 @@
 			<Node name="Pos_Intro_MarioWalkTo_4" id="1F"/>
 			<Node name="Pos_Intro_QuestionEmote" id="20"/>
 			<Node name="Pos_SandVFX" id="21"/>
+			<Node name="Entry5" id="22"/>
 		</Node>
 	</MarkerTree>
 	<LightSets>
@@ -474,9 +507,1716 @@
 	</LightSets>
 	<Models>
 		<Model ver="2" type="ROOT" lightset="1">
-			<MapObject name="Root" id="117" dumped="true" fileOffset="257A0"/>
-			<BoundingBox empty="false" min="-1176,-100,-619" max="902,306,619"/>
+			<MapObject name="Root" id="12F" dumped="true" fileOffset="257A0"/>
+			<BoundingBox empty="false" min="-1176,-600,-1029" max="1091,306,619"/>
 			<PropertyList>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Split Model" id="12E"/>
+			<ShapeMesh ver="3" texture="kmr_berosaidetif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="1009,0,-852" uv="3072,512"/>
+							<Vertex xyz="937,-20,-916" uv="4096,0"/>
+							<Vertex xyz="937,0,-916" uv="4096,512"/>
+							<Vertex xyz="1009,-20,-852" uv="3072,0"/>
+							<Vertex xyz="943,0,-773" uv="512,512"/>
+							<Vertex xyz="943,-20,-773" uv="512,0"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,1,0"/>
+							<Triangle ijk="4,3,0"/>
+							<Triangle ijk="5,3,4"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="CubeModel" id="12D"/>
+			<ShapeMesh ver="3" texture="kmr_green_etif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="937,0,-916" uv="13940,10960"/>
+							<Vertex xyz="871,0,-837" uv="12360,9640"/>
+							<Vertex xyz="1009,0,-852" uv="12660,12400"/>
+							<Vertex xyz="943,0,-773" uv="11080,11080"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="2,1,3"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o306" id="12C"/>
+			<ShapeMesh ver="3" texture="kmr_m_backtif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="685,12,-721" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="777,12,-824" uv="4096,256" rgba="8,152,8,255"/>
+							<Vertex xyz="777,95,-824" uv="4096,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="685,12,-721" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="777,95,-824" uv="4096,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="685,95,-721" uv="2048,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="685,12,-721" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="685,95,-721" uv="2048,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="612,95,-604" uv="0,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="685,12,-721" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="612,95,-604" uv="0,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="612,12,-604" uv="0,256" rgba="8,152,8,255"/>
+							<Vertex xyz="777,12,-824" uv="4096,256" rgba="8,152,8,255"/>
+							<Vertex xyz="685,12,-721" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="685,0,-721" uv="2048,0" rgba="57,232,13,255"/>
+							<Vertex xyz="777,12,-824" uv="4096,256" rgba="8,152,8,255"/>
+							<Vertex xyz="685,0,-721" uv="2048,0" rgba="57,232,13,255"/>
+							<Vertex xyz="777,0,-824" uv="4096,0" rgba="57,232,13,255"/>
+							<Vertex xyz="685,12,-721" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="612,12,-604" uv="0,256" rgba="8,152,8,255"/>
+							<Vertex xyz="612,0,-604" rgba="57,232,13,255"/>
+							<Vertex xyz="685,12,-721" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="612,0,-604" rgba="57,232,13,255"/>
+							<Vertex xyz="685,0,-721" uv="2048,0" rgba="57,232,13,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o340" id="12B"/>
+			<ShapeMesh ver="3" texture="kmr_reef_htif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="738,99,-809" uv="6827,119"/>
+							<Vertex xyz="744,152,-800" uv="6827,1024"/>
+							<Vertex xyz="686,152,-779" uv="5461,1024"/>
+							<Vertex xyz="738,99,-809" uv="6827,119"/>
+							<Vertex xyz="686,152,-779" uv="5461,1024"/>
+							<Vertex xyz="685,99,-789" uv="5461,119"/>
+							<Vertex xyz="685,99,-789" uv="5461,119"/>
+							<Vertex xyz="686,152,-779" uv="5461,1024"/>
+							<Vertex xyz="629,152,-789" uv="4201,1024"/>
+							<Vertex xyz="685,99,-789" uv="5461,119"/>
+							<Vertex xyz="629,152,-789" uv="4201,1024"/>
+							<Vertex xyz="628,127,-794" uv="4194,601"/>
+							<Vertex xyz="685,99,-789" uv="5461,119"/>
+							<Vertex xyz="628,127,-794" uv="4194,601"/>
+							<Vertex xyz="675,99,-791" uv="5235,119"/>
+							<Vertex xyz="744,152,-800" uv="1365,1024"/>
+							<Vertex xyz="738,205,-809" uv="1365,119"/>
+							<Vertex xyz="685,205,-789" uv="2731,119"/>
+							<Vertex xyz="744,152,-800" uv="1365,1024"/>
+							<Vertex xyz="685,205,-789" uv="2731,119"/>
+							<Vertex xyz="686,152,-779" uv="2731,1024"/>
+							<Vertex xyz="686,152,-779" uv="2731,1024"/>
+							<Vertex xyz="685,205,-789" uv="2731,119"/>
+							<Vertex xyz="682,205,-790" uv="2797,119"/>
+							<Vertex xyz="686,152,-779" uv="2731,1024"/>
+							<Vertex xyz="682,205,-790" uv="2797,119"/>
+							<Vertex xyz="635,169,-791" uv="3851,736"/>
+							<Vertex xyz="686,152,-779" uv="2731,1024"/>
+							<Vertex xyz="635,169,-791" uv="3851,736"/>
+							<Vertex xyz="629,152,-789" uv="3991,1024"/>
+							<Vertex xyz="780,152,-843" uv="8065,1024"/>
+							<Vertex xyz="744,152,-800" uv="6827,1024"/>
+							<Vertex xyz="738,99,-809" uv="6827,119"/>
+							<Vertex xyz="780,152,-843" uv="8065,1024"/>
+							<Vertex xyz="738,99,-809" uv="6827,119"/>
+							<Vertex xyz="740,99,-811" uv="6893,119"/>
+							<Vertex xyz="780,152,-843" uv="8065,1024"/>
+							<Vertex xyz="740,99,-811" uv="6893,119"/>
+							<Vertex xyz="775,135,-842" uv="7958,731"/>
+							<Vertex xyz="778,176,-847" uv="73,608"/>
+							<Vertex xyz="745,205,-817" uv="1115,119"/>
+							<Vertex xyz="738,205,-809" uv="1365,119"/>
+							<Vertex xyz="778,176,-847" uv="73,608"/>
+							<Vertex xyz="738,205,-809" uv="1365,119"/>
+							<Vertex xyz="744,152,-800" uv="1365,1024"/>
+							<Vertex xyz="778,176,-847" uv="73,608"/>
+							<Vertex xyz="744,152,-800" uv="1365,1024"/>
+							<Vertex xyz="780,152,-843" uv="131,1024"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+							<Triangle ijk="36,37,38"/>
+							<Triangle ijk="39,40,41"/>
+							<Triangle ijk="42,43,44"/>
+							<Triangle ijk="45,46,47"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o341" id="12A"/>
+			<ShapeMesh ver="3" texture="kmr_reef_htif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="776,83,-942" uv="10923,119"/>
+							<Vertex xyz="786,136,-945" uv="10923,1024"/>
+							<Vertex xyz="786,136,-882" uv="9557,1024"/>
+							<Vertex xyz="776,83,-942" uv="10923,119"/>
+							<Vertex xyz="786,136,-882" uv="9557,1024"/>
+							<Vertex xyz="776,83,-885" uv="9557,119"/>
+							<Vertex xyz="776,83,-885" uv="9557,119"/>
+							<Vertex xyz="786,136,-882" uv="9557,1024"/>
+							<Vertex xyz="757,136,-833" uv="8300,1024"/>
+							<Vertex xyz="776,83,-885" uv="9557,119"/>
+							<Vertex xyz="757,136,-833" uv="8300,1024"/>
+							<Vertex xyz="752,113,-833" uv="8280,631"/>
+							<Vertex xyz="776,83,-885" uv="9557,119"/>
+							<Vertex xyz="752,113,-833" uv="8280,631"/>
+							<Vertex xyz="769,83,-874" uv="9279,119"/>
+							<Vertex xyz="786,136,-945" uv="13653,1024"/>
+							<Vertex xyz="776,189,-942" uv="13653,119"/>
+							<Vertex xyz="776,189,-885" uv="15019,119"/>
+							<Vertex xyz="786,136,-945" uv="13653,1024"/>
+							<Vertex xyz="776,189,-885" uv="15019,119"/>
+							<Vertex xyz="786,136,-882" uv="15019,1024"/>
+							<Vertex xyz="786,136,-882" uv="15019,1024"/>
+							<Vertex xyz="776,189,-885" uv="15019,119"/>
+							<Vertex xyz="774,189,-883" uv="15080,119"/>
+							<Vertex xyz="786,136,-882" uv="15019,1024"/>
+							<Vertex xyz="774,189,-883" uv="15080,119"/>
+							<Vertex xyz="757,154,-839" uv="16138,724"/>
+							<Vertex xyz="786,136,-882" uv="15019,1024"/>
+							<Vertex xyz="757,154,-839" uv="16138,724"/>
+							<Vertex xyz="757,136,-833" uv="16274,1024"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+						</TriangleList>
+					</TriangleBatch>
+					<F3DEX2 cmd="D9FFFBFF,0"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="758,136,-993" uv="12154,1024"/>
+							<Vertex xyz="786,136,-945" uv="10923,1024"/>
+							<Vertex xyz="776,83,-942" uv="10923,119"/>
+							<Vertex xyz="758,136,-993" uv="12154,1024"/>
+							<Vertex xyz="776,83,-942" uv="10923,119"/>
+							<Vertex xyz="775,83,-944" uv="10963,119"/>
+							<Vertex xyz="758,136,-993" uv="12154,1024"/>
+							<Vertex xyz="775,83,-944" uv="10963,119"/>
+							<Vertex xyz="757,118,-987" uv="12025,712"/>
+							<Vertex xyz="752,159,-994" uv="12381,632"/>
+							<Vertex xyz="770,189,-952" uv="13392,119"/>
+							<Vertex xyz="776,189,-942" uv="13653,119"/>
+							<Vertex xyz="752,159,-994" uv="12381,632"/>
+							<Vertex xyz="776,189,-942" uv="13653,119"/>
+							<Vertex xyz="786,136,-945" uv="13653,1024"/>
+							<Vertex xyz="752,159,-994" uv="12381,632"/>
+							<Vertex xyz="786,136,-945" uv="13653,1024"/>
+							<Vertex xyz="758,136,-993" uv="12422,1024"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o345" id="129"/>
+			<ShapeMesh ver="3" texture="kmr_wood_ctif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="682,88,-911" uv="256,819"/>
+							<Vertex xyz="684,68,-911" uv="256,1075"/>
+							<Vertex xyz="684,68,-919" uv="0,1075"/>
+							<Vertex xyz="682,88,-911" uv="256,819"/>
+							<Vertex xyz="684,68,-919" uv="0,1075"/>
+							<Vertex xyz="681,88,-918" uv="0,819"/>
+							<Vertex xyz="679,88,-906" uv="512,819"/>
+							<Vertex xyz="681,68,-904" uv="512,1075"/>
+							<Vertex xyz="684,68,-911" uv="256,1075"/>
+							<Vertex xyz="679,88,-906" uv="512,819"/>
+							<Vertex xyz="684,68,-911" uv="256,1075"/>
+							<Vertex xyz="682,88,-911" uv="256,819"/>
+							<Vertex xyz="674,88,-902" uv="768,819"/>
+							<Vertex xyz="675,68,-900" uv="768,1075"/>
+							<Vertex xyz="681,68,-904" uv="512,1075"/>
+							<Vertex xyz="674,88,-902" uv="768,819"/>
+							<Vertex xyz="681,68,-904" uv="512,1075"/>
+							<Vertex xyz="679,88,-906" uv="512,819"/>
+							<Vertex xyz="668,88,-902" uv="1024,819"/>
+							<Vertex xyz="667,68,-899" uv="1024,1075"/>
+							<Vertex xyz="675,68,-900" uv="768,1075"/>
+							<Vertex xyz="668,88,-902" uv="1024,819"/>
+							<Vertex xyz="675,68,-900" uv="768,1075"/>
+							<Vertex xyz="674,88,-902" uv="768,819"/>
+							<Vertex xyz="681,88,-918" uv="3072,819"/>
+							<Vertex xyz="684,68,-919" uv="3072,1075"/>
+							<Vertex xyz="679,68,-925" uv="2816,1075"/>
+							<Vertex xyz="681,88,-918" uv="3072,819"/>
+							<Vertex xyz="679,68,-925" uv="2816,1075"/>
+							<Vertex xyz="678,88,-923" uv="2816,819"/>
+							<Vertex xyz="662,88,-904" uv="1280,819"/>
+							<Vertex xyz="660,68,-902" uv="1280,1075"/>
+							<Vertex xyz="667,68,-899" uv="1024,1075"/>
+							<Vertex xyz="662,88,-904" uv="1280,819"/>
+							<Vertex xyz="667,68,-899" uv="1024,1075"/>
+							<Vertex xyz="668,88,-902" uv="1024,819"/>
+							<Vertex xyz="658,88,-909" uv="1536,819"/>
+							<Vertex xyz="656,68,-909" uv="1536,1075"/>
+							<Vertex xyz="660,68,-902" uv="1280,1075"/>
+							<Vertex xyz="658,88,-909" uv="1536,819"/>
+							<Vertex xyz="660,68,-902" uv="1280,1075"/>
+							<Vertex xyz="662,88,-904" uv="1280,819"/>
+							<Vertex xyz="684,152,-911" uv="256,0"/>
+							<Vertex xyz="682,88,-911" uv="256,819"/>
+							<Vertex xyz="681,88,-918" uv="0,819"/>
+							<Vertex xyz="684,152,-911" uv="256,0"/>
+							<Vertex xyz="681,88,-918" uv="0,819"/>
+							<Vertex xyz="683,152,-918"/>
+							<Vertex xyz="681,152,-904" uv="512,0"/>
+							<Vertex xyz="679,88,-906" uv="512,819"/>
+							<Vertex xyz="682,88,-911" uv="256,819"/>
+							<Vertex xyz="681,152,-904" uv="512,0"/>
+							<Vertex xyz="682,88,-911" uv="256,819"/>
+							<Vertex xyz="684,152,-911" uv="256,0"/>
+							<Vertex xyz="675,152,-900" uv="768,0"/>
+							<Vertex xyz="674,88,-902" uv="768,819"/>
+							<Vertex xyz="679,88,-906" uv="512,819"/>
+							<Vertex xyz="675,152,-900" uv="768,0"/>
+							<Vertex xyz="679,88,-906" uv="512,819"/>
+							<Vertex xyz="681,152,-904" uv="512,0"/>
+							<Vertex xyz="667,152,-899" uv="1024,0"/>
+							<Vertex xyz="668,88,-902" uv="1024,819"/>
+							<Vertex xyz="674,88,-902" uv="768,819"/>
+							<Vertex xyz="667,152,-899" uv="1024,0"/>
+							<Vertex xyz="674,88,-902" uv="768,819"/>
+							<Vertex xyz="675,152,-900" uv="768,0"/>
+							<Vertex xyz="683,152,-918" uv="3072,0"/>
+							<Vertex xyz="681,88,-918" uv="3072,819"/>
+							<Vertex xyz="678,88,-923" uv="2816,819"/>
+							<Vertex xyz="683,152,-918" uv="3072,0"/>
+							<Vertex xyz="678,88,-923" uv="2816,819"/>
+							<Vertex xyz="679,152,-924" uv="2816,0"/>
+							<Vertex xyz="661,152,-903" uv="1280,0"/>
+							<Vertex xyz="662,88,-904" uv="1280,819"/>
+							<Vertex xyz="668,88,-902" uv="1024,819"/>
+							<Vertex xyz="661,152,-903" uv="1280,0"/>
+							<Vertex xyz="668,88,-902" uv="1024,819"/>
+							<Vertex xyz="667,152,-899" uv="1024,0"/>
+							<Vertex xyz="656,152,-909" uv="1536,0"/>
+							<Vertex xyz="658,88,-909" uv="1536,819"/>
+							<Vertex xyz="662,88,-904" uv="1280,819"/>
+							<Vertex xyz="656,152,-909" uv="1536,0"/>
+							<Vertex xyz="662,88,-904" uv="1280,819"/>
+							<Vertex xyz="661,152,-903" uv="1280,0"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+							<Triangle ijk="36,37,38"/>
+							<Triangle ijk="39,40,41"/>
+							<Triangle ijk="42,43,44"/>
+							<Triangle ijk="45,46,47"/>
+							<Triangle ijk="48,49,50"/>
+							<Triangle ijk="51,52,53"/>
+							<Triangle ijk="54,55,56"/>
+							<Triangle ijk="57,58,59"/>
+							<Triangle ijk="60,61,62"/>
+							<Triangle ijk="63,64,65"/>
+							<Triangle ijk="66,67,68"/>
+							<Triangle ijk="69,70,71"/>
+							<Triangle ijk="72,73,74"/>
+							<Triangle ijk="75,76,77"/>
+							<Triangle ijk="78,79,80"/>
+							<Triangle ijk="81,82,83"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o336" id="128"/>
+			<ShapeMesh ver="3" texture="kmr_reef_htif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="628,128,-950" uv="6827,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="636,181,-944" uv="6827,119" rgba="0,107,64,255"/>
+							<Vertex xyz="617,181,-891" uv="5461,119" rgba="0,107,64,255"/>
+							<Vertex xyz="628,128,-950" uv="6827,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="617,181,-891" uv="5461,119" rgba="0,107,64,255"/>
+							<Vertex xyz="607,128,-891" uv="5461,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="607,128,-891" uv="5461,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="617,181,-891" uv="5461,119" rgba="0,107,64,255"/>
+							<Vertex xyz="619,181,-879" uv="5208,119" rgba="0,107,64,255"/>
+							<Vertex xyz="607,128,-891" uv="5461,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="619,181,-879" uv="5208,119" rgba="0,107,64,255"/>
+							<Vertex xyz="621,151,-834" uv="4187,633" rgba="0,107,64,255"/>
+							<Vertex xyz="607,128,-891" uv="5461,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="621,151,-834" uv="4187,633" rgba="0,107,64,255"/>
+							<Vertex xyz="617,128,-835" uv="4206,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="636,75,-944" uv="1365,119" rgba="0,107,64,255"/>
+							<Vertex xyz="628,128,-950" uv="1365,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="607,128,-891" uv="2731,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="636,75,-944" uv="1365,119" rgba="0,107,64,255"/>
+							<Vertex xyz="607,128,-891" uv="2731,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="617,75,-891" uv="2731,119" rgba="0,107,64,255"/>
+							<Vertex xyz="617,75,-891" uv="2731,119" rgba="0,107,64,255"/>
+							<Vertex xyz="607,128,-891" uv="2731,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="617,128,-835" uv="3986,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="617,75,-891" uv="2731,119" rgba="0,107,64,255"/>
+							<Vertex xyz="617,128,-835" uv="3986,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="619,110,-841" uv="3858,725" rgba="0,107,64,255"/>
+							<Vertex xyz="617,75,-891" uv="2731,119" rgba="0,107,64,255"/>
+							<Vertex xyz="619,110,-841" uv="3858,725" rgba="0,107,64,255"/>
+							<Vertex xyz="617,75,-889" uv="2772,119" rgba="0,107,64,255"/>
+							<Vertex xyz="670,146,-981" uv="7951,724" rgba="0,107,64,255"/>
+							<Vertex xyz="638,181,-945" uv="6880,119" rgba="0,107,64,255"/>
+							<Vertex xyz="636,181,-944" uv="6827,119" rgba="0,107,64,255"/>
+							<Vertex xyz="670,146,-981" uv="7951,724" rgba="0,107,64,255"/>
+							<Vertex xyz="636,181,-944" uv="6827,119" rgba="0,107,64,255"/>
+							<Vertex xyz="628,128,-950" uv="6827,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="670,146,-981" uv="7951,724" rgba="0,107,64,255"/>
+							<Vertex xyz="628,128,-950" uv="6827,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="672,128,-986" uv="8080,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="672,128,-986" uv="112,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="628,128,-950" uv="1365,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="636,75,-944" uv="1365,119" rgba="0,107,64,255"/>
+							<Vertex xyz="672,128,-986" uv="112,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="636,75,-944" uv="1365,119" rgba="0,107,64,255"/>
+							<Vertex xyz="645,75,-951" uv="1115,119" rgba="0,107,64,255"/>
+							<Vertex xyz="672,128,-986" uv="112,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="645,75,-951" uv="1115,119" rgba="0,107,64,255"/>
+							<Vertex xyz="675,104,-983" uv="78,618" rgba="0,107,64,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+							<Triangle ijk="36,37,38"/>
+							<Triangle ijk="39,40,41"/>
+							<Triangle ijk="42,43,44"/>
+							<Triangle ijk="45,46,47"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o338" id="127"/>
+			<ShapeMesh ver="3" texture="kmr_reef_htif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="701,128,-1029" uv="10923,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="698,180,-1020" uv="10923,137" rgba="0,107,64,255"/>
+							<Vertex xyz="641,180,-1020" uv="9557,137" rgba="0,107,64,255"/>
+							<Vertex xyz="701,128,-1029" uv="10923,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="641,180,-1020" uv="9557,137" rgba="0,107,64,255"/>
+							<Vertex xyz="639,128,-1029" uv="9557,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="639,128,-1029" uv="9557,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="641,180,-1020" uv="9557,137" rgba="0,107,64,255"/>
+							<Vertex xyz="630,180,-1013" uv="9280,137" rgba="0,107,64,255"/>
+							<Vertex xyz="639,128,-1029" uv="9557,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="630,180,-1013" uv="9280,137" rgba="0,107,64,255"/>
+							<Vertex xyz="589,150,-996" uv="8281,644" rgba="0,107,64,255"/>
+							<Vertex xyz="639,128,-1029" uv="9557,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="589,150,-996" uv="8281,644" rgba="0,107,64,255"/>
+							<Vertex xyz="590,128,-1001" uv="8324,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="744,146,-1001" uv="12046,717" rgba="0,107,64,255"/>
+							<Vertex xyz="700,180,-1019" uv="10964,137" rgba="0,107,64,255"/>
+							<Vertex xyz="698,180,-1020" uv="10923,137" rgba="0,107,64,255"/>
+							<Vertex xyz="744,146,-1001" uv="12046,717" rgba="0,107,64,255"/>
+							<Vertex xyz="698,180,-1020" uv="10923,137" rgba="0,107,64,255"/>
+							<Vertex xyz="701,128,-1029" uv="10923,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="744,146,-1001" uv="12046,717" rgba="0,107,64,255"/>
+							<Vertex xyz="701,128,-1029" uv="10923,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="750,128,-1001" uv="12178,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="698,75,-1019" uv="13653,119" rgba="0,107,64,255"/>
+							<Vertex xyz="701,128,-1029" uv="13653,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="639,128,-1029" uv="15019,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="698,75,-1019" uv="13653,119" rgba="0,107,64,255"/>
+							<Vertex xyz="639,128,-1029" uv="15019,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="641,75,-1019" uv="15019,119" rgba="0,107,64,255"/>
+							<Vertex xyz="641,75,-1019" uv="15019,119" rgba="0,107,64,255"/>
+							<Vertex xyz="639,128,-1029" uv="15019,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="590,128,-1001" uv="16252,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="641,75,-1019" uv="15019,119" rgba="0,107,64,255"/>
+							<Vertex xyz="590,128,-1001" uv="16252,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="595,110,-1001" uv="16142,716" rgba="0,107,64,255"/>
+							<Vertex xyz="641,75,-1019" uv="15019,119" rgba="0,107,64,255"/>
+							<Vertex xyz="595,110,-1001" uv="16142,716" rgba="0,107,64,255"/>
+							<Vertex xyz="641,75,-1019" uv="15039,119" rgba="0,107,64,255"/>
+							<Vertex xyz="750,128,-1001" uv="12398,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="701,128,-1029" uv="13653,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="698,75,-1019" uv="13653,119" rgba="0,107,64,255"/>
+							<Vertex xyz="750,128,-1001" uv="12398,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="698,75,-1019" uv="13653,119" rgba="0,107,64,255"/>
+							<Vertex xyz="707,75,-1014" uv="13422,119" rgba="0,107,64,255"/>
+							<Vertex xyz="750,128,-1001" uv="12398,1024" rgba="0,107,64,255"/>
+							<Vertex xyz="707,75,-1014" uv="13422,119" rgba="0,107,64,255"/>
+							<Vertex xyz="750,104,-996" uv="12380,622" rgba="0,107,64,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+							<Triangle ijk="36,37,38"/>
+							<Triangle ijk="39,40,41"/>
+							<Triangle ijk="42,43,44"/>
+							<Triangle ijk="45,46,47"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o339" id="126"/>
+			<ShapeMesh ver="3" texture="kmr_reef_htif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFBFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200000"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="686,152,-796" uv="8082,1024"/>
+							<Vertex xyz="629,152,-801" uv="6827,1024"/>
+							<Vertex xyz="632,99,-810" uv="6827,119"/>
+							<Vertex xyz="686,152,-796" uv="8082,1024"/>
+							<Vertex xyz="632,99,-810" uv="6827,119"/>
+							<Vertex xyz="635,99,-810" uv="6880,119"/>
+							<Vertex xyz="686,152,-796" uv="8082,1024"/>
+							<Vertex xyz="635,99,-810" uv="6880,119"/>
+							<Vertex xyz="681,135,-799" uv="7952,737"/>
+							<Vertex xyz="632,99,-810" uv="6827,119"/>
+							<Vertex xyz="629,152,-801" uv="6827,1024"/>
+							<Vertex xyz="578,152,-836" uv="5461,1024"/>
+							<Vertex xyz="632,99,-810" uv="6827,119"/>
+							<Vertex xyz="578,152,-836" uv="5461,1024"/>
+							<Vertex xyz="586,99,-843" uv="5461,119"/>
+							<Vertex xyz="586,99,-843" uv="5461,119"/>
+							<Vertex xyz="578,152,-836" uv="5461,1024"/>
+							<Vertex xyz="554,152,-888" uv="4218,1024"/>
+							<Vertex xyz="586,99,-843" uv="5461,119"/>
+							<Vertex xyz="554,152,-888" uv="4218,1024"/>
+							<Vertex xyz="557,129,-891" uv="4204,624"/>
+							<Vertex xyz="586,99,-843" uv="5461,119"/>
+							<Vertex xyz="557,129,-891" uv="4204,624"/>
+							<Vertex xyz="580,99,-855" uv="5179,119"/>
+							<Vertex xyz="688,176,-800" uv="101,619"/>
+							<Vertex xyz="645,205,-809" uv="1085,119"/>
+							<Vertex xyz="632,205,-810" uv="1365,119"/>
+							<Vertex xyz="688,176,-800" uv="101,619"/>
+							<Vertex xyz="632,205,-810" uv="1365,119"/>
+							<Vertex xyz="629,152,-801" uv="1365,1024"/>
+							<Vertex xyz="688,176,-800" uv="101,619"/>
+							<Vertex xyz="629,152,-801" uv="1365,1024"/>
+							<Vertex xyz="686,152,-796" uv="110,1024"/>
+							<Vertex xyz="629,152,-801" uv="1365,1024"/>
+							<Vertex xyz="632,205,-810" uv="1365,119"/>
+							<Vertex xyz="586,205,-843" uv="2731,119"/>
+							<Vertex xyz="629,152,-801" uv="1365,1024"/>
+							<Vertex xyz="586,205,-843" uv="2731,119"/>
+							<Vertex xyz="578,152,-836" uv="2731,1024"/>
+							<Vertex xyz="578,152,-836" uv="2731,1024"/>
+							<Vertex xyz="586,205,-843" uv="2731,119"/>
+							<Vertex xyz="585,205,-846" uv="2792,119"/>
+							<Vertex xyz="578,152,-836" uv="2731,1024"/>
+							<Vertex xyz="585,205,-846" uv="2792,119"/>
+							<Vertex xyz="557,167,-888" uv="3924,765"/>
+							<Vertex xyz="578,152,-836" uv="2731,1024"/>
+							<Vertex xyz="557,167,-888" uv="3924,765"/>
+							<Vertex xyz="554,152,-888" uv="3974,1024"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+							<Triangle ijk="36,37,38"/>
+							<Triangle ijk="39,40,41"/>
+							<Triangle ijk="42,43,44"/>
+							<Triangle ijk="45,46,47"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o337" id="125"/>
+			<ShapeMesh ver="3" texture="kmr_wood_ctif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="684,68,-919" uv="3072,1075"/>
+							<Vertex xyz="689,24,-921" uv="3072,1638"/>
+							<Vertex xyz="683,24,-929" uv="2816,1638"/>
+							<Vertex xyz="684,68,-919" uv="3072,1075"/>
+							<Vertex xyz="683,24,-929" uv="2816,1638"/>
+							<Vertex xyz="679,68,-925" uv="2816,1075"/>
+							<Vertex xyz="689,24,-921" uv="3072,1638"/>
+							<Vertex xyz="700,0,-925" uv="3072,2048"/>
+							<Vertex xyz="684,0,-931" uv="2816,2048"/>
+							<Vertex xyz="689,24,-921" uv="3072,1638"/>
+							<Vertex xyz="684,0,-931" uv="2816,2048"/>
+							<Vertex xyz="683,24,-929" uv="2816,1638"/>
+							<Vertex xyz="683,24,-929" uv="2816,1638"/>
+							<Vertex xyz="684,0,-931" uv="2816,2048"/>
+							<Vertex xyz="675,0,-946" uv="2560,2048"/>
+							<Vertex xyz="683,24,-929" uv="2816,1638"/>
+							<Vertex xyz="675,0,-946" uv="2560,2048"/>
+							<Vertex xyz="673,24,-934" uv="2560,1638"/>
+							<Vertex xyz="684,68,-911" uv="256,1075"/>
+							<Vertex xyz="690,24,-910" uv="256,1638"/>
+							<Vertex xyz="689,24,-921" uv="0,1638"/>
+							<Vertex xyz="684,68,-911" uv="256,1075"/>
+							<Vertex xyz="689,24,-921" uv="0,1638"/>
+							<Vertex xyz="684,68,-919" uv="0,1075"/>
+							<Vertex xyz="681,68,-904" uv="512,1075"/>
+							<Vertex xyz="685,24,-900" uv="512,1638"/>
+							<Vertex xyz="690,24,-910" uv="256,1638"/>
+							<Vertex xyz="681,68,-904" uv="512,1075"/>
+							<Vertex xyz="690,24,-910" uv="256,1638"/>
+							<Vertex xyz="684,68,-911" uv="256,1075"/>
+							<Vertex xyz="690,24,-910" uv="256,1638"/>
+							<Vertex xyz="692,0,-910" uv="256,2048"/>
+							<Vertex xyz="700,0,-925" uv="0,2048"/>
+							<Vertex xyz="690,24,-910" uv="256,1638"/>
+							<Vertex xyz="700,0,-925" uv="0,2048"/>
+							<Vertex xyz="689,24,-921" uv="0,1638"/>
+							<Vertex xyz="685,24,-900" uv="512,1638"/>
+							<Vertex xyz="695,0,-893" uv="512,2048"/>
+							<Vertex xyz="692,0,-910" uv="256,2048"/>
+							<Vertex xyz="685,24,-900" uv="512,1638"/>
+							<Vertex xyz="692,0,-910" uv="256,2048"/>
+							<Vertex xyz="690,24,-910" uv="256,1638"/>
+							<Vertex xyz="675,68,-900" uv="768,1075"/>
+							<Vertex xyz="677,24,-894" uv="768,1638"/>
+							<Vertex xyz="685,24,-900" uv="512,1638"/>
+							<Vertex xyz="675,68,-900" uv="768,1075"/>
+							<Vertex xyz="685,24,-900" uv="512,1638"/>
+							<Vertex xyz="681,68,-904" uv="512,1075"/>
+							<Vertex xyz="677,24,-894" uv="768,1638"/>
+							<Vertex xyz="677,0,-893" uv="768,2048"/>
+							<Vertex xyz="695,0,-893" uv="512,2048"/>
+							<Vertex xyz="677,24,-894" uv="768,1638"/>
+							<Vertex xyz="695,0,-893" uv="512,2048"/>
+							<Vertex xyz="685,24,-900" uv="512,1638"/>
+							<Vertex xyz="667,68,-899" uv="1024,1075"/>
+							<Vertex xyz="666,24,-893" uv="1024,1638"/>
+							<Vertex xyz="677,24,-894" uv="768,1638"/>
+							<Vertex xyz="667,68,-899" uv="1024,1075"/>
+							<Vertex xyz="677,24,-894" uv="768,1638"/>
+							<Vertex xyz="675,68,-900" uv="768,1075"/>
+							<Vertex xyz="666,24,-893" uv="1024,1638"/>
+							<Vertex xyz="664,0,-881" uv="1024,2048"/>
+							<Vertex xyz="677,0,-893" uv="768,2048"/>
+							<Vertex xyz="666,24,-893" uv="1024,1638"/>
+							<Vertex xyz="677,0,-893" uv="768,2048"/>
+							<Vertex xyz="677,24,-894" uv="768,1638"/>
+							<Vertex xyz="660,68,-902" uv="1280,1075"/>
+							<Vertex xyz="657,24,-898" uv="1280,1638"/>
+							<Vertex xyz="666,24,-893" uv="1024,1638"/>
+							<Vertex xyz="660,68,-902" uv="1280,1075"/>
+							<Vertex xyz="666,24,-893" uv="1024,1638"/>
+							<Vertex xyz="667,68,-899" uv="1024,1075"/>
+							<Vertex xyz="657,24,-898" uv="1280,1638"/>
+							<Vertex xyz="655,0,-897" uv="1280,2048"/>
+							<Vertex xyz="664,0,-881" uv="1024,2048"/>
+							<Vertex xyz="657,24,-898" uv="1280,1638"/>
+							<Vertex xyz="664,0,-881" uv="1024,2048"/>
+							<Vertex xyz="666,24,-893" uv="1024,1638"/>
+							<Vertex xyz="656,68,-909" uv="1536,1075"/>
+							<Vertex xyz="651,24,-907" uv="1536,1638"/>
+							<Vertex xyz="657,24,-898" uv="1280,1638"/>
+							<Vertex xyz="656,68,-909" uv="1536,1075"/>
+							<Vertex xyz="657,24,-898" uv="1280,1638"/>
+							<Vertex xyz="660,68,-902" uv="1280,1075"/>
+							<Vertex xyz="651,24,-907" uv="1536,1638"/>
+							<Vertex xyz="639,0,-902" uv="1536,2048"/>
+							<Vertex xyz="655,0,-897" uv="1280,2048"/>
+							<Vertex xyz="651,24,-907" uv="1536,1638"/>
+							<Vertex xyz="655,0,-897" uv="1280,2048"/>
+							<Vertex xyz="657,24,-898" uv="1280,1638"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+							<Triangle ijk="36,37,38"/>
+							<Triangle ijk="39,40,41"/>
+							<Triangle ijk="42,43,44"/>
+							<Triangle ijk="45,46,47"/>
+							<Triangle ijk="48,49,50"/>
+							<Triangle ijk="51,52,53"/>
+							<Triangle ijk="54,55,56"/>
+							<Triangle ijk="57,58,59"/>
+							<Triangle ijk="60,61,62"/>
+							<Triangle ijk="63,64,65"/>
+							<Triangle ijk="66,67,68"/>
+							<Triangle ijk="69,70,71"/>
+							<Triangle ijk="72,73,74"/>
+							<Triangle ijk="75,76,77"/>
+							<Triangle ijk="78,79,80"/>
+							<Triangle ijk="81,82,83"/>
+							<Triangle ijk="84,85,86"/>
+							<Triangle ijk="87,88,89"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o362" id="124"/>
+			<ShapeMesh ver="3" texture="kmr_reef_ltif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="853,37,-826" uv="0,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="806,37,-770" uv="2048,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="806,0,-770" uv="2048,0" rgba="113,188,0,255"/>
+							<Vertex xyz="853,37,-826" uv="0,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="806,0,-770" uv="2048,0" rgba="113,188,0,255"/>
+							<Vertex xyz="853,0,-826" rgba="113,188,0,255"/>
+							<Vertex xyz="723,37,-633" uv="0,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="693,0,-567" uv="2048,0" rgba="113,188,0,255"/>
+							<Vertex xyz="723,0,-633" rgba="113,188,0,255"/>
+							<Vertex xyz="723,37,-633" uv="0,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="693,37,-567" uv="2048,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="693,0,-567" uv="2048,0" rgba="113,188,0,255"/>
+							<Vertex xyz="810,37,-790" uv="2048,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="764,0,-733" rgba="113,188,0,255"/>
+							<Vertex xyz="810,0,-790" uv="2048,0" rgba="113,188,0,255"/>
+							<Vertex xyz="810,37,-790" uv="2048,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="764,37,-733" uv="0,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="764,0,-733" rgba="113,188,0,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o363" id="123"/>
+			<ShapeMesh ver="3" texture="kmr_reef_ptif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="740,-3,-686" uv="2048,0" rgba="42,172,10,255"/>
+							<Vertex xyz="788,-3,-743" uv="4096,0" rgba="42,172,10,255"/>
+							<Vertex xyz="788,27,-743" uv="4096,1024" rgba="42,172,10,255"/>
+							<Vertex xyz="740,-3,-686" uv="2048,0" rgba="42,172,10,255"/>
+							<Vertex xyz="788,27,-743" uv="4096,1024" rgba="42,172,10,255"/>
+							<Vertex xyz="740,27,-686" uv="2048,1024" rgba="42,172,10,255"/>
+							<Vertex xyz="708,27,-618" uv="0,1024" rgba="42,172,10,255"/>
+							<Vertex xyz="708,-3,-618" rgba="42,172,10,255"/>
+							<Vertex xyz="740,-3,-686" uv="2048,0" rgba="42,172,10,255"/>
+							<Vertex xyz="708,27,-618" uv="0,1024" rgba="42,172,10,255"/>
+							<Vertex xyz="740,-3,-686" uv="2048,0" rgba="42,172,10,255"/>
+							<Vertex xyz="740,27,-686" uv="2048,1024" rgba="42,172,10,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="DrawnModel" id="122"/>
+			<ShapeMesh ver="3" texture="kmr_gree_edgetif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="742,20,-864" uv="1748,512"/>
+							<Vertex xyz="682,0,-955" rgba="128,128,128,255"/>
+							<Vertex xyz="682,20,-955" uv="0,512"/>
+							<Vertex xyz="742,0,-864" uv="1748,0" rgba="128,128,128,255"/>
+							<Vertex xyz="871,20,-837" uv="3907,512"/>
+							<Vertex xyz="871,0,-837" uv="3907,0" rgba="128,128,128,255"/>
+							<Vertex xyz="682,0,-955" rgba="128,128,128,255"/>
+							<Vertex xyz="742,0,-864" uv="1748,0" rgba="128,128,128,255"/>
+							<Vertex xyz="742,20,-864" uv="1748,512"/>
+							<Vertex xyz="742,20,-864" uv="1748,512"/>
+							<Vertex xyz="682,20,-955" uv="0,512"/>
+							<Vertex xyz="682,0,-955" rgba="128,128,128,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="1,0,3"/>
+							<Triangle ijk="4,0,3"/>
+							<Triangle ijk="3,5,4"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="DrawnModel" id="121"/>
+			<ShapeMesh ver="3" texture="kmr_layer_c2tif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="742,0,-864" uv="1602,2034" rgba="191,191,191,255"/>
+							<Vertex xyz="695,-64,-968" uv="0,1010" rgba="191,191,191,255"/>
+							<Vertex xyz="682,0,-955" uv="0,2034" rgba="191,191,191,255"/>
+							<Vertex xyz="695,-64,-968" uv="0,1010" rgba="191,191,191,255"/>
+							<Vertex xyz="742,0,-864" uv="1602,2034" rgba="191,191,191,255"/>
+							<Vertex xyz="755,-64,-877" uv="1602,1010" rgba="191,191,191,255"/>
+							<Vertex xyz="755,-64,-877" uv="1602,1010" rgba="159,159,159,255"/>
+							<Vertex xyz="695,-128,-968" uv="0,-14" rgba="159,159,159,255"/>
+							<Vertex xyz="695,-64,-968" uv="0,1010" rgba="159,159,159,255"/>
+							<Vertex xyz="695,-128,-968" uv="0,-14" rgba="159,159,159,255"/>
+							<Vertex xyz="755,-64,-877" uv="1602,1010" rgba="159,159,159,255"/>
+							<Vertex xyz="755,-128,-877" uv="1602,-14" rgba="159,159,159,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="DrawnModel" id="120"/>
+			<ShapeMesh ver="3" texture="kmr_green_etif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="682,0,-955" uv="14720,5860"/>
+							<Vertex xyz="632,0,-885" uv="13320,4860"/>
+							<Vertex xyz="742,0,-864" uv="12900,7060"/>
+							<Vertex xyz="871,0,-837" uv="12360,9640"/>
+							<Vertex xyz="943,0,-773" uv="11080,11080"/>
+							<Vertex xyz="1012,0,-730" uv="10220,12460"/>
+							<Vertex xyz="956,0,-692" uv="9460,11340"/>
+							<Vertex xyz="948,0,-620" uv="8020,11180"/>
+							<Vertex xyz="1012,0,-730" uv="10220,12460"/>
+							<Vertex xyz="943,0,-773" uv="11080,11080"/>
+							<Vertex xyz="956,0,-692" uv="9460,11340"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,2,4"/>
+							<Triangle ijk="5,6,7"/>
+							<Triangle ijk="4,2,6"/>
+							<Triangle ijk="7,6,1"/>
+							<Triangle ijk="2,1,6"/>
+							<Triangle ijk="1,1,6"/>
+							<Triangle ijk="8,9,10"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o369" id="11F"/>
+			<ShapeMesh ver="3" texture="kmr_reef_itif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="690,16,-426" rgba="8,152,8,255"/>
+							<Vertex xyz="734,16,-463" uv="1024,0" rgba="8,152,8,255"/>
+							<Vertex xyz="693,24,-466" uv="512,512" rgba="150,188,0,255"/>
+							<Vertex xyz="690,16,-426" rgba="8,152,8,255"/>
+							<Vertex xyz="693,24,-466" uv="512,512" rgba="150,188,0,255"/>
+							<Vertex xyz="659,45,-464" uv="0,1024" rgba="8,152,8,255"/>
+							<Vertex xyz="701,45,-501" uv="1024,1024" rgba="8,152,8,255"/>
+							<Vertex xyz="659,45,-464" uv="0,1024" rgba="8,152,8,255"/>
+							<Vertex xyz="693,24,-466" uv="512,512" rgba="150,188,0,255"/>
+							<Vertex xyz="734,16,-463" uv="1024,0" rgba="8,152,8,255"/>
+							<Vertex xyz="701,45,-501" uv="1024,1024" rgba="8,152,8,255"/>
+							<Vertex xyz="693,24,-466" uv="512,512" rgba="150,188,0,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o368" id="11E"/>
+			<ShapeMesh ver="3" texture="">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="695,23,-466" rgba="8,44,0,255"/>
+							<Vertex xyz="692,24,-466" rgba="8,44,0,255"/>
+							<Vertex xyz="689,12,-466" rgba="29,120,7,255"/>
+							<Vertex xyz="695,23,-466" rgba="8,44,0,255"/>
+							<Vertex xyz="689,12,-466" rgba="29,120,7,255"/>
+							<Vertex xyz="692,12,-466" rgba="29,120,7,255"/>
+							<Vertex xyz="692,12,-466" rgba="29,120,7,255"/>
+							<Vertex xyz="689,12,-466" rgba="29,120,7,255"/>
+							<Vertex xyz="688,1,-466" rgba="8,44,0,255"/>
+							<Vertex xyz="692,12,-466" rgba="29,120,7,255"/>
+							<Vertex xyz="688,1,-466" rgba="8,44,0,255"/>
+							<Vertex xyz="692,1,-466" rgba="8,44,0,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o367" id="11D"/>
+			<ShapeMesh ver="3" texture="kmr_m_backtif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="643,10,-618" uv="4096,256" rgba="8,152,8,255"/>
+							<Vertex xyz="643,80,-618" uv="4096,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="553,80,-531" uv="2048,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="643,10,-618" uv="4096,256" rgba="8,152,8,255"/>
+							<Vertex xyz="553,80,-531" uv="2048,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="553,10,-531" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="553,80,-531" uv="2048,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="479,80,-430" uv="0,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="479,10,-430" uv="0,256" rgba="8,152,8,255"/>
+							<Vertex xyz="553,80,-531" uv="2048,2048" rgba="8,152,8,255"/>
+							<Vertex xyz="479,10,-430" uv="0,256" rgba="8,152,8,255"/>
+							<Vertex xyz="553,10,-531" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="479,0,-430" rgba="57,232,13,255"/>
+							<Vertex xyz="553,0,-531" uv="2048,0" rgba="57,232,13,255"/>
+							<Vertex xyz="553,10,-531" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="479,0,-430" rgba="57,232,13,255"/>
+							<Vertex xyz="553,10,-531" uv="2048,256" rgba="8,152,8,255"/>
+							<Vertex xyz="479,10,-430" uv="0,256" rgba="8,152,8,255"/>
+							<Vertex xyz="553,0,-531" uv="2048,0" rgba="57,232,13,255"/>
+							<Vertex xyz="643,0,-618" uv="4096,0" rgba="57,232,13,255"/>
+							<Vertex xyz="643,10,-618" uv="4096,256" rgba="8,152,8,255"/>
+							<Vertex xyz="553,0,-531" uv="2048,0" rgba="57,232,13,255"/>
+							<Vertex xyz="643,10,-618" uv="4096,256" rgba="8,152,8,255"/>
+							<Vertex xyz="553,10,-531" uv="2048,256" rgba="8,152,8,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o349" id="11C"/>
+			<ShapeMesh ver="3" texture="kmr_reef_htif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="697,23,-600" uv="12288,0" rgba="64,127,0,255"/>
+							<Vertex xyz="697,82,-610" uv="12288,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="663,82,-573" uv="10923,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="697,23,-600" uv="12288,0" rgba="64,127,0,255"/>
+							<Vertex xyz="663,82,-573" uv="10923,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="666,23,-566" uv="10923,0" rgba="64,127,0,255"/>
+							<Vertex xyz="697,82,-610" uv="12288,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="697,140,-600" uv="12288,0" rgba="64,127,0,255"/>
+							<Vertex xyz="666,140,-566" uv="13653,0" rgba="64,127,0,255"/>
+							<Vertex xyz="697,82,-610" uv="12288,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="666,140,-566" uv="13653,0" rgba="64,127,0,255"/>
+							<Vertex xyz="663,82,-573" uv="13653,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="666,23,-566" uv="10923,0" rgba="64,127,0,255"/>
+							<Vertex xyz="663,82,-573" uv="10923,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="638,82,-518" uv="9557,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="666,23,-566" uv="10923,0" rgba="64,127,0,255"/>
+							<Vertex xyz="638,82,-518" uv="9557,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="644,23,-517" uv="9557,0" rgba="64,127,0,255"/>
+							<Vertex xyz="663,82,-573" uv="13653,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="666,140,-566" uv="13653,0" rgba="64,127,0,255"/>
+							<Vertex xyz="644,140,-517" uv="15019,0" rgba="64,127,0,255"/>
+							<Vertex xyz="663,82,-573" uv="13653,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="644,140,-517" uv="15019,0" rgba="64,127,0,255"/>
+							<Vertex xyz="638,82,-518" uv="15019,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="638,82,-518" uv="15019,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="644,140,-517" uv="15019,0" rgba="64,127,0,255"/>
+							<Vertex xyz="635,140,-466" uv="16384,0" rgba="64,127,0,255"/>
+							<Vertex xyz="638,82,-518" uv="15019,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="635,140,-466" uv="16384,0" rgba="64,127,0,255"/>
+							<Vertex xyz="628,82,-462" uv="16384,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="644,23,-517" uv="9557,0" rgba="64,127,0,255"/>
+							<Vertex xyz="638,82,-518" uv="9557,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="628,82,-462" uv="8192,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="644,23,-517" uv="9557,0" rgba="64,127,0,255"/>
+							<Vertex xyz="628,82,-462" uv="8192,1024" rgba="64,127,0,255"/>
+							<Vertex xyz="635,23,-466" uv="8192,0" rgba="64,127,0,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+						</TriangleList>
+					</TriangleBatch>
+					<F3DEX2 cmd="D9FFFBFF,0"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="766,142,-569" uv="0,1024"/>
+							<Vertex xyz="759,200,-566"/>
+							<Vertex xyz="739,200,-516" uv="1365,0"/>
+							<Vertex xyz="766,142,-569" uv="0,1024"/>
+							<Vertex xyz="739,200,-516" uv="1365,0"/>
+							<Vertex xyz="744,142,-514" uv="1365,1024"/>
+							<Vertex xyz="744,142,-514" uv="1365,1024"/>
+							<Vertex xyz="739,200,-516" uv="1365,0"/>
+							<Vertex xyz="706,200,-475" uv="2731,0"/>
+							<Vertex xyz="744,142,-514" uv="1365,1024"/>
+							<Vertex xyz="706,200,-475" uv="2731,0"/>
+							<Vertex xyz="708,142,-467" uv="2731,1024"/>
+							<Vertex xyz="708,142,-467" uv="2731,1024"/>
+							<Vertex xyz="706,200,-475" uv="2731,0"/>
+							<Vertex xyz="671,200,-450" uv="4096,0"/>
+							<Vertex xyz="708,142,-467" uv="2731,1024"/>
+							<Vertex xyz="671,200,-450" uv="4096,0"/>
+							<Vertex xyz="668,142,-441" uv="4096,1024"/>
+							<Vertex xyz="759,83,-566" uv="8192,0"/>
+							<Vertex xyz="766,142,-569" uv="8192,1024"/>
+							<Vertex xyz="744,142,-514" uv="6827,1024"/>
+							<Vertex xyz="759,83,-566" uv="8192,0"/>
+							<Vertex xyz="744,142,-514" uv="6827,1024"/>
+							<Vertex xyz="739,83,-516" uv="6827,0"/>
+							<Vertex xyz="739,83,-516" uv="6827,0"/>
+							<Vertex xyz="744,142,-514" uv="6827,1024"/>
+							<Vertex xyz="708,142,-467" uv="5461,1024"/>
+							<Vertex xyz="739,83,-516" uv="6827,0"/>
+							<Vertex xyz="708,142,-467" uv="5461,1024"/>
+							<Vertex xyz="706,83,-475" uv="5461,0"/>
+							<Vertex xyz="706,83,-475" uv="5461,0"/>
+							<Vertex xyz="708,142,-467" uv="5461,1024"/>
+							<Vertex xyz="668,142,-441" uv="4096,1024"/>
+							<Vertex xyz="706,83,-475" uv="5461,0"/>
+							<Vertex xyz="668,142,-441" uv="4096,1024"/>
+							<Vertex xyz="671,83,-450" uv="4096,0"/>
+							<Vertex xyz="772,130,-599"/>
+							<Vertex xyz="714,130,-497" uv="4096,0"/>
+							<Vertex xyz="714,91,-497" uv="4096,1024"/>
+							<Vertex xyz="772,130,-599"/>
+							<Vertex xyz="714,91,-497" uv="4096,1024"/>
+							<Vertex xyz="772,91,-599" uv="0,1024"/>
+							<Vertex xyz="714,52,-497"/>
+							<Vertex xyz="772,52,-599" uv="4096,0"/>
+							<Vertex xyz="772,91,-599" uv="4096,1024"/>
+							<Vertex xyz="714,52,-497"/>
+							<Vertex xyz="772,91,-599" uv="4096,1024"/>
+							<Vertex xyz="714,91,-497" uv="0,1024"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+							<Triangle ijk="36,37,38"/>
+							<Triangle ijk="39,40,41"/>
+							<Triangle ijk="42,43,44"/>
+							<Triangle ijk="45,46,47"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o352" id="11B"/>
+			<ShapeMesh ver="3" texture="kmr_wood_ctif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="683,51,-572" uv="1396,544"/>
+							<Vertex xyz="681,99,-564" uv="1309,1047"/>
+							<Vertex xyz="688,99,-557" uv="1187,1044"/>
+							<Vertex xyz="683,51,-572" uv="1396,544"/>
+							<Vertex xyz="688,99,-557" uv="1187,1044"/>
+							<Vertex xyz="692,51,-564" uv="1256,541"/>
+							<Vertex xyz="681,99,-564" uv="1309,1047"/>
+							<Vertex xyz="690,150,-557" uv="1344,1555"/>
+							<Vertex xyz="697,150,-550" uv="1194,1552"/>
+							<Vertex xyz="681,99,-564" uv="1309,1047"/>
+							<Vertex xyz="697,150,-550" uv="1194,1552"/>
+							<Vertex xyz="688,99,-557" uv="1187,1044"/>
+							<Vertex xyz="688,99,-557" uv="1187,1044"/>
+							<Vertex xyz="697,150,-550" uv="1194,1552"/>
+							<Vertex xyz="699,150,-545" uv="1094,1549"/>
+							<Vertex xyz="688,99,-557" uv="1187,1044"/>
+							<Vertex xyz="699,150,-545" uv="1094,1549"/>
+							<Vertex xyz="691,99,-552" uv="1105,1040"/>
+							<Vertex xyz="692,51,-564" uv="1256,541"/>
+							<Vertex xyz="688,99,-557" uv="1187,1044"/>
+							<Vertex xyz="691,99,-552" uv="1105,1040"/>
+							<Vertex xyz="692,51,-564" uv="1256,541"/>
+							<Vertex xyz="691,99,-552" uv="1105,1040"/>
+							<Vertex xyz="698,51,-554" uv="1162,536"/>
+							<Vertex xyz="695,5,-465" uv="460,1908"/>
+							<Vertex xyz="692,6,-473" uv="492,1616"/>
+							<Vertex xyz="689,6,-470" uv="504,1784"/>
+							<Vertex xyz="695,5,-465" uv="460,1908"/>
+							<Vertex xyz="689,6,-470" uv="504,1784"/>
+							<Vertex xyz="694,5,-464" uv="463,1994"/>
+							<Vertex xyz="694,0,-472" uv="419,1583"/>
+							<Vertex xyz="692,6,-473" uv="492,1616"/>
+							<Vertex xyz="695,5,-465" uv="460,1908"/>
+							<Vertex xyz="694,0,-472" uv="419,1583"/>
+							<Vertex xyz="695,5,-465" uv="460,1908"/>
+							<Vertex xyz="698,0,-465" uv="419,1875"/>
+							<Vertex xyz="698,0,-465" uv="419,1875"/>
+							<Vertex xyz="695,5,-465" uv="460,1908"/>
+							<Vertex xyz="698,0,-458" uv="419,2195"/>
+							<Vertex xyz="695,5,-465" uv="460,1908"/>
+							<Vertex xyz="694,5,-464" uv="463,1994"/>
+							<Vertex xyz="698,0,-458" uv="419,2195"/>
+							<Vertex xyz="692,6,-473" uv="492,1616"/>
+							<Vertex xyz="688,7,-484" uv="588,1142"/>
+							<Vertex xyz="683,7,-482" uv="742,1373"/>
+							<Vertex xyz="692,6,-473" uv="492,1616"/>
+							<Vertex xyz="683,7,-482" uv="742,1373"/>
+							<Vertex xyz="689,6,-470" uv="504,1784"/>
+							<Vertex xyz="689,0,-484" uv="419,1123"/>
+							<Vertex xyz="688,7,-484" uv="588,1142"/>
+							<Vertex xyz="692,6,-473" uv="492,1616"/>
+							<Vertex xyz="689,0,-484" uv="419,1123"/>
+							<Vertex xyz="692,6,-473" uv="492,1616"/>
+							<Vertex xyz="694,0,-472" uv="419,1583"/>
+							<Vertex xyz="698,0,-458" uv="419,2195"/>
+							<Vertex xyz="694,5,-464" uv="463,1994"/>
+							<Vertex xyz="695,0,-465" uv="419,1975"/>
+							<Vertex xyz="688,7,-484" uv="588,1142"/>
+							<Vertex xyz="686,10,-494" uv="757,667"/>
+							<Vertex xyz="681,10,-493" uv="1009,904"/>
+							<Vertex xyz="688,7,-484" uv="588,1142"/>
+							<Vertex xyz="681,10,-493" uv="1009,904"/>
+							<Vertex xyz="683,7,-482" uv="742,1373"/>
+							<Vertex xyz="688,0,-494" uv="419,639"/>
+							<Vertex xyz="686,10,-494" uv="757,667"/>
+							<Vertex xyz="688,7,-484" uv="588,1142"/>
+							<Vertex xyz="688,0,-494" uv="419,639"/>
+							<Vertex xyz="688,7,-484" uv="588,1142"/>
+							<Vertex xyz="689,0,-484" uv="419,1123"/>
+							<Vertex xyz="686,10,-494" uv="757,667"/>
+							<Vertex xyz="689,11,-503" uv="731,148"/>
+							<Vertex xyz="678,11,-505" uv="1085,346"/>
+							<Vertex xyz="686,10,-494" uv="757,667"/>
+							<Vertex xyz="678,11,-505" uv="1085,346"/>
+							<Vertex xyz="681,10,-493" uv="1009,904"/>
+							<Vertex xyz="694,0,-502" uv="419,102"/>
+							<Vertex xyz="689,11,-503" uv="731,148"/>
+							<Vertex xyz="686,10,-494" uv="757,667"/>
+							<Vertex xyz="694,0,-502" uv="419,102"/>
+							<Vertex xyz="686,10,-494" uv="757,667"/>
+							<Vertex xyz="688,0,-494" uv="419,639"/>
+							<Vertex xyz="691,0,-564" uv="1497,25"/>
+							<Vertex xyz="683,51,-572" uv="1396,544"/>
+							<Vertex xyz="692,51,-564" uv="1256,541"/>
+							<Vertex xyz="691,0,-564" uv="1497,25"/>
+							<Vertex xyz="692,51,-564" uv="1256,541"/>
+							<Vertex xyz="700,26,-555" uv="1273,281"/>
+							<Vertex xyz="691,0,-564" uv="1497,25"/>
+							<Vertex xyz="700,26,-555" uv="1273,281"/>
+							<Vertex xyz="708,1,-547" uv="1290,21"/>
+							<Vertex xyz="708,1,-547" uv="1290,21"/>
+							<Vertex xyz="700,26,-555" uv="1273,281"/>
+							<Vertex xyz="692,51,-564" uv="1256,541"/>
+							<Vertex xyz="708,1,-547" uv="1290,21"/>
+							<Vertex xyz="692,51,-564" uv="1256,541"/>
+							<Vertex xyz="698,51,-554" uv="1162,536"/>
+							<Vertex xyz="708,1,-547" uv="1290,21"/>
+							<Vertex xyz="698,51,-554" uv="1162,536"/>
+							<Vertex xyz="712,1,-539" uv="1149,15"/>
+							<Vertex xyz="712,1,-539" uv="1149,15"/>
+							<Vertex xyz="698,51,-554" uv="1162,536"/>
+							<Vertex xyz="701,51,-547" uv="1018,528"/>
+							<Vertex xyz="712,1,-539" uv="1149,15"/>
+							<Vertex xyz="701,51,-547" uv="1018,528"/>
+							<Vertex xyz="712,1,-526" uv="920,5"/>
+							<Vertex xyz="698,51,-554" uv="1162,536"/>
+							<Vertex xyz="691,99,-552" uv="1105,1040"/>
+							<Vertex xyz="691,99,-543" uv="980,1033"/>
+							<Vertex xyz="698,51,-554" uv="1162,536"/>
+							<Vertex xyz="691,99,-543" uv="980,1033"/>
+							<Vertex xyz="701,51,-547" uv="1018,528"/>
+							<Vertex xyz="691,99,-552" uv="1105,1040"/>
+							<Vertex xyz="699,150,-545" uv="1094,1549"/>
+							<Vertex xyz="699,150,-537" uv="939,1542"/>
+							<Vertex xyz="691,99,-552" uv="1105,1040"/>
+							<Vertex xyz="699,150,-537" uv="939,1542"/>
+							<Vertex xyz="691,99,-543" uv="980,1033"/>
+							<Vertex xyz="701,1,-505" uv="419,-438"/>
+							<Vertex xyz="684,51,-532" uv="823,-329"/>
+							<Vertex xyz="689,11,-503" uv="731,148"/>
+							<Vertex xyz="701,1,-505" uv="419,-438"/>
+							<Vertex xyz="689,11,-503" uv="731,148"/>
+							<Vertex xyz="694,0,-502" uv="419,102"/>
+							<Vertex xyz="689,11,-503" uv="731,148"/>
+							<Vertex xyz="684,51,-532" uv="823,-329"/>
+							<Vertex xyz="680,20,-518" uv="1030,-318"/>
+							<Vertex xyz="689,11,-503" uv="731,148"/>
+							<Vertex xyz="680,20,-518" uv="1030,-318"/>
+							<Vertex xyz="678,11,-505" uv="1085,346"/>
+							<Vertex xyz="691,99,-543" uv="980,1033"/>
+							<Vertex xyz="699,150,-537" uv="939,1542"/>
+							<Vertex xyz="697,150,-528" uv="743,1534"/>
+							<Vertex xyz="691,99,-543" uv="980,1033"/>
+							<Vertex xyz="697,150,-528" uv="743,1534"/>
+							<Vertex xyz="689,99,-534" uv="819,1025"/>
+							<Vertex xyz="701,51,-547" uv="1018,528"/>
+							<Vertex xyz="691,99,-543" uv="980,1033"/>
+							<Vertex xyz="689,99,-534" uv="819,1025"/>
+							<Vertex xyz="701,51,-547" uv="1018,528"/>
+							<Vertex xyz="689,99,-534" uv="819,1025"/>
+							<Vertex xyz="699,51,-537" uv="821,518"/>
+							<Vertex xyz="737,5,-592" uv="363,1844"/>
+							<Vertex xyz="740,5,-590" uv="424,1874"/>
+							<Vertex xyz="741,0,-598" uv="256,2066"/>
+							<Vertex xyz="741,0,-598" uv="256,2066"/>
+							<Vertex xyz="740,5,-590" uv="424,1874"/>
+							<Vertex xyz="739,0,-591" uv="256,1871"/>
+							<Vertex xyz="737,5,-592" uv="363,1844"/>
+							<Vertex xyz="734,6,-584" uv="495,1595"/>
+							<Vertex xyz="738,6,-583" uv="618,1667"/>
+							<Vertex xyz="737,5,-592" uv="363,1844"/>
+							<Vertex xyz="738,6,-583" uv="618,1667"/>
+							<Vertex xyz="740,5,-590" uv="424,1874"/>
+							<Vertex xyz="739,0,-591" uv="1280,1871"/>
+							<Vertex xyz="740,5,-590" uv="424,1874"/>
+							<Vertex xyz="738,6,-583" uv="618,1667"/>
+							<Vertex xyz="739,0,-591" uv="1280,1871"/>
+							<Vertex xyz="738,6,-583" uv="618,1667"/>
+							<Vertex xyz="739,0,-583" uv="768,1676"/>
+							<Vertex xyz="734,6,-584" uv="495,1595"/>
+							<Vertex xyz="726,7,-576" uv="593,1232"/>
+							<Vertex xyz="734,7,-571" uv="688,1311"/>
+							<Vertex xyz="734,6,-584" uv="495,1595"/>
+							<Vertex xyz="734,7,-571" uv="688,1311"/>
+							<Vertex xyz="738,6,-583" uv="618,1667"/>
+							<Vertex xyz="739,0,-583" uv="768,1676"/>
+							<Vertex xyz="738,6,-583" uv="618,1667"/>
+							<Vertex xyz="734,7,-571" uv="688,1311"/>
+							<Vertex xyz="739,0,-583" uv="768,1676"/>
+							<Vertex xyz="734,7,-571" uv="688,1311"/>
+							<Vertex xyz="735,0,-570" uv="768,1310"/>
+							<Vertex xyz="726,7,-576" uv="593,1232"/>
+							<Vertex xyz="718,10,-570" uv="574,906"/>
+							<Vertex xyz="726,10,-564" uv="682,965"/>
+							<Vertex xyz="726,7,-576" uv="593,1232"/>
+							<Vertex xyz="726,10,-564" uv="682,965"/>
+							<Vertex xyz="734,7,-571" uv="688,1311"/>
+							<Vertex xyz="735,0,-570" uv="768,1310"/>
+							<Vertex xyz="734,7,-571" uv="688,1311"/>
+							<Vertex xyz="726,10,-564" uv="682,965"/>
+							<Vertex xyz="735,0,-570" uv="768,1310"/>
+							<Vertex xyz="726,10,-564" uv="682,965"/>
+							<Vertex xyz="728,0,-561" uv="768,961"/>
+							<Vertex xyz="718,10,-570" uv="574,906"/>
+							<Vertex xyz="707,11,-570" uv="446,619"/>
+							<Vertex xyz="716,11,-558" uv="670,585"/>
+							<Vertex xyz="718,10,-570" uv="574,906"/>
+							<Vertex xyz="716,11,-558" uv="670,585"/>
+							<Vertex xyz="726,10,-564" uv="682,965"/>
+							<Vertex xyz="728,0,-561" uv="768,961"/>
+							<Vertex xyz="726,10,-564" uv="682,965"/>
+							<Vertex xyz="716,11,-558" uv="670,585"/>
+							<Vertex xyz="728,0,-561" uv="768,961"/>
+							<Vertex xyz="716,11,-558" uv="670,585"/>
+							<Vertex xyz="718,0,-556" uv="768,607"/>
+							<Vertex xyz="707,11,-570" uv="446,619"/>
+							<Vertex xyz="700,26,-555" uv="585,181"/>
+							<Vertex xyz="716,11,-558" uv="670,585"/>
+							<Vertex xyz="718,0,-556" uv="768,607"/>
+							<Vertex xyz="716,11,-558" uv="670,585"/>
+							<Vertex xyz="700,26,-555" uv="585,181"/>
+							<Vertex xyz="718,0,-556" uv="768,607"/>
+							<Vertex xyz="700,26,-555" uv="585,181"/>
+							<Vertex xyz="708,1,-547" uv="768,182"/>
+							<Vertex xyz="712,1,-526" uv="920,5"/>
+							<Vertex xyz="701,51,-547" uv="1018,528"/>
+							<Vertex xyz="699,51,-537" uv="821,518"/>
+							<Vertex xyz="712,1,-526" uv="920,5"/>
+							<Vertex xyz="699,51,-537" uv="821,518"/>
+							<Vertex xyz="709,1,-513" uv="624,-7"/>
+							<Vertex xyz="699,51,-537" uv="821,518"/>
+							<Vertex xyz="689,99,-534" uv="819,1025"/>
+							<Vertex xyz="682,99,-530" uv="681,1019"/>
+							<Vertex xyz="699,51,-537" uv="821,518"/>
+							<Vertex xyz="682,99,-530" uv="681,1019"/>
+							<Vertex xyz="684,51,-532" uv="643,511"/>
+							<Vertex xyz="689,99,-534" uv="819,1025"/>
+							<Vertex xyz="697,150,-528" uv="743,1534"/>
+							<Vertex xyz="691,150,-523" uv="571,1528"/>
+							<Vertex xyz="689,99,-534" uv="819,1025"/>
+							<Vertex xyz="691,150,-523" uv="571,1528"/>
+							<Vertex xyz="682,99,-530" uv="681,1019"/>
+							<Vertex xyz="709,1,-513" uv="624,-7"/>
+							<Vertex xyz="699,51,-537" uv="821,518"/>
+							<Vertex xyz="684,51,-532" uv="643,511"/>
+							<Vertex xyz="709,1,-513" uv="624,-7"/>
+							<Vertex xyz="684,51,-532" uv="643,511"/>
+							<Vertex xyz="701,1,-505" uv="378,-16"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+							<Triangle ijk="36,37,38"/>
+							<Triangle ijk="39,40,41"/>
+							<Triangle ijk="42,43,44"/>
+							<Triangle ijk="45,46,47"/>
+							<Triangle ijk="48,49,50"/>
+							<Triangle ijk="51,52,53"/>
+							<Triangle ijk="54,55,56"/>
+							<Triangle ijk="57,58,59"/>
+							<Triangle ijk="60,61,62"/>
+							<Triangle ijk="63,64,65"/>
+							<Triangle ijk="66,67,68"/>
+							<Triangle ijk="69,70,71"/>
+							<Triangle ijk="72,73,74"/>
+							<Triangle ijk="75,76,77"/>
+							<Triangle ijk="78,79,80"/>
+							<Triangle ijk="81,82,83"/>
+							<Triangle ijk="84,85,86"/>
+							<Triangle ijk="87,88,89"/>
+							<Triangle ijk="90,91,92"/>
+							<Triangle ijk="93,94,95"/>
+							<Triangle ijk="96,97,98"/>
+							<Triangle ijk="99,100,101"/>
+							<Triangle ijk="102,103,104"/>
+							<Triangle ijk="105,106,107"/>
+							<Triangle ijk="108,109,110"/>
+							<Triangle ijk="111,112,113"/>
+							<Triangle ijk="114,115,116"/>
+							<Triangle ijk="117,118,119"/>
+							<Triangle ijk="120,121,122"/>
+							<Triangle ijk="123,124,125"/>
+							<Triangle ijk="126,127,128"/>
+							<Triangle ijk="129,130,131"/>
+							<Triangle ijk="132,133,134"/>
+							<Triangle ijk="135,136,137"/>
+							<Triangle ijk="138,139,140"/>
+							<Triangle ijk="141,142,143"/>
+							<Triangle ijk="144,145,146"/>
+							<Triangle ijk="147,148,149"/>
+							<Triangle ijk="150,151,152"/>
+							<Triangle ijk="153,154,155"/>
+							<Triangle ijk="156,157,158"/>
+							<Triangle ijk="159,160,161"/>
+							<Triangle ijk="162,163,164"/>
+							<Triangle ijk="165,166,167"/>
+							<Triangle ijk="168,169,170"/>
+							<Triangle ijk="171,172,173"/>
+							<Triangle ijk="174,175,176"/>
+							<Triangle ijk="177,178,179"/>
+							<Triangle ijk="180,181,182"/>
+							<Triangle ijk="183,184,185"/>
+							<Triangle ijk="186,187,188"/>
+							<Triangle ijk="189,190,191"/>
+							<Triangle ijk="192,193,194"/>
+							<Triangle ijk="195,196,197"/>
+							<Triangle ijk="198,199,200"/>
+							<Triangle ijk="201,202,203"/>
+							<Triangle ijk="204,205,206"/>
+							<Triangle ijk="207,208,209"/>
+							<Triangle ijk="210,211,212"/>
+							<Triangle ijk="213,214,215"/>
+							<Triangle ijk="216,217,218"/>
+							<Triangle ijk="219,220,221"/>
+							<Triangle ijk="222,223,224"/>
+							<Triangle ijk="225,226,227"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Planar GridModel" id="11A"/>
+			<ShapeMesh ver="3" texture="kmr_green_etif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="763,0,-250" uv="620,7480"/>
+							<Vertex xyz="632,0,-885" uv="13320,4860"/>
+							<Vertex xyz="446,0,-516" uv="5940,1140"/>
+							<Vertex xyz="948,0,-620" uv="8020,11180"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="1,0,3"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Split Model" id="119"/>
+			<ShapeMesh ver="3" texture="kmr_frametif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="763,0,-250" uv="3456,2048"/>
+							<Vertex xyz="859,-100,-300" uv="3456,0"/>
+							<Vertex xyz="1027,-100,-578" uv="4224,0"/>
+							<Vertex xyz="948,0,-620" uv="4224,2048"/>
+							<Vertex xyz="948,0,-620" uv="4224,2048"/>
+							<Vertex xyz="1091,-100,-688" uv="4356,0"/>
+							<Vertex xyz="1012,0,-730" uv="4356,2048"/>
+							<Vertex xyz="948,0,-620" uv="4224,2048"/>
+							<Vertex xyz="1027,-100,-578" uv="4224,0"/>
+							<Vertex xyz="1091,-100,-688" uv="4356,0"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="0,2,3"/>
+							<Triangle ijk="4,5,6"/>
+							<Triangle ijk="7,8,9"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o368" id="118"/>
+			<ShapeMesh ver="3" texture="">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="581,23,-373" rgba="8,44,0,255"/>
+							<Vertex xyz="579,24,-371" rgba="8,44,0,255"/>
+							<Vertex xyz="577,12,-369" rgba="29,120,7,255"/>
+							<Vertex xyz="579,12,-371" rgba="29,120,7,255"/>
+							<Vertex xyz="576,1,-368" rgba="8,44,0,255"/>
+							<Vertex xyz="579,1,-371" rgba="8,44,0,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="0,2,3"/>
+							<Triangle ijk="3,2,4"/>
+							<Triangle ijk="3,4,5"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="o368" id="117"/>
+			<ShapeMesh ver="3" texture="">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="581,23,-373" rgba="8,44,0,255"/>
+							<Vertex xyz="579,24,-371" rgba="8,44,0,255"/>
+							<Vertex xyz="577,12,-369" rgba="29,120,7,255"/>
+							<Vertex xyz="579,12,-371" rgba="29,120,7,255"/>
+							<Vertex xyz="576,1,-368" rgba="8,44,0,255"/>
+							<Vertex xyz="579,1,-371" rgba="8,44,0,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="0,2,3"/>
+							<Triangle ijk="3,2,4"/>
+							<Triangle ijk="3,4,5"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
@@ -488,28 +2228,28 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="422,0,-82" uv="-1328,80" rgba="92,77,54,-81"/>
-							<Vertex xyz="417,0,-61" uv="-1408,368" rgba="92,77,54,-81"/>
-							<Vertex xyz="438,0,-112" uv="-1088,-400" rgba="92,77,54,-81"/>
-							<Vertex xyz="518,0,-174" uv="208,-1392" rgba="92,77,54,-81"/>
-							<Vertex xyz="543,0,-170" uv="624,-1328" rgba="92,77,54,-81"/>
-							<Vertex xyz="564,0,-167" uv="928,-1280" rgba="92,77,54,-81"/>
-							<Vertex xyz="585,0,-146" uv="1280,-928" rgba="92,77,54,-81"/>
-							<Vertex xyz="593,0,-98" uv="1408,-176" rgba="92,77,54,-81"/>
-							<Vertex xyz="520,0,-25" uv="400,1120" rgba="92,77,54,-81"/>
-							<Vertex xyz="487,0,-46" uv="-240,624" rgba="92,77,54,-81"/>
-							<Vertex xyz="504,0,-58" uv="-16,432" rgba="92,77,54,-81"/>
-							<Vertex xyz="442,0,-24" uv="-1008,992" rgba="92,77,54,-81"/>
-							<Vertex xyz="466,0,-67" uv="-640,320" rgba="92,77,54,-81"/>
-							<Vertex xyz="478,0,-84" uv="-432,48" rgba="92,77,54,-81"/>
-							<Vertex xyz="482,0,2" uv="-352,1408" rgba="92,77,54,-81"/>
-							<Vertex xyz="500,0,-26" uv="-64,976" rgba="92,77,54,-81"/>
-							<Vertex xyz="518,0,-60" uv="192,432" rgba="92,77,54,-81"/>
-							<Vertex xyz="480,0,-98" uv="-416,-176" rgba="92,77,54,-81"/>
-							<Vertex xyz="446,0,-80" uv="-944,112" rgba="92,77,54,-81"/>
-							<Vertex xyz="560,0,-56" uv="-32,1344" rgba="92,77,54,-81"/>
-							<Vertex xyz="593,0,-98" uv="400,1120" rgba="92,77,54,-81"/>
-							<Vertex xyz="520,0,-25" uv="-352,1408" rgba="92,77,54,-81"/>
+							<Vertex xyz="422,0,-82" uv="-1328,80" rgba="92,77,54,175"/>
+							<Vertex xyz="417,0,-61" uv="-1408,368" rgba="92,77,54,175"/>
+							<Vertex xyz="438,0,-112" uv="-1088,-400" rgba="92,77,54,175"/>
+							<Vertex xyz="518,0,-174" uv="208,-1392" rgba="92,77,54,175"/>
+							<Vertex xyz="543,0,-170" uv="624,-1328" rgba="92,77,54,175"/>
+							<Vertex xyz="564,0,-167" uv="928,-1280" rgba="92,77,54,175"/>
+							<Vertex xyz="585,0,-146" uv="1280,-928" rgba="92,77,54,175"/>
+							<Vertex xyz="593,0,-98" uv="1408,-176" rgba="92,77,54,175"/>
+							<Vertex xyz="520,0,-25" uv="400,1120" rgba="92,77,54,175"/>
+							<Vertex xyz="487,0,-46" uv="-240,624" rgba="92,77,54,175"/>
+							<Vertex xyz="504,0,-58" uv="-16,432" rgba="92,77,54,175"/>
+							<Vertex xyz="442,0,-24" uv="-1008,992" rgba="92,77,54,175"/>
+							<Vertex xyz="466,0,-67" uv="-640,320" rgba="92,77,54,175"/>
+							<Vertex xyz="478,0,-84" uv="-432,48" rgba="92,77,54,175"/>
+							<Vertex xyz="482,0,2" uv="-352,1408" rgba="92,77,54,175"/>
+							<Vertex xyz="500,0,-26" uv="-64,976" rgba="92,77,54,175"/>
+							<Vertex xyz="518,0,-60" uv="192,432" rgba="92,77,54,175"/>
+							<Vertex xyz="480,0,-98" uv="-416,-176" rgba="92,77,54,175"/>
+							<Vertex xyz="446,0,-80" uv="-944,112" rgba="92,77,54,175"/>
+							<Vertex xyz="560,0,-56" uv="-32,1344" rgba="92,77,54,175"/>
+							<Vertex xyz="593,0,-98" uv="400,1120" rgba="92,77,54,175"/>
+							<Vertex xyz="520,0,-25" uv="-352,1408" rgba="92,77,54,175"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -550,7 +2290,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DinoLeg" id="114" hidden="true"/>
+			<MapObject name="DinoLeg" id="114"/>
 			<ShapeMesh ver="3" texture="kmr_mac_roof1tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -814,28 +2554,28 @@
 							<Vertex xyz="8,0,-24" uv="244,1584" rgba="92,77,54,255"/>
 							<Vertex xyz="-10,-134,8" uv="275,-24" rgba="198,174,138,255"/>
 							<Vertex xyz="13,0,-18" uv="256,1584" rgba="92,77,54,255"/>
-							<Vertex xyz="-85,-263,9" uv="-1328,80" rgba="92,77,54,-1"/>
-							<Vertex xyz="-69,-263,-21" uv="-1088,-400" rgba="92,77,54,-1"/>
-							<Vertex xyz="-90,-270,30" uv="-1408,368" rgba="92,77,54,-1"/>
-							<Vertex xyz="11,-263,-83" uv="208,-1392" rgba="92,77,54,-1"/>
-							<Vertex xyz="36,-263,-79" uv="624,-1328" rgba="92,77,54,-1"/>
-							<Vertex xyz="57,-263,-76" uv="928,-1280" rgba="92,77,54,-1"/>
-							<Vertex xyz="78,-263,-55" uv="1280,-928" rgba="92,77,54,-1"/>
-							<Vertex xyz="86,-263,-7" uv="1408,-176" rgba="92,77,54,-1"/>
-							<Vertex xyz="13,-263,66" uv="400,1120" rgba="92,77,54,-1"/>
-							<Vertex xyz="-20,-263,45" uv="-240,624" rgba="92,77,54,-1"/>
-							<Vertex xyz="-65,-270,67" uv="-1008,992" rgba="92,77,54,-1"/>
-							<Vertex xyz="-3,-263,33" uv="-16,432" rgba="92,77,54,-1"/>
-							<Vertex xyz="-41,-263,24" uv="-640,320" rgba="92,77,54,-1"/>
-							<Vertex xyz="-29,-263,7" uv="-432,48" rgba="92,77,54,-1"/>
-							<Vertex xyz="-25,-270,93" uv="-352,1408" rgba="92,77,54,-1"/>
-							<Vertex xyz="-7,-263,65" uv="-64,976" rgba="92,77,54,-1"/>
-							<Vertex xyz="11,-263,31" uv="192,432" rgba="92,77,54,-1"/>
-							<Vertex xyz="-27,-263,-7" uv="-416,-176" rgba="92,77,54,-1"/>
-							<Vertex xyz="-61,-263,11" uv="-944,112" rgba="92,77,54,-1"/>
-							<Vertex xyz="53,-263,35" uv="-32,1344" rgba="92,77,54,-1"/>
-							<Vertex xyz="13,-263,66" uv="-352,1408" rgba="92,77,54,-1"/>
-							<Vertex xyz="86,-263,-7" uv="400,1120" rgba="92,77,54,-1"/>
+							<Vertex xyz="-85,-263,9" uv="-1328,80" rgba="92,77,54,255"/>
+							<Vertex xyz="-69,-263,-21" uv="-1088,-400" rgba="92,77,54,255"/>
+							<Vertex xyz="-90,-270,30" uv="-1408,368" rgba="92,77,54,255"/>
+							<Vertex xyz="11,-263,-83" uv="208,-1392" rgba="92,77,54,255"/>
+							<Vertex xyz="36,-263,-79" uv="624,-1328" rgba="92,77,54,255"/>
+							<Vertex xyz="57,-263,-76" uv="928,-1280" rgba="92,77,54,255"/>
+							<Vertex xyz="78,-263,-55" uv="1280,-928" rgba="92,77,54,255"/>
+							<Vertex xyz="86,-263,-7" uv="1408,-176" rgba="92,77,54,255"/>
+							<Vertex xyz="13,-263,66" uv="400,1120" rgba="92,77,54,255"/>
+							<Vertex xyz="-20,-263,45" uv="-240,624" rgba="92,77,54,255"/>
+							<Vertex xyz="-65,-270,67" uv="-1008,992" rgba="92,77,54,255"/>
+							<Vertex xyz="-3,-263,33" uv="-16,432" rgba="92,77,54,255"/>
+							<Vertex xyz="-41,-263,24" uv="-640,320" rgba="92,77,54,255"/>
+							<Vertex xyz="-29,-263,7" uv="-432,48" rgba="92,77,54,255"/>
+							<Vertex xyz="-25,-270,93" uv="-352,1408" rgba="92,77,54,255"/>
+							<Vertex xyz="-7,-263,65" uv="-64,976" rgba="92,77,54,255"/>
+							<Vertex xyz="11,-263,31" uv="192,432" rgba="92,77,54,255"/>
+							<Vertex xyz="-27,-263,-7" uv="-416,-176" rgba="92,77,54,255"/>
+							<Vertex xyz="-61,-263,11" uv="-944,112" rgba="92,77,54,255"/>
+							<Vertex xyz="53,-263,35" uv="-32,1344" rgba="92,77,54,255"/>
+							<Vertex xyz="13,-263,66" uv="-352,1408" rgba="92,77,54,255"/>
+							<Vertex xyz="86,-263,-7" uv="400,1120" rgba="92,77,54,255"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -1055,7 +2795,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DinoClaws" id="113" hidden="true"/>
+			<MapObject name="DinoClaws" id="113"/>
 			<ShapeMesh ver="3" texture="kmr_mac_house7tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2096,7 +3836,7 @@
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
 			<MapObject name="g1" id="10E" dumped="true" fileOffset="25724"/>
-			<BoundingBox empty="false" min="-336,-100,-619" max="902,306,619"/>
+			<BoundingBox empty="false" min="-336,-600,-576" max="902,306,619"/>
 			<PropertyList>
 				<Property v="60,0,0"/>
 				<Property v="60,0,1"/>
@@ -11072,7 +12812,7 @@
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
 			<MapObject name="g19" id="6C" dumped="true" fileOffset="1FB7C"/>
-			<BoundingBox empty="false" min="-336,-100,-619" max="902,306,619"/>
+			<BoundingBox empty="false" min="-336,-600,-576" max="902,306,619"/>
 			<PropertyList>
 				<Property v="60,0,0"/>
 				<Property v="60,0,1"/>
@@ -11515,7 +13255,7 @@
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
 			<MapObject name="g88" id="58" dumped="true" fileOffset="1F010"/>
-			<BoundingBox empty="false" min="-233,-3,-516" max="595,240,45"/>
+			<BoundingBox empty="false" min="-233,-3,-516" max="680,240,45"/>
 			<PropertyList>
 				<Property v="60,0,1"/>
 				<Property v="60,0,4"/>
@@ -11649,7 +13389,7 @@
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
 			<MapObject name="g89" id="53" dumped="true" fileOffset="1ED34"/>
-			<BoundingBox empty="false" min="212,-3,-481" max="590,95,-175"/>
+			<BoundingBox empty="false" min="212,-3,-481" max="680,95,-175"/>
 			<PropertyList>
 				<Property v="60,0,1"/>
 				<Property v="60,0,4"/>
@@ -11722,6 +13462,18 @@
 							<Vertex xyz="572,1,-400"/>
 							<Vertex xyz="571,31,-399" uv="0,878"/>
 							<Vertex xyz="512,30,-388" uv="2048,878"/>
+							<Vertex xyz="634,30,-437" uv="2048,878"/>
+							<Vertex xyz="590,30,-398" uv="0,878"/>
+							<Vertex xyz="590,0,-398"/>
+							<Vertex xyz="634,30,-437" uv="2048,878"/>
+							<Vertex xyz="590,0,-398"/>
+							<Vertex xyz="634,0,-437" uv="2048,0"/>
+							<Vertex xyz="680,30,-468" uv="2048,878"/>
+							<Vertex xyz="636,30,-429" uv="0,878"/>
+							<Vertex xyz="636,0,-429"/>
+							<Vertex xyz="680,30,-468" uv="2048,878"/>
+							<Vertex xyz="636,0,-429"/>
+							<Vertex xyz="680,0,-468" uv="2048,0"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -11734,12 +13486,16 @@
 							<Triangle ijk="12,14,15"/>
 							<Triangle ijk="16,17,18"/>
 							<Triangle ijk="16,18,19"/>
+							<Triangle ijk="20,21,22"/>
+							<Triangle ijk="23,24,25"/>
+							<Triangle ijk="26,27,28"/>
+							<Triangle ijk="29,30,31"/>
 						</TriangleList>
 					</TriangleBatch>
 				</DisplayList>
 			</ShapeMesh>
 			<PropertyList>
-				<Property v="5C,0,10"/>
+				<Property v="5C,0,D"/>
 				<Property v="5F,0,0"/>
 			</PropertyList>
 		</Model>
@@ -12574,18 +14330,18 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="345,0,-176" uv="7072,3601"/>
-							<Vertex xyz="365,0,-175" uv="7475,3584"/>
-							<Vertex xyz="375,0,-255" uv="7680,5222"/>
-							<Vertex xyz="446,0,-516" uv="9129,10571"/>
-							<Vertex xyz="33,0,-480" uv="678,9831"/>
-							<Vertex xyz="440,0,-330" uv="9011,6758"/>
-							<Vertex xyz="525,0,-380" uv="10752,7782"/>
-							<Vertex xyz="0,0,-190" uv="0,3891"/>
-							<Vertex xyz="595,0,-391" uv="12188,8003"/>
-							<Vertex xyz="-233,0,-163" uv="-4775,3333"/>
-							<Vertex xyz="-219,0,0" uv="-4483,0"/>
-							<Vertex xyz="0,0,0"/>
+							<Vertex xyz="345,0,-176" uv="-860,-880"/>
+							<Vertex xyz="365,0,-175" uv="-880,-480"/>
+							<Vertex xyz="375,0,-255" uv="720,-280"/>
+							<Vertex xyz="446,0,-516" uv="5940,1140"/>
+							<Vertex xyz="33,0,-480" uv="5220,-7120"/>
+							<Vertex xyz="440,0,-330" uv="2220,1020"/>
+							<Vertex xyz="525,0,-380" uv="3220,2720"/>
+							<Vertex xyz="0,0,-190" uv="-580,-7780"/>
+							<Vertex xyz="595,0,-391" uv="3440,4120"/>
+							<Vertex xyz="-233,0,-163" uv="-1120,-12440"/>
+							<Vertex xyz="-219,0,0" uv="-4380,-12160"/>
+							<Vertex xyz="0,0,0" uv="-4380,-7780"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -12616,10 +14372,10 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="365,0,20" uv="7475,-410" rgba="163,193,163,255"/>
-							<Vertex xyz="365,0,-175" uv="7475,3584" rgba="163,193,163,255"/>
-							<Vertex xyz="0,0,-190" uv="0,3891" rgba="163,193,163,255"/>
-							<Vertex xyz="0,0,20" uv="0,-410" rgba="163,193,163,255"/>
+							<Vertex xyz="365,0,20" uv="-4780,-480" rgba="163,193,163,255"/>
+							<Vertex xyz="365,0,-175" uv="-880,-480" rgba="163,193,163,255"/>
+							<Vertex xyz="0,0,-190" uv="-580,-7780" rgba="163,193,163,255"/>
+							<Vertex xyz="0,0,20" uv="-4780,-7780" rgba="163,193,163,255"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -15729,7 +17485,7 @@
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
 			<MapObject name="g4" id="8" dumped="true" fileOffset="1C3C8"/>
-			<BoundingBox empty="false" min="-336,-100,-619" max="902,0,619"/>
+			<BoundingBox empty="false" min="-336,-100,-576" max="902,0,619"/>
 			<PropertyList>
 				<Property v="60,0,0"/>
 				<Property v="60,0,1"/>
@@ -15737,7 +17493,7 @@
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
 			<MapObject name="g98" id="7" dumped="true" fileOffset="1C328"/>
-			<BoundingBox empty="false" min="-336,-100,-619" max="902,0,619"/>
+			<BoundingBox empty="false" min="-336,-100,-576" max="902,0,619"/>
 			<PropertyList>
 				<Property v="60,0,1"/>
 				<Property v="60,0,4"/>
@@ -15752,14 +17508,14 @@
 					<F3DEX2 cmd="D9FFFFFF,400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="533,0,480" uv="10914,-9831"/>
-							<Vertex xyz="799,0,163" uv="16367,-3333"/>
-							<Vertex xyz="786,0,13" uv="16099,-273"/>
-							<Vertex xyz="532,0,211" uv="10903,-4325"/>
-							<Vertex xyz="120,0,516" uv="2463,-10571"/>
-							<Vertex xyz="31,0,275" uv="635,-5634"/>
-							<Vertex xyz="-138,0,210" uv="-2828,-4297"/>
-							<Vertex xyz="-197,0,250" uv="-4036,-5118"/>
+							<Vertex xyz="533,0,480" uv="-13980,2880"/>
+							<Vertex xyz="799,0,163" uv="-7640,8200"/>
+							<Vertex xyz="786,0,13" uv="-4640,7940"/>
+							<Vertex xyz="532,0,211" uv="-8600,2860"/>
+							<Vertex xyz="120,0,516" uv="-14700,-5380"/>
+							<Vertex xyz="31,0,275" uv="-9880,-7160"/>
+							<Vertex xyz="-138,0,210" uv="-8580,-10540"/>
+							<Vertex xyz="-197,0,250" uv="-9380,-11720"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -15802,8 +17558,6 @@
 							<Vertex xyz="-233,0,-163" uv="5760,2048"/>
 							<Vertex xyz="-293,-100,300" uv="6528,0"/>
 							<Vertex xyz="-197,0,250" uv="6528,2048"/>
-							<Vertex xyz="478,-100,-619" uv="4224,0"/>
-							<Vertex xyz="446,0,-516" uv="4224,2048"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -15818,10 +17572,6 @@
 							<Triangle ijk="10,12,13"/>
 							<Triangle ijk="13,12,14"/>
 							<Triangle ijk="13,14,15"/>
-							<Triangle ijk="7,6,16"/>
-							<Triangle ijk="7,16,17"/>
-							<Triangle ijk="17,16,11"/>
-							<Triangle ijk="17,11,10"/>
 						</TriangleList>
 					</TriangleBatch>
 				</DisplayList>
@@ -15900,21 +17650,21 @@
 					<F3DEX2 cmd="D9FFFFFF,400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="532,0,211" uv="10903,-4325"/>
-							<Vertex xyz="786,0,13" uv="16099,-273"/>
-							<Vertex xyz="571,0,-89" uv="11700,1820"/>
-							<Vertex xyz="481,0,-31" uv="9850,631"/>
-							<Vertex xyz="614,0,-156" uv="12573,3193"/>
-							<Vertex xyz="763,0,-250" uv="15627,5118"/>
-							<Vertex xyz="650,0,-234" uv="13318,4789"/>
-							<Vertex xyz="-219,0,0" uv="-4483,0"/>
-							<Vertex xyz="-197,0,250" uv="-4036,-5118"/>
-							<Vertex xyz="-138,0,210" uv="-2828,-4297"/>
-							<Vertex xyz="0,0,20" uv="0,-410"/>
-							<Vertex xyz="0,0,0"/>
-							<Vertex xyz="31,0,275" uv="635,-5634"/>
-							<Vertex xyz="365,0,20" uv="7475,-410"/>
-							<Vertex xyz="420,0,-28" uv="8602,563"/>
+							<Vertex xyz="532,0,211" uv="-8600,2860"/>
+							<Vertex xyz="786,0,13" uv="-4640,7940"/>
+							<Vertex xyz="571,0,-89" uv="-2600,3640"/>
+							<Vertex xyz="481,0,-31" uv="-3760,1840"/>
+							<Vertex xyz="614,0,-156" uv="-1260,4500"/>
+							<Vertex xyz="763,0,-250" uv="620,7480"/>
+							<Vertex xyz="650,0,-234" uv="300,5220"/>
+							<Vertex xyz="-219,0,0" uv="-4380,-12160"/>
+							<Vertex xyz="-197,0,250" uv="-9380,-11720"/>
+							<Vertex xyz="-138,0,210" uv="-8580,-10540"/>
+							<Vertex xyz="0,0,20" uv="-4780,-7780"/>
+							<Vertex xyz="0,0,0" uv="-4380,-7780"/>
+							<Vertex xyz="31,0,275" uv="-9880,-7160"/>
+							<Vertex xyz="365,0,20" uv="-4780,-480"/>
+							<Vertex xyz="420,0,-28" uv="-3820,620"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -15935,20 +17685,20 @@
 					<F3DEX2 cmd="D9FFFFFF,200000"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="365,0,-175" uv="7475,3584"/>
-							<Vertex xyz="420,0,-128" uv="8602,2611"/>
-							<Vertex xyz="449,0,-129" uv="9197,2646"/>
-							<Vertex xyz="499,0,-161" uv="10214,3300"/>
-							<Vertex xyz="526,0,-204" uv="10774,4180"/>
-							<Vertex xyz="560,0,-276" uv="11462,5655"/>
-							<Vertex xyz="440,0,-330" uv="9011,6758"/>
-							<Vertex xyz="375,0,-255" uv="7680,5222"/>
-							<Vertex xyz="365,0,20" uv="7475,-410"/>
-							<Vertex xyz="420,0,-28" uv="8602,563"/>
-							<Vertex xyz="595,0,-391" uv="12188,8003"/>
-							<Vertex xyz="525,0,-380" uv="10752,7782"/>
-							<Vertex xyz="650,0,-234" uv="13318,4789"/>
-							<Vertex xyz="763,0,-250" uv="15627,5118"/>
+							<Vertex xyz="365,0,-175" uv="-880,-480"/>
+							<Vertex xyz="420,0,-128" uv="-1820,620"/>
+							<Vertex xyz="449,0,-129" uv="-1800,1200"/>
+							<Vertex xyz="499,0,-161" uv="-1160,2200"/>
+							<Vertex xyz="526,0,-204" uv="-300,2740"/>
+							<Vertex xyz="560,0,-276" uv="1140,3420"/>
+							<Vertex xyz="440,0,-330" uv="2220,1020"/>
+							<Vertex xyz="375,0,-255" uv="720,-280"/>
+							<Vertex xyz="365,0,20" uv="-4780,-480"/>
+							<Vertex xyz="420,0,-28" uv="-3820,620"/>
+							<Vertex xyz="595,0,-391" uv="3440,4120"/>
+							<Vertex xyz="525,0,-380" uv="3220,2720"/>
+							<Vertex xyz="650,0,-234" uv="300,5220"/>
+							<Vertex xyz="763,0,-250" uv="620,7480"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -15974,7 +17724,7 @@
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
 			<MapObject name="g97" id="1" dumped="true" fileOffset="1BFE8"/>
-			<BoundingBox empty="false" min="574,-5,-235" max="615,30,-198"/>
+			<BoundingBox empty="false" min="574,-600,-235" max="615,-565,-198"/>
 			<PropertyList>
 				<Property v="60,0,0"/>
 				<Property v="60,0,1"/>
@@ -15989,65 +17739,65 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="603,30,-231" uv="555,512" rgba="51,105,105,255"/>
-							<Vertex xyz="603,15,-231" uv="555,171" rgba="17,38,38,255"/>
-							<Vertex xyz="611,15,-216" uv="384,171" rgba="17,38,38,255"/>
-							<Vertex xyz="611,30,-216" uv="384,512" rgba="51,105,105,255"/>
-							<Vertex xyz="603,15,-202" uv="213,171" rgba="17,38,38,255"/>
-							<Vertex xyz="603,30,-202" uv="213,512" rgba="51,105,105,255"/>
-							<Vertex xyz="586,15,-202" uv="43,171" rgba="17,38,38,255"/>
-							<Vertex xyz="586,30,-202" uv="43,512" rgba="51,105,105,255"/>
-							<Vertex xyz="586,30,-231" uv="725,512" rgba="51,105,105,255"/>
-							<Vertex xyz="586,15,-231" uv="725,171" rgba="17,38,38,255"/>
-							<Vertex xyz="586,30,-202" uv="1067,512" rgba="51,105,105,255"/>
-							<Vertex xyz="586,15,-202" uv="1067,171" rgba="17,38,38,255"/>
-							<Vertex xyz="578,15,-216" uv="896,171" rgba="17,38,38,255"/>
-							<Vertex xyz="578,30,-216" uv="896,512" rgba="51,105,105,255"/>
-							<Vertex xyz="599,-5,-200" uv="233,286" rgba="200,200,200,255"/>
-							<Vertex xyz="599,17,-200" uv="233,13" rgba="200,200,200,255"/>
-							<Vertex xyz="582,17,-204" uv="574,13" rgba="200,200,200,255"/>
-							<Vertex xyz="582,-5,-204" uv="574,286" rgba="200,200,200,255"/>
-							<Vertex xyz="582,-5,-204" uv="574,286" rgba="200,200,200,255"/>
-							<Vertex xyz="578,17,-221" uv="916,13" rgba="200,200,200,255"/>
-							<Vertex xyz="578,-5,-221" uv="916,286" rgba="200,200,200,255"/>
-							<Vertex xyz="578,-5,-221" uv="916,286" rgba="200,200,200,255"/>
-							<Vertex xyz="590,17,-233" uv="1257,13" rgba="200,200,200,255"/>
-							<Vertex xyz="590,-5,-233" uv="1257,286" rgba="200,200,200,255"/>
-							<Vertex xyz="590,-5,-233" uv="1257,286" rgba="200,200,200,255"/>
-							<Vertex xyz="607,17,-229" uv="1598,13" rgba="200,200,200,255"/>
-							<Vertex xyz="607,-5,-229" uv="1598,286" rgba="200,200,200,255"/>
-							<Vertex xyz="607,-5,-229" uv="1598,286" rgba="200,200,200,255"/>
-							<Vertex xyz="611,17,-212" uv="1940,13" rgba="200,200,200,255"/>
-							<Vertex xyz="611,-5,-212" uv="1940,286" rgba="200,200,200,255"/>
-							<Vertex xyz="611,-5,-212" uv="1940,286" rgba="200,200,200,255"/>
-							<Vertex xyz="599,17,-200" uv="2281,13" rgba="200,200,200,255"/>
-							<Vertex xyz="599,-5,-200" uv="2281,286" rgba="200,200,200,255"/>
-							<Vertex xyz="574,30,-216" uv="243,-16" rgba="200,200,200,255"/>
-							<Vertex xyz="578,30,-216" uv="244,-63" rgba="200,200,200,255"/>
-							<Vertex xyz="586,30,-231" uv="389,-142" rgba="200,200,200,255"/>
-							<Vertex xyz="584,30,-235" uv="429,-118" rgba="200,200,200,255"/>
-							<Vertex xyz="584,30,-198" uv="61,-127" rgba="200,200,200,255"/>
-							<Vertex xyz="586,30,-202" uv="103,-149" rgba="200,200,200,255"/>
-							<Vertex xyz="605,30,-198" uv="66,-339" rgba="200,200,200,255"/>
-							<Vertex xyz="603,30,-202" uv="107,-314" rgba="200,200,200,255"/>
-							<Vertex xyz="615,30,-216" uv="253,-441" rgba="200,200,200,255"/>
-							<Vertex xyz="611,30,-216" uv="252,-394" rgba="200,200,200,255"/>
-							<Vertex xyz="605,30,-235" uv="434,-330" rgba="200,200,200,255"/>
-							<Vertex xyz="603,30,-231" uv="393,-307" rgba="200,200,200,255"/>
-							<Vertex xyz="584,17,-235" uv="1365,0" rgba="200,200,200,255"/>
-							<Vertex xyz="584,30,-235" uv="1365,512" rgba="200,200,200,255"/>
-							<Vertex xyz="605,30,-235" uv="1024,512" rgba="200,200,200,255"/>
-							<Vertex xyz="605,17,-235" uv="1024,0" rgba="200,200,200,255"/>
-							<Vertex xyz="574,17,-216" uv="1707,0" rgba="200,200,200,255"/>
-							<Vertex xyz="574,30,-216" uv="1707,512" rgba="200,200,200,255"/>
-							<Vertex xyz="615,30,-216" uv="683,512" rgba="200,200,200,255"/>
-							<Vertex xyz="615,17,-216" uv="683,0" rgba="200,200,200,255"/>
-							<Vertex xyz="584,17,-198" uv="2048,0" rgba="200,200,200,255"/>
-							<Vertex xyz="584,30,-198" uv="2048,512" rgba="200,200,200,255"/>
-							<Vertex xyz="605,30,-198" uv="341,512" rgba="200,200,200,255"/>
-							<Vertex xyz="605,17,-198" uv="341,0" rgba="200,200,200,255"/>
-							<Vertex xyz="584,30,-198" uv="0,512" rgba="200,200,200,255"/>
-							<Vertex xyz="584,17,-198" rgba="200,200,200,255"/>
+							<Vertex xyz="603,-565,-231" uv="555,512" rgba="51,105,105,255"/>
+							<Vertex xyz="603,-580,-231" uv="555,171" rgba="17,38,38,255"/>
+							<Vertex xyz="611,-580,-216" uv="384,171" rgba="17,38,38,255"/>
+							<Vertex xyz="611,-565,-216" uv="384,512" rgba="51,105,105,255"/>
+							<Vertex xyz="603,-580,-202" uv="213,171" rgba="17,38,38,255"/>
+							<Vertex xyz="603,-565,-202" uv="213,512" rgba="51,105,105,255"/>
+							<Vertex xyz="586,-580,-202" uv="43,171" rgba="17,38,38,255"/>
+							<Vertex xyz="586,-565,-202" uv="43,512" rgba="51,105,105,255"/>
+							<Vertex xyz="586,-565,-231" uv="725,512" rgba="51,105,105,255"/>
+							<Vertex xyz="586,-580,-231" uv="725,171" rgba="17,38,38,255"/>
+							<Vertex xyz="586,-565,-202" uv="1067,512" rgba="51,105,105,255"/>
+							<Vertex xyz="586,-580,-202" uv="1067,171" rgba="17,38,38,255"/>
+							<Vertex xyz="578,-580,-216" uv="896,171" rgba="17,38,38,255"/>
+							<Vertex xyz="578,-565,-216" uv="896,512" rgba="51,105,105,255"/>
+							<Vertex xyz="599,-600,-200" uv="233,286" rgba="200,200,200,255"/>
+							<Vertex xyz="599,-578,-200" uv="233,13" rgba="200,200,200,255"/>
+							<Vertex xyz="582,-578,-204" uv="574,13" rgba="200,200,200,255"/>
+							<Vertex xyz="582,-600,-204" uv="574,286" rgba="200,200,200,255"/>
+							<Vertex xyz="582,-600,-204" uv="574,286" rgba="200,200,200,255"/>
+							<Vertex xyz="578,-578,-221" uv="916,13" rgba="200,200,200,255"/>
+							<Vertex xyz="578,-600,-221" uv="916,286" rgba="200,200,200,255"/>
+							<Vertex xyz="578,-600,-221" uv="916,286" rgba="200,200,200,255"/>
+							<Vertex xyz="590,-578,-233" uv="1257,13" rgba="200,200,200,255"/>
+							<Vertex xyz="590,-600,-233" uv="1257,286" rgba="200,200,200,255"/>
+							<Vertex xyz="590,-600,-233" uv="1257,286" rgba="200,200,200,255"/>
+							<Vertex xyz="607,-578,-229" uv="1598,13" rgba="200,200,200,255"/>
+							<Vertex xyz="607,-600,-229" uv="1598,286" rgba="200,200,200,255"/>
+							<Vertex xyz="607,-600,-229" uv="1598,286" rgba="200,200,200,255"/>
+							<Vertex xyz="611,-578,-212" uv="1940,13" rgba="200,200,200,255"/>
+							<Vertex xyz="611,-600,-212" uv="1940,286" rgba="200,200,200,255"/>
+							<Vertex xyz="611,-600,-212" uv="1940,286" rgba="200,200,200,255"/>
+							<Vertex xyz="599,-578,-200" uv="2281,13" rgba="200,200,200,255"/>
+							<Vertex xyz="599,-600,-200" uv="2281,286" rgba="200,200,200,255"/>
+							<Vertex xyz="574,-565,-216" uv="243,-16" rgba="200,200,200,255"/>
+							<Vertex xyz="578,-565,-216" uv="244,-63" rgba="200,200,200,255"/>
+							<Vertex xyz="586,-565,-231" uv="389,-142" rgba="200,200,200,255"/>
+							<Vertex xyz="584,-565,-235" uv="429,-118" rgba="200,200,200,255"/>
+							<Vertex xyz="584,-565,-198" uv="61,-127" rgba="200,200,200,255"/>
+							<Vertex xyz="586,-565,-202" uv="103,-149" rgba="200,200,200,255"/>
+							<Vertex xyz="605,-565,-198" uv="66,-339" rgba="200,200,200,255"/>
+							<Vertex xyz="603,-565,-202" uv="107,-314" rgba="200,200,200,255"/>
+							<Vertex xyz="615,-565,-216" uv="253,-441" rgba="200,200,200,255"/>
+							<Vertex xyz="611,-565,-216" uv="252,-394" rgba="200,200,200,255"/>
+							<Vertex xyz="605,-565,-235" uv="434,-330" rgba="200,200,200,255"/>
+							<Vertex xyz="603,-565,-231" uv="393,-307" rgba="200,200,200,255"/>
+							<Vertex xyz="584,-578,-235" uv="1365,0" rgba="200,200,200,255"/>
+							<Vertex xyz="584,-565,-235" uv="1365,512" rgba="200,200,200,255"/>
+							<Vertex xyz="605,-565,-235" uv="1024,512" rgba="200,200,200,255"/>
+							<Vertex xyz="605,-578,-235" uv="1024,0" rgba="200,200,200,255"/>
+							<Vertex xyz="574,-578,-216" uv="1707,0" rgba="200,200,200,255"/>
+							<Vertex xyz="574,-565,-216" uv="1707,512" rgba="200,200,200,255"/>
+							<Vertex xyz="615,-565,-216" uv="683,512" rgba="200,200,200,255"/>
+							<Vertex xyz="615,-578,-216" uv="683,0" rgba="200,200,200,255"/>
+							<Vertex xyz="584,-578,-198" uv="2048,0" rgba="200,200,200,255"/>
+							<Vertex xyz="584,-565,-198" uv="2048,512" rgba="200,200,200,255"/>
+							<Vertex xyz="605,-565,-198" uv="341,512" rgba="200,200,200,255"/>
+							<Vertex xyz="605,-578,-198" uv="341,0" rgba="200,200,200,255"/>
+							<Vertex xyz="584,-565,-198" uv="0,512" rgba="200,200,200,255"/>
+							<Vertex xyz="584,-578,-198" rgba="200,200,200,255"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -16110,8 +17860,393 @@
 	</Models>
 	<Colliders>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Root" id="2B"/>
+			<MapObject name="Root" id="33"/>
 			<HitObject type="ROOT"/>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="DrawnCollider" id="32" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="1012,0,-730"/>
+						<Vertex xyz="943,0,-773"/>
+						<Vertex xyz="956,0,-692"/>
+						<Vertex xyz="871,0,-837" uv="9888,7856"/>
+						<Vertex xyz="742,0,-864" uv="10320,5792"/>
+						<Vertex xyz="943,0,-773" uv="8864,9008"/>
+						<Vertex xyz="1012,0,-730" uv="7696,9808"/>
+						<Vertex xyz="956,0,-692" uv="7568,9216"/>
+						<Vertex xyz="948,0,-620" uv="6416,9088"/>
+						<Vertex xyz="943,0,-773" uv="8864,9008"/>
+						<Vertex xyz="742,0,-864" uv="10320,5792"/>
+						<Vertex xyz="956,0,-692" uv="7568,9216"/>
+						<Vertex xyz="948,0,-620" uv="6416,9088"/>
+						<Vertex xyz="956,0,-692" uv="7568,9216"/>
+						<Vertex xyz="755,0,-777" uv="10656,4032"/>
+						<Vertex xyz="742,0,-864" uv="10320,5792"/>
+						<Vertex xyz="755,0,-777" uv="10656,4032"/>
+						<Vertex xyz="956,0,-692" uv="7568,9216"/>
+						<Vertex xyz="755,0,-777" uv="10656,4032"/>
+						<Vertex xyz="755,0,-777" uv="10656,4032"/>
+						<Vertex xyz="956,0,-692" uv="7568,9216"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="1,1,2"/>
+						<Triangle ijk="3,4,5"/>
+						<Triangle ijk="6,7,8"/>
+						<Triangle ijk="9,10,11"/>
+						<Triangle ijk="12,13,14"/>
+						<Triangle ijk="15,16,17"/>
+						<Triangle ijk="18,19,20"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="HullCollider" id="31" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="1009,100,-852" uv="3188,1024"/>
+						<Vertex xyz="943,0,-773" uv="1541,0"/>
+						<Vertex xyz="943,100,-773" uv="1541,1024"/>
+						<Vertex xyz="1009,0,-852" uv="3188,0"/>
+						<Vertex xyz="937,100,-916" uv="4729,1024"/>
+						<Vertex xyz="937,0,-916" uv="4729,0"/>
+						<Vertex xyz="871,100,-837" uv="6376,1024"/>
+						<Vertex xyz="871,0,-837" uv="6376,0"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="1,0,3"/>
+						<Triangle ijk="4,3,0"/>
+						<Triangle ijk="3,4,5"/>
+						<Triangle ijk="6,5,4"/>
+						<Triangle ijk="5,6,7"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="NewLZ_Coll" id="30" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="937,0,-916" uv="1024,-2048"/>
+						<Vertex xyz="871,0,-837" uv="1024,-1024"/>
+						<Vertex xyz="1009,0,-852" uv="0,-2048"/>
+						<Vertex xyz="1009,0,-852" uv="0,-2048"/>
+						<Vertex xyz="871,0,-837" uv="1024,-1024"/>
+						<Vertex xyz="943,0,-773" uv="0,-1024"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="3,4,5"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="Split Collider" id="2F" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="763,0,-250"/>
+						<Vertex xyz="763,100,-250"/>
+						<Vertex xyz="948,100,-620"/>
+						<Vertex xyz="948,0,-620"/>
+						<Vertex xyz="948,0,-620"/>
+						<Vertex xyz="948,100,-620"/>
+						<Vertex xyz="1012,100,-730"/>
+						<Vertex xyz="1012,0,-730"/>
+						<Vertex xyz="1012,0,-730"/>
+						<Vertex xyz="1012,100,-730"/>
+						<Vertex xyz="943,100,-773"/>
+						<Vertex xyz="943,0,-773"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="0,2,3"/>
+						<Triangle ijk="4,5,6"/>
+						<Triangle ijk="4,6,7"/>
+						<Triangle ijk="8,9,10"/>
+						<Triangle ijk="8,10,11"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="Split Collider" id="2E" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="784,0,-753"/>
+						<Vertex xyz="784,100,-753"/>
+						<Vertex xyz="698,100,-563"/>
+						<Vertex xyz="698,0,-563"/>
+						<Vertex xyz="871,0,-837"/>
+						<Vertex xyz="871,100,-837"/>
+						<Vertex xyz="784,100,-753"/>
+						<Vertex xyz="871,0,-837"/>
+						<Vertex xyz="784,100,-753"/>
+						<Vertex xyz="784,0,-753"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="0,2,3"/>
+						<Triangle ijk="4,5,6"/>
+						<Triangle ijk="7,8,9"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="HullCollider" id="2D" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="695,100,-438" uv="784,1024"/>
+						<Vertex xyz="660,100,-464" uv="0,1024"/>
+						<Vertex xyz="660,0,-464"/>
+						<Vertex xyz="695,0,-438" uv="784,0"/>
+						<Vertex xyz="723,100,-463" uv="1704,1024"/>
+						<Vertex xyz="723,0,-463" uv="1704,0"/>
+						<Vertex xyz="697,100,-508" uv="2509,1024"/>
+						<Vertex xyz="697,0,-508" uv="2509,0"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="2,3,0"/>
+						<Triangle ijk="4,0,3"/>
+						<Triangle ijk="3,5,4"/>
+						<Triangle ijk="6,4,5"/>
+						<Triangle ijk="5,7,6"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="tree1" id="2C" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="738,0,-599"/>
+						<Vertex xyz="739,5,-592"/>
+						<Vertex xyz="738,0,-593"/>
+						<Vertex xyz="738,0,-593"/>
+						<Vertex xyz="739,5,-592"/>
+						<Vertex xyz="739,6,-585"/>
+						<Vertex xyz="738,0,-593"/>
+						<Vertex xyz="739,6,-585"/>
+						<Vertex xyz="739,0,-585"/>
+						<Vertex xyz="739,0,-585"/>
+						<Vertex xyz="739,6,-585"/>
+						<Vertex xyz="737,7,-572"/>
+						<Vertex xyz="739,0,-585"/>
+						<Vertex xyz="737,7,-572"/>
+						<Vertex xyz="739,0,-572"/>
+						<Vertex xyz="739,0,-572"/>
+						<Vertex xyz="737,7,-572"/>
+						<Vertex xyz="732,10,-563"/>
+						<Vertex xyz="739,0,-572"/>
+						<Vertex xyz="732,10,-563"/>
+						<Vertex xyz="735,0,-561"/>
+						<Vertex xyz="706,20,-557"/>
+						<Vertex xyz="704,20,-538"/>
+						<Vertex xyz="711,20,-548"/>
+						<Vertex xyz="736,5,-594"/>
+						<Vertex xyz="735,6,-585"/>
+						<Vertex xyz="739,6,-585"/>
+						<Vertex xyz="736,5,-594"/>
+						<Vertex xyz="739,6,-585"/>
+						<Vertex xyz="739,5,-592"/>
+						<Vertex xyz="735,6,-585"/>
+						<Vertex xyz="729,7,-574"/>
+						<Vertex xyz="737,7,-572"/>
+						<Vertex xyz="735,6,-585"/>
+						<Vertex xyz="737,7,-572"/>
+						<Vertex xyz="739,6,-585"/>
+						<Vertex xyz="729,7,-574"/>
+						<Vertex xyz="723,10,-567"/>
+						<Vertex xyz="732,10,-563"/>
+						<Vertex xyz="729,7,-574"/>
+						<Vertex xyz="732,10,-563"/>
+						<Vertex xyz="737,7,-572"/>
+						<Vertex xyz="723,10,-567"/>
+						<Vertex xyz="710,11,-565"/>
+						<Vertex xyz="724,11,-555"/>
+						<Vertex xyz="723,10,-567"/>
+						<Vertex xyz="724,11,-555"/>
+						<Vertex xyz="732,10,-563"/>
+						<Vertex xyz="710,11,-565"/>
+						<Vertex xyz="706,20,-557"/>
+						<Vertex xyz="711,20,-548"/>
+						<Vertex xyz="710,11,-565"/>
+						<Vertex xyz="711,20,-548"/>
+						<Vertex xyz="724,11,-555"/>
+						<Vertex xyz="735,0,-561"/>
+						<Vertex xyz="732,10,-563"/>
+						<Vertex xyz="724,11,-555"/>
+						<Vertex xyz="735,0,-561"/>
+						<Vertex xyz="724,11,-555"/>
+						<Vertex xyz="727,0,-553"/>
+						<Vertex xyz="732,0,-587"/>
+						<Vertex xyz="735,6,-585"/>
+						<Vertex xyz="736,5,-594"/>
+						<Vertex xyz="732,0,-587"/>
+						<Vertex xyz="736,5,-594"/>
+						<Vertex xyz="734,0,-595"/>
+						<Vertex xyz="734,0,-595"/>
+						<Vertex xyz="736,5,-594"/>
+						<Vertex xyz="738,0,-599"/>
+						<Vertex xyz="736,5,-594"/>
+						<Vertex xyz="739,5,-592"/>
+						<Vertex xyz="738,0,-599"/>
+						<Vertex xyz="729,0,-576"/>
+						<Vertex xyz="729,7,-574"/>
+						<Vertex xyz="735,6,-585"/>
+						<Vertex xyz="729,0,-576"/>
+						<Vertex xyz="735,6,-585"/>
+						<Vertex xyz="732,0,-587"/>
+						<Vertex xyz="727,0,-553"/>
+						<Vertex xyz="724,11,-555"/>
+						<Vertex xyz="711,20,-548"/>
+						<Vertex xyz="727,0,-553"/>
+						<Vertex xyz="711,20,-548"/>
+						<Vertex xyz="711,0,-549"/>
+						<Vertex xyz="711,0,-549"/>
+						<Vertex xyz="711,20,-548"/>
+						<Vertex xyz="704,20,-538"/>
+						<Vertex xyz="711,0,-549"/>
+						<Vertex xyz="704,20,-538"/>
+						<Vertex xyz="703,0,-540"/>
+						<Vertex xyz="698,0,-563"/>
+						<Vertex xyz="706,20,-557"/>
+						<Vertex xyz="710,11,-565"/>
+						<Vertex xyz="698,0,-563"/>
+						<Vertex xyz="710,11,-565"/>
+						<Vertex xyz="711,0,-566"/>
+						<Vertex xyz="711,0,-566"/>
+						<Vertex xyz="710,11,-565"/>
+						<Vertex xyz="723,10,-567"/>
+						<Vertex xyz="711,0,-566"/>
+						<Vertex xyz="723,10,-567"/>
+						<Vertex xyz="721,0,-569"/>
+						<Vertex xyz="721,0,-569"/>
+						<Vertex xyz="723,10,-567"/>
+						<Vertex xyz="729,7,-574"/>
+						<Vertex xyz="721,0,-569"/>
+						<Vertex xyz="729,7,-574"/>
+						<Vertex xyz="729,0,-576"/>
+						<Vertex xyz="704,0,-530"/>
+						<Vertex xyz="704,100,-530"/>
+						<Vertex xyz="704,100,-517"/>
+						<Vertex xyz="704,0,-530"/>
+						<Vertex xyz="704,100,-517"/>
+						<Vertex xyz="704,0,-517"/>
+						<Vertex xyz="703,0,-540"/>
+						<Vertex xyz="703,100,-540"/>
+						<Vertex xyz="704,100,-530"/>
+						<Vertex xyz="703,0,-540"/>
+						<Vertex xyz="704,100,-530"/>
+						<Vertex xyz="704,0,-530"/>
+						<Vertex xyz="704,0,-517"/>
+						<Vertex xyz="704,100,-517"/>
+						<Vertex xyz="697,100,-508"/>
+						<Vertex xyz="704,0,-517"/>
+						<Vertex xyz="697,100,-508"/>
+						<Vertex xyz="697,0,-508"/>
+						<Vertex xyz="698,0,-563"/>
+						<Vertex xyz="698,100,-563"/>
+						<Vertex xyz="703,100,-540"/>
+						<Vertex xyz="698,0,-563"/>
+						<Vertex xyz="703,100,-540"/>
+						<Vertex xyz="703,0,-540"/>
+						<Vertex xyz="697,0,-508"/>
+						<Vertex xyz="697,100,-508"/>
+						<Vertex xyz="682,100,-519"/>
+						<Vertex xyz="697,0,-508"/>
+						<Vertex xyz="682,100,-519"/>
+						<Vertex xyz="682,0,-519"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="3,4,5"/>
+						<Triangle ijk="6,7,8"/>
+						<Triangle ijk="9,10,11"/>
+						<Triangle ijk="12,13,14"/>
+						<Triangle ijk="15,16,17"/>
+						<Triangle ijk="18,19,20"/>
+						<Triangle ijk="21,22,23"/>
+						<Triangle ijk="24,25,26"/>
+						<Triangle ijk="27,28,29"/>
+						<Triangle ijk="30,31,32"/>
+						<Triangle ijk="33,34,35"/>
+						<Triangle ijk="36,37,38"/>
+						<Triangle ijk="39,40,41"/>
+						<Triangle ijk="42,43,44"/>
+						<Triangle ijk="45,46,47"/>
+						<Triangle ijk="48,49,50"/>
+						<Triangle ijk="51,52,53"/>
+						<Triangle ijk="54,55,56"/>
+						<Triangle ijk="57,58,59"/>
+						<Triangle ijk="60,61,62"/>
+						<Triangle ijk="63,64,65"/>
+						<Triangle ijk="66,67,68"/>
+						<Triangle ijk="69,70,71"/>
+						<Triangle ijk="72,73,74"/>
+						<Triangle ijk="75,76,77"/>
+						<Triangle ijk="78,79,80"/>
+						<Triangle ijk="81,82,83"/>
+						<Triangle ijk="84,85,86"/>
+						<Triangle ijk="87,88,89"/>
+						<Triangle ijk="90,91,92"/>
+						<Triangle ijk="93,94,95"/>
+						<Triangle ijk="96,97,98"/>
+						<Triangle ijk="99,100,101"/>
+						<Triangle ijk="102,103,104"/>
+						<Triangle ijk="105,106,107"/>
+						<Triangle ijk="108,109,110"/>
+						<Triangle ijk="111,112,113"/>
+						<Triangle ijk="114,115,116"/>
+						<Triangle ijk="117,118,119"/>
+						<Triangle ijk="120,121,122"/>
+						<Triangle ijk="123,124,125"/>
+						<Triangle ijk="126,127,128"/>
+						<Triangle ijk="129,130,131"/>
+						<Triangle ijk="132,133,134"/>
+						<Triangle ijk="135,136,137"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="MeshCollider" id="2B" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="754,0,-777" uv="11216,4400"/>
+						<Vertex xyz="763,0,-250" uv="1056,6496"/>
+						<Vertex xyz="948,0,-620" uv="6976,9456"/>
+						<Vertex xyz="763,0,-250" uv="1056,6496"/>
+						<Vertex xyz="754,0,-777" uv="11216,4400"/>
+						<Vertex xyz="568,0,-408" uv="5312,1424"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="3,4,5"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
 			<MapObject name="g72" id="2A" dumped="true" fileOffset="10FC"/>
@@ -16989,12 +19124,12 @@
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
 					<VertexTable>
-						<Vertex xyz="574,30,-216"/>
-						<Vertex xyz="584,30,-198"/>
-						<Vertex xyz="605,30,-198"/>
-						<Vertex xyz="615,30,-216"/>
-						<Vertex xyz="605,30,-235"/>
-						<Vertex xyz="584,30,-235"/>
+						<Vertex xyz="574,-565,-216"/>
+						<Vertex xyz="584,-565,-198"/>
+						<Vertex xyz="605,-565,-198"/>
+						<Vertex xyz="615,-565,-216"/>
+						<Vertex xyz="605,-565,-235"/>
+						<Vertex xyz="584,-565,-235"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -17113,8 +19248,8 @@
 						<Vertex xyz="375,100,-255"/>
 						<Vertex xyz="351,100,-190"/>
 						<Vertex xyz="351,0,-190"/>
-						<Vertex xyz="615,0,-370"/>
-						<Vertex xyz="615,100,-370"/>
+						<Vertex xyz="598,0,-393"/>
+						<Vertex xyz="598,100,-393"/>
 						<Vertex xyz="599,100,-352"/>
 						<Vertex xyz="599,0,-352"/>
 						<Vertex xyz="565,100,-358"/>
@@ -17155,14 +19290,18 @@
 						<Vertex xyz="782,100,-28"/>
 						<Vertex xyz="763,100,-250"/>
 						<Vertex xyz="763,0,-250"/>
-						<Vertex xyz="615,100,-370"/>
-						<Vertex xyz="615,0,-370"/>
+						<Vertex xyz="672,0,-456"/>
+						<Vertex xyz="672,100,-456"/>
+						<Vertex xyz="598,100,-393"/>
+						<Vertex xyz="672,0,-456"/>
+						<Vertex xyz="598,100,-393"/>
+						<Vertex xyz="598,0,-393"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
 						<Triangle ijk="0,2,3"/>
-						<Triangle ijk="3,2,4"/>
-						<Triangle ijk="3,4,5"/>
+						<Triangle ijk="4,5,6"/>
+						<Triangle ijk="7,8,9"/>
 					</TriangleList>
 				</TriangleBatch>
 			</HitMesh>
@@ -17394,18 +19533,18 @@
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
 					<VertexTable>
-						<Vertex xyz="605,0,-235"/>
-						<Vertex xyz="605,30,-235"/>
-						<Vertex xyz="615,30,-216"/>
-						<Vertex xyz="615,0,-216"/>
-						<Vertex xyz="605,30,-198"/>
-						<Vertex xyz="605,0,-198"/>
-						<Vertex xyz="584,30,-198"/>
-						<Vertex xyz="584,0,-198"/>
-						<Vertex xyz="574,30,-216"/>
-						<Vertex xyz="574,0,-216"/>
-						<Vertex xyz="584,30,-235"/>
-						<Vertex xyz="584,0,-235"/>
+						<Vertex xyz="605,-595,-235"/>
+						<Vertex xyz="605,-565,-235"/>
+						<Vertex xyz="615,-565,-216"/>
+						<Vertex xyz="615,-595,-216"/>
+						<Vertex xyz="605,-565,-198"/>
+						<Vertex xyz="605,-595,-198"/>
+						<Vertex xyz="584,-565,-198"/>
+						<Vertex xyz="584,-595,-198"/>
+						<Vertex xyz="574,-565,-216"/>
+						<Vertex xyz="574,-595,-216"/>
+						<Vertex xyz="584,-565,-235"/>
+						<Vertex xyz="584,-595,-235"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -17501,10 +19640,10 @@
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
 					<VertexTable>
-						<Vertex xyz="778,0,-75"/>
-						<Vertex xyz="763,0,-250"/>
-						<Vertex xyz="516,0,-456"/>
-						<Vertex xyz="456,0,-394"/>
+						<Vertex xyz="1036,0,-564"/>
+						<Vertex xyz="1099,0,-798"/>
+						<Vertex xyz="852,0,-1004"/>
+						<Vertex xyz="714,0,-883"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -17512,7 +19651,7 @@
 					</TriangleList>
 				</TriangleBatch>
 			</HitMesh>
-			<Camera type="TYPE_2" flag="false" boomLength="450.000000" boomPitch="17.000000" viewPitch="-7.000000" posA="840,779,-73" posB="457,-75,-395" posC="779,0,-75"/>
+			<Camera type="TYPE_2" flag="true" boomLength="450.000000" boomPitch="17.000000" viewPitch="-7.000000" posA="1099,779,-554" posB="716,-75,-876" posC="1038,0,-556"/>
 		</Zone>
 		<Zone ver="0">
 			<MapObject name="o1" id="0" hidden="true" dumped="true" fileOffset="1698"/>
@@ -17526,8 +19665,8 @@
 						<Vertex xyz="533,0,480"/>
 						<Vertex xyz="58,0,20"/>
 						<Vertex xyz="799,0,163"/>
-						<Vertex xyz="778,0,-75"/>
-						<Vertex xyz="456,0,-394"/>
+						<Vertex xyz="1036,0,-564"/>
+						<Vertex xyz="714,0,-883"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -17544,7 +19683,10 @@
 	</Zones>
 	<Markers>
 		<Marker ver="6" type="Root">
-			<MapObject name="Root" id="22"/>
+			<MapObject name="Root" id="23"/>
+		</Marker>
+		<Marker ver="6" type="Entry" pos="894,0,-784" yaw="-135.000000">
+			<MapObject name="Entry5" id="22"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="557,0,-50" yaw="0.000000">
 			<MapObject name="Pos_SandVFX" id="21"/>
@@ -17595,10 +19737,10 @@
 		<Marker ver="6" type="Position" pos="-110,-80,-35" yaw="0.000000">
 			<MapObject name="JumpDest_802458B4" id="12"/>
 		</Marker>
-		<Marker ver="6" type="Position" pos="594,30,-216" yaw="0.000000">
+		<Marker ver="6" type="Position" pos="594,-565,-216" yaw="0.000000">
 			<MapObject name="JumpDest_80252BFC" id="11"/>
 		</Marker>
-		<Marker ver="6" type="Position" pos="594,30,-216" yaw="0.000000">
+		<Marker ver="6" type="Position" pos="594,-565,-216" yaw="0.000000">
 			<MapObject name="JumpDest_80250E6C" id="10"/>
 		</Marker>
 		<Marker ver="6" type="Group">
@@ -17656,7 +19798,7 @@
 		<Marker ver="6" type="Group">
 			<MapObject name="Entrances" id="4"/>
 		</Marker>
-		<Marker ver="6" type="Entry" pos="594,30,-216" yaw="180.000000">
+		<Marker ver="6" type="Entry" pos="594,-565,-216" yaw="180.000000">
 			<MapObject name="Entry4" id="3"/>
 		</Marker>
 		<Marker ver="6" type="Entry" pos="100,44,-40" yaw="90.000000">

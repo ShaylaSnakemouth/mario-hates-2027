@@ -12,7 +12,6 @@
 	Call  SetNpcPos     ( 00000001  220`  30`  -80` )
 	Call  SetNpcPos     ( 00000000  720`  220`  -150` )
 	Call  SetNpcYaw     ( 00000000  270` )
-	Call  EnableGroup   ( ~Model:g94 .False )
 	Call  EnableGroup   ( ~Model:g100 .True )
 	Call  UseSettingsFrom   ( .Cam:Default  550`  0`  20` )
 	Call  SetPanTarget  ( .Cam:Default  550`  0`  20` )
@@ -128,7 +127,7 @@
 	%
 	Thread
 		Wait 8`
-    	Call SetPlayerAnimation ( 0001002B )
+    	Call SetPlayerAnimation ( 0008001F )
 	EndThread
 	Exec $Script_DinoFootRotate
 	ExecWait $Script_DinoFootMove
@@ -136,9 +135,15 @@
 	%
 	% DINO STOMP ANIM
 	%
-	
+
+	Wait 115`
+
+	Call DisablePlayerPhysics ( .False )
+	Call ResetCam ( .Cam:Default *Fixed[2.0] )
+	Call  EnableGroup   ( ~Model:g100 .False )
 	Call  ClearAmbientSounds    ( 000000FA )
 	Wait  100`
+	Call DisablePlayerInput ( .False )
 	Return
 	End
 }
@@ -258,6 +263,14 @@
 
 #new:Script $Script_MarioFallFromFoot
 {
+	Thread                                                     
+		Wait  18`                                              
+		Call  PlaySoundAtPlayer ( .Sound:PaperGlide1 00000000 )	
+		Wait  30`                                              
+		Call  PlaySoundAtPlayer ( .Sound:PaperGlide2 00000000 )
+		Wait  28`                                              
+		Call  PlaySoundAtPlayer ( .Sound:PaperGlide1 00000000 )	
+	EndThread                                                  	
 	Wait 5`
 	Sub *MapVar[4] 15`
 	Add *MapVar[5] 10`
