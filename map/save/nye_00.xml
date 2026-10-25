@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_00" author="unnamed" background="kmr_bg" textures="kmr_tex">
 	<Editor>
-		<Camera pos="443.416565,109.682281,-53.475658" pitch="27.239994" yaw="0.960004"/>
-		<Camera pos="864.337891,65536.000000,-196.050003"/>
-		<Camera pos="65536.000000,-1.546150,-225.623672"/>
-		<Camera pos="500.615479,11.282100,65536.000000"/>
+		<Camera pos="-39.452110,495.586670,699.877441" pitch="29.960175" yaw="1.920289"/>
+		<Camera pos="-314.350464,65536.000000,78.048462"/>
+		<Camera pos="65536.000000,101.467384,38.573059"/>
+		<Camera pos="-302.456787,-22.630522,65536.000000"/>
 	</Editor>
 	<ModelTree>
 		<Node name="Root" id="32">
@@ -62,23 +62,28 @@
 		</Node>
 	</ModelTree>
 	<ColliderTree>
-		<Node name="Root" id="E">
+		<Node name="Root" id="13">
 			<Node name="Stage" id="0"/>
 			<Node name="Exits" id="2">
 				<Node name="Entry0_coll" id="1"/>
 			</Node>
-			<Node name="ExitGuards" id="4">
+			<Node name="ExitGuards" id="5">
 				<Node name="npc_barrier_w" id="3"/>
+				<Node name="Entry0_Guard_coll" id="4"/>
 			</Node>
-			<Node name="MeshCollider" id="5"/>
 			<Node name="MeshCollider" id="6"/>
 			<Node name="MeshCollider" id="7"/>
 			<Node name="MeshCollider" id="8"/>
 			<Node name="MeshCollider" id="9"/>
 			<Node name="MeshCollider" id="A"/>
 			<Node name="MeshCollider" id="B"/>
-			<Node name="IceStomp_Interact_coll" id="C"/>
-			<Node name="FireSmash_Interact_coll" id="D"/>
+			<Node name="MeshCollider" id="C"/>
+			<Node name="IceStomp_Interact_coll" id="D"/>
+			<Node name="FireSmash_Interact_coll" id="E"/>
+			<Node name="HullCollider" id="F"/>
+			<Node name="Split Collider" id="10"/>
+			<Node name="HullCollider" id="11"/>
+			<Node name="HullCollider" id="12"/>
 		</Node>
 	</ColliderTree>
 	<ZoneTree>
@@ -2347,6 +2352,18 @@
 							<Vertex xyz="-190,-30,-77" uv="14848,1280" rgba="209,184,158,255"/>
 							<Vertex xyz="-190,-10,-77" uv="14848,2048" rgba="209,184,158,255"/>
 							<Vertex xyz="-315,-42,-77" uv="17664,1280" rgba="209,184,158,255"/>
+							<Vertex xyz="571,29,-253" uv="4325,2048" rgba="209,184,158,255"/>
+							<Vertex xyz="651,9,-253" uv="1271,1280" rgba="209,184,158,255"/>
+							<Vertex xyz="651,29,-253" uv="1271,2048" rgba="209,184,158,255"/>
+							<Vertex xyz="571,9,-253" uv="4325,1280" rgba="209,184,158,255"/>
+							<Vertex xyz="651,49,-253" uv="4019,2048" rgba="209,184,158,255"/>
+							<Vertex xyz="729,23,-253" uv="1576,1280" rgba="209,184,158,255"/>
+							<Vertex xyz="729,49,-253" uv="1576,2048" rgba="209,184,158,255"/>
+							<Vertex xyz="651,23,-253" uv="4019,1280" rgba="209,184,158,255"/>
+							<Vertex xyz="778,49,-270" uv="1576,1280" rgba="209,184,158,255"/>
+							<Vertex xyz="729,69,-253" uv="4019,2048" rgba="209,184,158,255"/>
+							<Vertex xyz="729,49,-253" uv="4019,1280" rgba="209,184,158,255"/>
+							<Vertex xyz="778,69,-270" uv="1576,2048" rgba="209,184,158,255"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -2363,6 +2380,12 @@
 							<Triangle ijk="11,12,13"/>
 							<Triangle ijk="14,15,16"/>
 							<Triangle ijk="15,14,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="19,18,21"/>
+							<Triangle ijk="22,23,24"/>
+							<Triangle ijk="23,22,25"/>
+							<Triangle ijk="26,27,28"/>
+							<Triangle ijk="27,26,29"/>
 						</TriangleList>
 					</TriangleBatch>
 				</DisplayList>
@@ -3221,11 +3244,197 @@
 	</Models>
 	<Colliders>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Root" id="E"/>
+			<MapObject name="Root" id="13"/>
 			<HitObject type="ROOT"/>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="FireSmash_Interact_coll" id="D"/>
+			<MapObject name="HullCollider" id="12"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="-385,100,197" uv="467,800"/>
+						<Vertex xyz="-500,0,240" uv="-1704,0"/>
+						<Vertex xyz="-500,100,240" uv="-1704,800"/>
+						<Vertex xyz="-385,0,197" uv="467,0"/>
+						<Vertex xyz="-315,100,85" uv="2768,800"/>
+						<Vertex xyz="-315,0,85" uv="2768,0"/>
+						<Vertex xyz="-500,100,-50" uv="-7704,800"/>
+						<Vertex xyz="-315,0,-77" uv="-9704,0"/>
+						<Vertex xyz="-315,100,-77" uv="-9704,800"/>
+						<Vertex xyz="-500,0,-50" uv="-7704,0"/>
+						<Vertex xyz="-500,0,50" uv="-3704,0"/>
+						<Vertex xyz="-500,100,50" uv="-3704,800"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="1,0,3"/>
+						<Triangle ijk="4,3,0"/>
+						<Triangle ijk="3,4,5"/>
+						<Triangle ijk="6,7,8"/>
+						<Triangle ijk="7,6,9"/>
+						<Triangle ijk="10,2,1"/>
+						<Triangle ijk="2,10,11"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="HullCollider" id="11"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="-306,0,84" uv="-7157,800"/>
+						<Vertex xyz="-306,-39,-77" uv="-9749,0"/>
+						<Vertex xyz="-306,0,-77" uv="-9749,800"/>
+						<Vertex xyz="-306,-39,-77" uv="-9749,0"/>
+						<Vertex xyz="-306,0,84" uv="-7157,800"/>
+						<Vertex xyz="-306,-39,85" uv="-7157,0"/>
+						<Vertex xyz="-190,159,77" uv="-5153,800"/>
+						<Vertex xyz="-315,-40,85" uv="-7157,0"/>
+						<Vertex xyz="-315,144,85" uv="-7157,800"/>
+						<Vertex xyz="-190,-25,77" uv="-5153,0"/>
+						<Vertex xyz="-100,159,77" uv="-3713,800"/>
+						<Vertex xyz="-100,-25,77" uv="-3713,0"/>
+						<Vertex xyz="28,159,10" uv="-1401,800"/>
+						<Vertex xyz="28,-25,10" uv="-1401,0"/>
+						<Vertex xyz="100,159,-70" uv="320,800"/>
+						<Vertex xyz="100,-25,-70" uv="320,0"/>
+						<Vertex xyz="0,159,-200" uv="4000,800"/>
+						<Vertex xyz="100,-25,-253" uv="2400,0"/>
+						<Vertex xyz="100,159,-253" uv="2400,800"/>
+						<Vertex xyz="0,-25,-200" uv="4000,0"/>
+						<Vertex xyz="-100,159,-100" uv="6262,800"/>
+						<Vertex xyz="-100,-25,-100" uv="6262,0"/>
+						<Vertex xyz="-179,159,-79" uv="7570,800"/>
+						<Vertex xyz="-179,-25,-79" uv="7570,0"/>
+						<Vertex xyz="-190,159,-77" uv="7749,800"/>
+						<Vertex xyz="-190,-25,-77" uv="7749,0"/>
+						<Vertex xyz="-315,144,-77" uv="9749,800"/>
+						<Vertex xyz="-315,-40,-77" uv="9749,0"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="3,4,5"/>
+						<Triangle ijk="6,7,8"/>
+						<Triangle ijk="7,6,9"/>
+						<Triangle ijk="10,9,6"/>
+						<Triangle ijk="9,10,11"/>
+						<Triangle ijk="12,11,10"/>
+						<Triangle ijk="11,12,13"/>
+						<Triangle ijk="14,13,12"/>
+						<Triangle ijk="13,14,15"/>
+						<Triangle ijk="16,17,18"/>
+						<Triangle ijk="17,16,19"/>
+						<Triangle ijk="20,19,16"/>
+						<Triangle ijk="19,20,21"/>
+						<Triangle ijk="22,21,20"/>
+						<Triangle ijk="21,22,23"/>
+						<Triangle ijk="24,23,22"/>
+						<Triangle ijk="23,24,25"/>
+						<Triangle ijk="26,25,24"/>
+						<Triangle ijk="25,26,27"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="Split Collider" id="10"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="100,-25,-70"/>
+						<Vertex xyz="545,159,-70" uv="909,800"/>
+						<Vertex xyz="545,-25,-70" uv="909,0"/>
+						<Vertex xyz="100,159,-70" uv="0,800"/>
+						<Vertex xyz="545,159,-253" uv="909,800"/>
+						<Vertex xyz="100,159,-253" uv="0,800"/>
+						<Vertex xyz="100,-25,-253"/>
+						<Vertex xyz="545,-25,-253" uv="909,0"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="1,0,3"/>
+						<Triangle ijk="4,5,6"/>
+						<Triangle ijk="6,7,4"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="HullCollider" id="F"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="748,159,17" uv="909,800"/>
+						<Vertex xyz="725,84,-35"/>
+						<Vertex xyz="725,159,-35" uv="0,800"/>
+						<Vertex xyz="748,84,17" uv="909,0"/>
+						<Vertex xyz="839,159,23" uv="2368,800"/>
+						<Vertex xyz="839,84,23" uv="2368,0"/>
+						<Vertex xyz="907,159,-16" uv="3623,800"/>
+						<Vertex xyz="907,84,-16" uv="3623,0"/>
+						<Vertex xyz="944,159,-115" uv="5314,800"/>
+						<Vertex xyz="944,84,-115" uv="5314,0"/>
+						<Vertex xyz="917,159,-239" uv="7344,800"/>
+						<Vertex xyz="917,84,-239" uv="7344,0"/>
+						<Vertex xyz="900,159,-300" uv="8357,800"/>
+						<Vertex xyz="900,84,-300" uv="8357,0"/>
+						<Vertex xyz="822,159,-396" uv="10336,800"/>
+						<Vertex xyz="822,84,-396" uv="10336,0"/>
+						<Vertex xyz="778,159,-270" uv="12472,800"/>
+						<Vertex xyz="778,84,-270" uv="12472,0"/>
+						<Vertex xyz="703,54,-70"/>
+						<Vertex xyz="725,159,-35" uv="909,800"/>
+						<Vertex xyz="725,54,-35" uv="909,0"/>
+						<Vertex xyz="703,159,-70" uv="0,800"/>
+						<Vertex xyz="545,-25,-70"/>
+						<Vertex xyz="703,159,-70" uv="909,800"/>
+						<Vertex xyz="703,-25,-70" uv="909,0"/>
+						<Vertex xyz="545,159,-70" uv="0,800"/>
+						<Vertex xyz="545,-25,-253"/>
+						<Vertex xyz="729,-25,-253" uv="909,0"/>
+						<Vertex xyz="729,159,-253" uv="909,800"/>
+						<Vertex xyz="545,159,-253" uv="0,800"/>
+						<Vertex xyz="778,54,-270" uv="10336,0"/>
+						<Vertex xyz="729,159,-253" uv="12472,800"/>
+						<Vertex xyz="729,54,-253" uv="12472,0"/>
+						<Vertex xyz="778,159,-270" uv="10336,800"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="1,0,3"/>
+						<Triangle ijk="4,3,0"/>
+						<Triangle ijk="3,4,5"/>
+						<Triangle ijk="6,5,4"/>
+						<Triangle ijk="5,6,7"/>
+						<Triangle ijk="8,7,6"/>
+						<Triangle ijk="7,8,9"/>
+						<Triangle ijk="10,9,8"/>
+						<Triangle ijk="9,10,11"/>
+						<Triangle ijk="12,11,10"/>
+						<Triangle ijk="11,12,13"/>
+						<Triangle ijk="14,13,12"/>
+						<Triangle ijk="13,14,15"/>
+						<Triangle ijk="16,15,14"/>
+						<Triangle ijk="15,16,17"/>
+						<Triangle ijk="18,19,20"/>
+						<Triangle ijk="19,18,21"/>
+						<Triangle ijk="22,23,24"/>
+						<Triangle ijk="23,22,25"/>
+						<Triangle ijk="26,27,28"/>
+						<Triangle ijk="28,29,26"/>
+						<Triangle ijk="30,31,32"/>
+						<Triangle ijk="31,30,33"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="FireSmash_Interact_coll" id="E"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3267,7 +3476,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="IceStomp_Interact_coll" id="C"/>
+			<MapObject name="IceStomp_Interact_coll" id="D"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3309,7 +3518,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="B"/>
+			<MapObject name="MeshCollider" id="C"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3377,7 +3586,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="A"/>
+			<MapObject name="MeshCollider" id="B"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3424,7 +3633,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="9"/>
+			<MapObject name="MeshCollider" id="A"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3472,7 +3681,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="8"/>
+			<MapObject name="MeshCollider" id="9"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3608,7 +3817,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="7"/>
+			<MapObject name="MeshCollider" id="8"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3715,7 +3924,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="6"/>
+			<MapObject name="MeshCollider" id="7"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3759,28 +3968,28 @@
 						<Vertex xyz="-373,0,-202" uv="4040,1560"/>
 						<Vertex xyz="-500,0,-125" uv="2500,-980"/>
 						<Vertex xyz="-427,0,-101" uv="2020,480"/>
-						<Vertex xyz="-302,0,-77" uv="1540,2980"/>
+						<Vertex xyz="-306,0,-77" uv="1540,2980"/>
 						<Vertex xyz="-373,0,-202" uv="4040,1560"/>
 						<Vertex xyz="-427,0,-101" uv="2020,480"/>
-						<Vertex xyz="-302,0,-77" uv="1540,2980"/>
+						<Vertex xyz="-306,0,-77" uv="1540,2980"/>
 						<Vertex xyz="-427,0,-101" uv="2020,480"/>
 						<Vertex xyz="-401,0,-39" uv="780,1000"/>
-						<Vertex xyz="-302,0,77" uv="-1540,2980"/>
-						<Vertex xyz="-302,0,-77" uv="1540,2980"/>
+						<Vertex xyz="-306,0,77" uv="-1540,2980"/>
+						<Vertex xyz="-306,0,-77" uv="1540,2980"/>
 						<Vertex xyz="-401,0,-39" uv="780,1000"/>
-						<Vertex xyz="-302,0,77" uv="-1540,2980"/>
+						<Vertex xyz="-306,0,77" uv="-1540,2980"/>
 						<Vertex xyz="-401,0,-39" uv="780,1000"/>
 						<Vertex xyz="-401,0,39" uv="-780,1000"/>
-						<Vertex xyz="-373,0,202" uv="-4040,1560"/>
-						<Vertex xyz="-302,0,77" uv="-1540,2980"/>
+						<Vertex xyz="-385,0,197" uv="-4040,1560"/>
+						<Vertex xyz="-306,0,77" uv="-1540,2980"/>
 						<Vertex xyz="-401,0,39" uv="-780,1000"/>
-						<Vertex xyz="-373,0,202" uv="-4040,1560"/>
+						<Vertex xyz="-385,0,197" uv="-4040,1560"/>
 						<Vertex xyz="-401,0,39" uv="-780,1000"/>
 						<Vertex xyz="-427,0,101" uv="-2020,480"/>
-						<Vertex xyz="-500,0,250" uv="-5000,-980"/>
-						<Vertex xyz="-373,0,202" uv="-4040,1560"/>
+						<Vertex xyz="-500,0,240" uv="-5000,-980"/>
+						<Vertex xyz="-385,0,197" uv="-4040,1560"/>
 						<Vertex xyz="-427,0,101" uv="-2020,480"/>
-						<Vertex xyz="-500,0,250" uv="-5000,-980"/>
+						<Vertex xyz="-500,0,240" uv="-5000,-980"/>
 						<Vertex xyz="-427,0,101" uv="-2020,480"/>
 						<Vertex xyz="-500,0,125" uv="-2500,-980"/>
 					</VertexTable>
@@ -3811,7 +4020,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="5"/>
+			<MapObject name="MeshCollider" id="6"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3819,15 +4028,9 @@
 						<Vertex xyz="639,29,-223" uv="176,120" rgba="160,107,52,255"/>
 						<Vertex xyz="651,29,-253" uv="80,120" rgba="160,107,52,255"/>
 						<Vertex xyz="651,14,-253" uv="80,0" rgba="160,107,52,255"/>
-						<Vertex xyz="703,29,-70" uv="-336,120" rgba="160,107,52,255"/>
-						<Vertex xyz="674,29,-70" uv="-104,120" rgba="160,107,52,255"/>
-						<Vertex xyz="674,-25,-70" uv="-104,-312" rgba="160,107,52,255"/>
 						<Vertex xyz="657,-11,-159" uv="32,-200" rgba="160,107,52,255"/>
 						<Vertex xyz="640,-11,-114" uv="168,-200" rgba="160,107,52,255"/>
 						<Vertex xyz="640,29,-114" uv="168,120" rgba="160,107,52,255"/>
-						<Vertex xyz="674,-25,-70" uv="-104,-312" rgba="160,107,52,255"/>
-						<Vertex xyz="703,-25,-70" uv="-336,-312" rgba="160,107,52,255"/>
-						<Vertex xyz="703,29,-70" uv="-336,120" rgba="160,107,52,255"/>
 						<Vertex xyz="703,54,-70" uv="-336,320" rgba="160,107,52,255"/>
 						<Vertex xyz="689,54,-157" uv="-224,320" rgba="160,107,52,255"/>
 						<Vertex xyz="689,29,-157" uv="-224,120" rgba="160,107,52,255"/>
@@ -3867,9 +4070,6 @@
 						<Vertex xyz="562,-25,-97" uv="792,-312" rgba="160,107,52,255"/>
 						<Vertex xyz="593,-25,-70" uv="544,-312" rgba="160,107,52,255"/>
 						<Vertex xyz="593,-11,-70" uv="544,-200" rgba="160,107,52,255"/>
-						<Vertex xyz="593,-25,-70" uv="544,-312" rgba="160,107,52,255"/>
-						<Vertex xyz="674,-25,-70" uv="-104,-312" rgba="160,107,52,255"/>
-						<Vertex xyz="674,-11,-70" uv="-104,-200" rgba="160,107,52,255"/>
 						<Vertex xyz="778,84,-270" uv="8790,-2048" rgba="160,107,52,255"/>
 						<Vertex xyz="811,54,-168" uv="9555,-2351" rgba="160,107,52,255"/>
 						<Vertex xyz="811,84,-168" uv="9555,-2048" rgba="160,107,52,255"/>
@@ -3882,9 +4082,6 @@
 						<Vertex xyz="593,-11,-70" uv="544,-200" rgba="160,107,52,255"/>
 						<Vertex xyz="562,-11,-97" uv="792,-200" rgba="160,107,52,255"/>
 						<Vertex xyz="562,-25,-97" uv="792,-312" rgba="160,107,52,255"/>
-						<Vertex xyz="674,-11,-70" uv="-104,-200" rgba="160,107,52,255"/>
-						<Vertex xyz="593,-11,-70" uv="544,-200" rgba="160,107,52,255"/>
-						<Vertex xyz="593,-25,-70" uv="544,-312" rgba="160,107,52,255"/>
 						<Vertex xyz="725,54,-35" uv="11091,-2351" rgba="160,107,52,255"/>
 						<Vertex xyz="783,84,-103" uv="10150,-2048" rgba="160,107,52,255"/>
 						<Vertex xyz="783,54,-103" uv="10150,-2351" rgba="160,107,52,255"/>
@@ -3982,17 +4179,41 @@
 						<Triangle ijk="105,106,107"/>
 						<Triangle ijk="108,109,110"/>
 						<Triangle ijk="111,112,113"/>
-						<Triangle ijk="114,115,116"/>
-						<Triangle ijk="117,118,119"/>
-						<Triangle ijk="120,121,122"/>
-						<Triangle ijk="123,124,125"/>
 					</TriangleList>
 				</TriangleBatch>
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="ExitGuards" id="4"/>
+			<MapObject name="ExitGuards" id="5"/>
 			<HitObject type="GROUP"/>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="Entry0_Guard_coll" id="4"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="-600,100,50" uv="1600,1600"/>
+						<Vertex xyz="-600,0,-50"/>
+						<Vertex xyz="-600,100,-50" uv="0,1600"/>
+						<Vertex xyz="-600,0,50" uv="1600,0"/>
+						<Vertex xyz="-500,100,50" uv="3200,1600"/>
+						<Vertex xyz="-500,0,50" uv="3200,0"/>
+						<Vertex xyz="-600,100,-50" uv="6400,1600"/>
+						<Vertex xyz="-500,0,-50" uv="4800,0"/>
+						<Vertex xyz="-500,100,-50" uv="4800,1600"/>
+						<Vertex xyz="-600,0,-50" uv="6400,0"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="1,0,3"/>
+						<Triangle ijk="4,3,0"/>
+						<Triangle ijk="3,4,5"/>
+						<Triangle ijk="6,7,8"/>
+						<Triangle ijk="7,6,9"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="18000" surface="0">
 			<MapObject name="npc_barrier_w" id="3"/>
