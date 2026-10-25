@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_00" author="unnamed" background="kmr_bg" textures="kmr_tex">
 	<Editor>
-		<Camera pos="-400.000000,124.036812,496.844696" pitch="10.000000" yaw="0.000000"/>
+		<Camera pos="-387.136658,124.036812,441.382904" pitch="10.000000" yaw="0.000000"/>
 		<Camera pos="-314.350464,65536.000000,78.048462"/>
 		<Camera pos="65536.000000,101.467384,38.573059"/>
 		<Camera pos="-302.456787,-22.630522,65536.000000"/>
@@ -123,7 +123,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="31" hidden="true"/>
+			<MapObject name="Split Model" id="31"/>
 			<ShapeMesh ver="3" texture="iwa_s_road_2tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -162,7 +162,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="30" hidden="true"/>
+			<MapObject name="Split Model" id="30"/>
 			<ShapeMesh ver="3" texture="iwa_s_road_2tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -242,7 +242,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CylinderModel" id="2F" hidden="true"/>
+			<MapObject name="CylinderModel" id="2F"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -364,7 +364,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CylinderModel" id="2E" hidden="true"/>
+			<MapObject name="CylinderModel" id="2E"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -486,7 +486,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="2D" hidden="true"/>
+			<MapObject name="Split Model" id="2D"/>
 			<ShapeMesh ver="3" texture="kmr_gree_edge1tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -516,7 +516,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="MeshModel" id="2C" hidden="true"/>
+			<MapObject name="MeshModel" id="2C"/>
 			<ShapeMesh ver="3" texture="iwa_noisetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -544,7 +544,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="2B" hidden="true"/>
+			<MapObject name="Split Model" id="2B"/>
 			<ShapeMesh ver="3" texture="iwa_s_road_2tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -574,7 +574,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="2A" hidden="true"/>
+			<MapObject name="Split Model" id="2A"/>
 			<ShapeMesh ver="3" texture="arn_jimen_edgetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -638,7 +638,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Planar GridModel" id="29" hidden="true"/>
+			<MapObject name="Planar GridModel" id="29"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -756,7 +756,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="28" hidden="true"/>
+			<MapObject name="Split Model" id="28"/>
 			<ShapeMesh ver="3" texture="arn_jimen_edgetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -824,7 +824,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="27" hidden="true"/>
+			<MapObject name="HullModel" id="27"/>
 			<ShapeMesh ver="3" texture="arn_jimen_edgetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -864,7 +864,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o340" id="26" hidden="true"/>
+			<MapObject name="o340" id="26"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -948,7 +948,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o341" id="25" hidden="true"/>
+			<MapObject name="o341" id="25"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1039,7 +1039,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o345" id="24" hidden="true"/>
+			<MapObject name="o345" id="24"/>
 			<ShapeMesh ver="3" texture="kmr_wood_ctif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1171,7 +1171,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o336" id="23" hidden="true"/>
+			<MapObject name="o336" id="23"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1255,7 +1255,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o338" id="22" hidden="true"/>
+			<MapObject name="o338" id="22"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1339,7 +1339,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o339" id="21" hidden="true"/>
+			<MapObject name="o339" id="21"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1423,7 +1423,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o337" id="20" hidden="true"/>
+			<MapObject name="o337" id="20"/>
 			<ShapeMesh ver="3" texture="kmr_wood_ctif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1563,7 +1563,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o362" id="1F" hidden="true"/>
+			<MapObject name="o362" id="1F"/>
 			<ShapeMesh ver="3" texture="kmr_reef_ltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1591,7 +1591,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o363" id="1E" hidden="true"/>
+			<MapObject name="o363" id="1E"/>
 			<ShapeMesh ver="3" texture="kmr_reef_ptif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1627,7 +1627,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="1D" hidden="true"/>
+			<MapObject name="HullModel" id="1D"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1671,7 +1671,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="1C" hidden="true"/>
+			<MapObject name="DrawnModel" id="1C"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1709,7 +1709,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="1B" hidden="true"/>
+			<MapObject name="HullModel" id="1B"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1773,7 +1773,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="1A" hidden="true"/>
+			<MapObject name="HullModel" id="1A"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1815,7 +1815,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="19" hidden="true"/>
+			<MapObject name="DrawnModel" id="19"/>
 			<ShapeMesh ver="3" texture="iwa_s_road_2tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1867,7 +1867,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="18" hidden="true"/>
+			<MapObject name="HullModel" id="18"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1901,7 +1901,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="17" hidden="true"/>
+			<MapObject name="HullModel" id="17"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1935,7 +1935,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0" panUnit="0">
-			<MapObject name="Waterfall" id="16" hidden="true"/>
+			<MapObject name="Waterfall" id="16"/>
 			<ShapeMesh ver="3" texture="hos_naminami3tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1969,7 +1969,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="15" hidden="true"/>
+			<MapObject name="DrawnModel" id="15"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2033,7 +2033,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="14" hidden="true"/>
+			<MapObject name="DrawnModel" id="14"/>
 			<ShapeMesh ver="3" texture="iwa_s_road_2tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2121,7 +2121,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="13" hidden="true"/>
+			<MapObject name="DrawnModel" id="13"/>
 			<ShapeMesh ver="3" texture="iwa_s_road_2tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2161,7 +2161,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="12" hidden="true"/>
+			<MapObject name="Split Model" id="12"/>
 			<ShapeMesh ver="3" texture="arn_jimen_edgetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2253,7 +2253,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="11" hidden="true"/>
+			<MapObject name="HullModel" id="11"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2291,7 +2291,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="10" hidden="true"/>
+			<MapObject name="DrawnModel" id="10"/>
 			<ShapeMesh ver="3" texture="iwa_s_road_2tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2326,7 +2326,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="F" hidden="true"/>
+			<MapObject name="HullModel" id="F"/>
 			<ShapeMesh ver="3" texture="arn_jimen_edgetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2396,7 +2396,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="E" hidden="true"/>
+			<MapObject name="HullModel" id="E"/>
 			<ShapeMesh ver="3" texture="arn_jimen_edgetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2472,7 +2472,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="D" hidden="true"/>
+			<MapObject name="HullModel" id="D"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2520,7 +2520,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Planar GridModel" id="C" hidden="true"/>
+			<MapObject name="Planar GridModel" id="C"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2596,7 +2596,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="B" hidden="true"/>
+			<MapObject name="DrawnModel" id="B"/>
 			<ShapeMesh ver="3" texture="iwa_noisetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2645,7 +2645,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="A" hidden="true"/>
+			<MapObject name="DrawnModel" id="A"/>
 			<ShapeMesh ver="3" texture="iwa_s_road_2tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2676,7 +2676,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Planar GridModel" id="9" hidden="true"/>
+			<MapObject name="Planar GridModel" id="9"/>
 			<ShapeMesh ver="3" texture="iwa_iwa_walltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -2972,7 +2972,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="HullModel" id="8" hidden="true"/>
+			<MapObject name="HullModel" id="8"/>
 			<ShapeMesh ver="3" texture="kmr_krm_gaketif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -3076,7 +3076,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Radial GridModel" id="7" hidden="true"/>
+			<MapObject name="Radial GridModel" id="7"/>
 			<ShapeMesh ver="3" texture="kmr_green_ctif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -3146,7 +3146,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="ex_w_edge" id="5" hidden="true"/>
+			<MapObject name="ex_w_edge" id="5"/>
 			<ShapeMesh ver="3" texture="kmr_berosaidetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -3184,7 +3184,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="ex_w_floor" id="4" hidden="true"/>
+			<MapObject name="ex_w_floor" id="4"/>
 			<ShapeMesh ver="3" texture="kmr_green_ctif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>

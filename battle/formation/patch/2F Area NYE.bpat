@@ -1,11 +1,12 @@
 #new:FormationTable $FormationTable_NYE {
     "2027Boss" 00000004 $Formation_00 $Stage_Nye00 00000000
-    "Rex" 00000001 $Formation_01 $Stage_Nye00 00000000
+    "Rex" 00000002 $Formation_01 $Stage_Nye01 00000000
 	00000000 00000000 00000000 00000000 00000000
 }
 
 #new:StageTable $StageTable_NYE {
     "nye_00" $Stage_Nye00
+    "nye_01" $Stage_Nye01
     00000000 00000000
 }
 
@@ -22,12 +23,33 @@
     00000000
 }
 
+#new:Stage $Stage_Nye01 {
+	"kmr_tex" %texture archive
+    "nye_bt01_shape" %shape file
+    "nye_bt01_hit" %hit file
+    $Script_BeforeBattle_nye01 % BeforeBattle
+    00000000 % AfterBattle
+    "iwa_bg" % background
+    00000000 % foreground modellist
+    00000000
+    00000000 % Special Formations
+    00000000
+}
+
 #new:Script $Script_BeforeBattle_nye00
 {
     Exec $Script_SetupTexturePan
     Return
     End
 }
+
+#new:Script $Script_BeforeBattle_nye01
+{
+    Call  PlayEffect        ( ~FX:SunRays:RightCorner 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+    Return
+    End
+}
+
 
 #new:Formation $Formation_00 {
     $Two  00000000 0000000A 00000000 00000000 00000000 00000000
@@ -37,11 +59,12 @@
 }
 
 #new:Formation $Formation_01 {
-    $Rex  00000000 0000000A 00000000 00000000 00000000 00000000
+    $Rex  00000000 00000009 00000000 00000000 00000000 00000000
+    $Rex  00000001 00000008 00000000 00000000 00000000 00000000
 }
 
 #new:Actor $Rex {
-[Index]        D4b 
+[Index]        D7b 
 [Level]        32`b 
 [MaxHP]        22`b 
 [Coins]         1`b
@@ -60,7 +83,7 @@
 [PowerBounce]  90`b 
 [SpinSmash]     0`b % weight (0-4)
 % ui positions
-[Size]         90`b  70`b % width height
+[Size]         24`b  70`b % width height
 [HealthBar]     0`b   0`b % dx dy
 [StatusTurn]  -10`b  20`b % dx dy
 [StatusIcon]   10`b  20`b % dx dy
@@ -222,7 +245,7 @@
 }
 
 #new:IdleAnimations $IdleAnimations_Rex {
-    .Status:Normal    00ED0000
+    .Status:Normal    00ED0001
     .Status:Stone     00ED0000
     .Status:Sleep     00ED0000
     .Status:Poison    00ED0000
