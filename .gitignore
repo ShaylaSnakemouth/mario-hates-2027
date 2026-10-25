@@ -13,6 +13,13 @@ raw
 !/audio/override/*
 /image/**/*.*
 !/image/**/*.xml
+!/image/texture/kmr_tex/iwa_iwa_walltif.png
+!/image/texture/kmr_tex/iwa_iwa_walltif_AUX.png
+!/image/texture/kmr_tex/iwa_noisetif.png
+!/image/texture/kmr_tex/iwa_roadtif.png
+!/image/texture/kmr_tex/iwa_s_road_2tif.png
+!/image/texture/kmr_tex/arn_jimen_edgetif.png
+!/image/**/kmr_tex.txa
 /strings/**/*.png
 /strings/**/*.xml
 /battle/formation/import/*
