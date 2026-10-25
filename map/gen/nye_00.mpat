@@ -420,7 +420,7 @@
 	SetGroup 0000001B
 	Call     UseExitHeading ( 60` ~Entry:Entry0 )
 	Exec     ExitWalk
-	Call  GotoMap   ( "nye_00" ~Entry:nye_00:Entry0 )
+	Call  GotoMap   ( "kmr_20" ~Entry:kmr_20:Entry5 )
 	Wait  100`
 	Return
 	End

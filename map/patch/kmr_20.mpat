@@ -144,6 +144,8 @@
 	Call  ClearAmbientSounds    ( 000000FA )
 	Wait  100`
 	Call DisablePlayerInput ( .False )
+	
+	Exec $Script_CreateExitTriggers
 	Return
 	End
 }
@@ -295,6 +297,24 @@
 	End
 }
 
+#new:Script $Script_Exit_Entry0
+{
+	SetGroup 0000001B
+	Call     UseExitHeading ( 60` ~Entry:Entry5 )
+	Exec     ExitWalk
+	Call  GotoMap   ( "nye_00" ~Entry:nye_00:Entry0 )
+	Wait  100`
+	Return
+	End
+}
+
+#new:Script $Script_CreateExitTriggers
+{
+	Bind  $Script_Exit_Entry0 .Trigger:FloorAbove ~Collider:NewLZ_Coll 00000001 00000000
+	Return
+	End
+}
+
 #new:Function $Function_GivePlayerStartingStats {
     LIO t0, 8010F290
 	
@@ -417,7 +437,19 @@
 				Set   *VarA  $Script_80243B64
 				Exec  $Script_80242DA0
 			EndIf
+		Case  ==  ~Entry:Entry5
+			Set   *Var[0] $Script_CreateExitTriggers
+			Exec  EnterWalk
 	EndSwitch
 	Return
 	End
+}
+
+@ $EntryList {
+	~Vec4f:Entry0 %  240.0   30.0  -80.0   90.0
+	~Vec4f:Entry1 %  240.0   30.0  -70.0   90.0
+	~Vec4f:Entry2 %  100.0   44.0  -40.0   90.0
+	~Vec4f:Entry3 %  100.0   44.0  -40.0   90.0
+	~Vec4f:Entry4 %  594.0   30.0 -216.0  180.0
+	~Vec4f:Entry5
 }

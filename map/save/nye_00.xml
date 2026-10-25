@@ -3578,7 +3578,7 @@
 		</TexPanners>
 		<Generators>
 			<Entrance type="Walk" hasCallback="false" entry="Entry0"/>
-			<Exit type="Walk" hasCallback="false" entry="Entry0" destMap="nye_00" destEntry="Entry0" trigger="Entry0_coll"/>
+			<Exit type="Walk" hasCallback="false" entry="Entry0" destMap="kmr_20" destEntry="Entry5" trigger="Entry0_coll"/>
 		</Generators>
 		<Camera vfov="25" near="16" far="4096" bgcolor="0,0,0" leadsPlayer="false"/>
 		<Fog world="0,10,10,10,255,950,1000" entity="0,10,10,10,255,950,1000"/>
