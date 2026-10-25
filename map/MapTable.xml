@@ -569,6 +569,7 @@
 		<Map name="tst_20" nickname="Pipes Gallery"/>
 	</Area>
 	<Area name="nye" nickname="New Years Mod">
+		<Map name="nye_00" nickname="40M BC - Next to kmr_20"/>
 		<Stage name="nye_bt00" nickname="2027 Stage"/>
 	</Area>
 	<Resource name="mac_tex" compressed="false"/>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="kmr_20" author="unnamed" background="kmr_bg" textures="kmr_tex">
 	<Editor>
-		<Camera pos="797.167358,194.511215,-172.883301" pitch="31.639996" yaw="295.919952"/>
-		<Camera pos="231.503387,65536.000000,84.838478"/>
+		<Camera pos="1333.125122,297.239532,-385.131653" pitch="16.920004" yaw="310.159851"/>
+		<Camera pos="849.360046,65536.000000,-771.921265"/>
 		<Camera pos="65536.000000,12.198353,-721.193787"/>
 		<Camera pos="512.714661,-5.685539,65536.000000"/>
 	</Editor>
 	<ModelTree>
-		<Node name="Root" id="12F">
+		<Node name="Root" id="12E">
 			<Node name="g1" id="10E">
 				<Node name="g19" id="6C">
 					<Node name="g97" id="1">
@@ -366,19 +366,18 @@
 			<Node name="o369" id="11F"/>
 			<Node name="DrawnModel" id="120"/>
 			<Node name="DrawnModel" id="121"/>
-			<Node name="DrawnModel" id="122"/>
-			<Node name="o363" id="123"/>
-			<Node name="o362" id="124"/>
-			<Node name="o337" id="125"/>
-			<Node name="o339" id="126"/>
-			<Node name="o338" id="127"/>
-			<Node name="o336" id="128"/>
-			<Node name="o345" id="129"/>
-			<Node name="o341" id="12A"/>
-			<Node name="o340" id="12B"/>
-			<Node name="o306" id="12C"/>
-			<Node name="CubeModel" id="12D"/>
-			<Node name="Split Model" id="12E"/>
+			<Node name="o363" id="122"/>
+			<Node name="o362" id="123"/>
+			<Node name="o337" id="124"/>
+			<Node name="o339" id="125"/>
+			<Node name="o338" id="126"/>
+			<Node name="o336" id="127"/>
+			<Node name="o345" id="128"/>
+			<Node name="o341" id="129"/>
+			<Node name="o340" id="12A"/>
+			<Node name="o306" id="12B"/>
+			<Node name="CubeModel" id="12C"/>
+			<Node name="Split Model" id="12D"/>
 		</Node>
 	</ModelTree>
 	<ColliderTree>
@@ -507,13 +506,13 @@
 	</LightSets>
 	<Models>
 		<Model ver="2" type="ROOT" lightset="1">
-			<MapObject name="Root" id="12F" dumped="true" fileOffset="257A0"/>
+			<MapObject name="Root" id="12E" dumped="true" fileOffset="257A0"/>
 			<BoundingBox empty="false" min="-1600,-600,-1029" max="1091,306,978"/>
 			<PropertyList>
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="12E"/>
+			<MapObject name="Split Model" id="12D"/>
 			<ShapeMesh ver="3" texture="kmr_berosaidetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -543,7 +542,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="12D"/>
+			<MapObject name="CubeModel" id="12C"/>
 			<ShapeMesh ver="3" texture="kmr_green_etif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -569,7 +568,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o306" id="12C"/>
+			<MapObject name="o306" id="12B"/>
 			<ShapeMesh ver="3" texture="kmr_m_backtif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -621,7 +620,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o340" id="12B"/>
+			<MapObject name="o340" id="12A"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -705,7 +704,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o341" id="12A"/>
+			<MapObject name="o341" id="129"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -796,7 +795,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o345" id="129"/>
+			<MapObject name="o345" id="128"/>
 			<ShapeMesh ver="3" texture="kmr_wood_ctif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -928,7 +927,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o336" id="128"/>
+			<MapObject name="o336" id="127"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1012,7 +1011,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o338" id="127"/>
+			<MapObject name="o338" id="126"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1096,7 +1095,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o339" id="126"/>
+			<MapObject name="o339" id="125"/>
 			<ShapeMesh ver="3" texture="kmr_reef_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1180,7 +1179,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o337" id="125"/>
+			<MapObject name="o337" id="124"/>
 			<ShapeMesh ver="3" texture="kmr_wood_ctif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1320,7 +1319,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o362" id="124"/>
+			<MapObject name="o362" id="123"/>
 			<ShapeMesh ver="3" texture="kmr_reef_ltif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1328,24 +1327,24 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="853,37,-826" uv="0,1024" rgba="113,188,0,255"/>
-							<Vertex xyz="806,37,-770" uv="2048,1024" rgba="113,188,0,255"/>
-							<Vertex xyz="806,0,-770" uv="2048,0" rgba="113,188,0,255"/>
-							<Vertex xyz="853,37,-826" uv="0,1024" rgba="113,188,0,255"/>
-							<Vertex xyz="806,0,-770" uv="2048,0" rgba="113,188,0,255"/>
-							<Vertex xyz="853,0,-826" rgba="113,188,0,255"/>
+							<Vertex xyz="862,37,-835" uv="0,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="815,37,-779" uv="2048,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="815,0,-779" uv="2048,0" rgba="113,188,0,255"/>
+							<Vertex xyz="862,37,-835" uv="0,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="815,0,-779" uv="2048,0" rgba="113,188,0,255"/>
+							<Vertex xyz="862,0,-835" rgba="113,188,0,255"/>
 							<Vertex xyz="723,37,-633" uv="0,1024" rgba="113,188,0,255"/>
 							<Vertex xyz="693,0,-567" uv="2048,0" rgba="113,188,0,255"/>
 							<Vertex xyz="723,0,-633" rgba="113,188,0,255"/>
 							<Vertex xyz="723,37,-633" uv="0,1024" rgba="113,188,0,255"/>
 							<Vertex xyz="693,37,-567" uv="2048,1024" rgba="113,188,0,255"/>
 							<Vertex xyz="693,0,-567" uv="2048,0" rgba="113,188,0,255"/>
-							<Vertex xyz="810,37,-790" uv="2048,1024" rgba="113,188,0,255"/>
-							<Vertex xyz="764,0,-733" rgba="113,188,0,255"/>
-							<Vertex xyz="810,0,-790" uv="2048,0" rgba="113,188,0,255"/>
-							<Vertex xyz="810,37,-790" uv="2048,1024" rgba="113,188,0,255"/>
-							<Vertex xyz="764,37,-733" uv="0,1024" rgba="113,188,0,255"/>
-							<Vertex xyz="764,0,-733" rgba="113,188,0,255"/>
+							<Vertex xyz="819,37,-799" uv="2048,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="773,0,-742" rgba="113,188,0,255"/>
+							<Vertex xyz="819,0,-799" uv="2048,0" rgba="113,188,0,255"/>
+							<Vertex xyz="819,37,-799" uv="2048,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="773,37,-742" uv="0,1024" rgba="113,188,0,255"/>
+							<Vertex xyz="773,0,-742" rgba="113,188,0,255"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -1364,7 +1363,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o363" id="123"/>
+			<MapObject name="o363" id="122"/>
 			<ShapeMesh ver="3" texture="kmr_reef_ptif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1400,7 +1399,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="122"/>
+			<MapObject name="DrawnModel" id="121"/>
 			<ShapeMesh ver="3" texture="kmr_gree_edgetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1408,16 +1407,16 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="742,20,-864" uv="1748,512"/>
+							<Vertex xyz="770,20,-898" uv="1748,512"/>
 							<Vertex xyz="682,0,-955" rgba="128,128,128,255"/>
 							<Vertex xyz="682,20,-955" uv="0,512"/>
-							<Vertex xyz="742,0,-864" uv="1748,0" rgba="128,128,128,255"/>
+							<Vertex xyz="770,0,-898" uv="1748,0" rgba="128,128,128,255"/>
 							<Vertex xyz="871,20,-837" uv="3907,512"/>
 							<Vertex xyz="871,0,-837" uv="3907,0" rgba="128,128,128,255"/>
 							<Vertex xyz="682,0,-955" rgba="128,128,128,255"/>
-							<Vertex xyz="742,0,-864" uv="1748,0" rgba="128,128,128,255"/>
-							<Vertex xyz="742,20,-864" uv="1748,512"/>
-							<Vertex xyz="742,20,-864" uv="1748,512"/>
+							<Vertex xyz="770,0,-898" uv="1748,0" rgba="128,128,128,255"/>
+							<Vertex xyz="770,20,-898" uv="1748,512"/>
+							<Vertex xyz="770,20,-898" uv="1748,512"/>
 							<Vertex xyz="682,20,-955" uv="0,512"/>
 							<Vertex xyz="682,0,-955" rgba="128,128,128,255"/>
 						</VertexTable>
@@ -1438,42 +1437,6 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="DrawnModel" id="121"/>
-			<ShapeMesh ver="3" texture="kmr_layer_c2tif">
-				<DisplayList>
-					<F3DEX2 cmd="E7000000,0"/>
-					<F3DEX2 cmd="D9FDFFFF,0"/>
-					<F3DEX2 cmd="D9FFFFFF,200400"/>
-					<TriangleBatch ver="0">
-						<VertexTable>
-							<Vertex xyz="742,0,-864" uv="1602,2034" rgba="191,191,191,255"/>
-							<Vertex xyz="695,-64,-968" uv="0,1010" rgba="191,191,191,255"/>
-							<Vertex xyz="682,0,-955" uv="0,2034" rgba="191,191,191,255"/>
-							<Vertex xyz="695,-64,-968" uv="0,1010" rgba="191,191,191,255"/>
-							<Vertex xyz="742,0,-864" uv="1602,2034" rgba="191,191,191,255"/>
-							<Vertex xyz="755,-64,-877" uv="1602,1010" rgba="191,191,191,255"/>
-							<Vertex xyz="755,-64,-877" uv="1602,1010" rgba="159,159,159,255"/>
-							<Vertex xyz="695,-128,-968" uv="0,-14" rgba="159,159,159,255"/>
-							<Vertex xyz="695,-64,-968" uv="0,1010" rgba="159,159,159,255"/>
-							<Vertex xyz="695,-128,-968" uv="0,-14" rgba="159,159,159,255"/>
-							<Vertex xyz="755,-64,-877" uv="1602,1010" rgba="159,159,159,255"/>
-							<Vertex xyz="755,-128,-877" uv="1602,-14" rgba="159,159,159,255"/>
-						</VertexTable>
-						<TriangleList>
-							<Triangle ijk="0,1,2"/>
-							<Triangle ijk="3,4,5"/>
-							<Triangle ijk="6,7,8"/>
-							<Triangle ijk="9,10,11"/>
-						</TriangleList>
-					</TriangleBatch>
-				</DisplayList>
-			</ShapeMesh>
-			<PropertyList>
-				<Property v="5C,0,1"/>
-				<Property v="5F,0,0"/>
-			</PropertyList>
-		</Model>
-		<Model ver="2" type="MODEL" lightset="0">
 			<MapObject name="DrawnModel" id="120"/>
 			<ShapeMesh ver="3" texture="kmr_green_etif">
 				<DisplayList>
@@ -1484,7 +1447,7 @@
 						<VertexTable>
 							<Vertex xyz="682,0,-955" uv="14720,5860"/>
 							<Vertex xyz="632,0,-885" uv="13320,4860"/>
-							<Vertex xyz="742,0,-864" uv="12900,7060"/>
+							<Vertex xyz="770,0,-898" uv="13580,7620"/>
 							<Vertex xyz="871,0,-837" uv="12360,9640"/>
 							<Vertex xyz="943,0,-773" uv="11080,11080"/>
 							<Vertex xyz="1012,0,-730" uv="10220,12460"/>
@@ -19640,10 +19603,10 @@
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
 					<VertexTable>
-						<Vertex xyz="1036,0,-564"/>
+						<Vertex xyz="1066,0,-618"/>
 						<Vertex xyz="1099,0,-798"/>
 						<Vertex xyz="852,0,-1004"/>
-						<Vertex xyz="714,0,-883"/>
+						<Vertex xyz="632,0,-806"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -19651,7 +19614,7 @@
 					</TriangleList>
 				</TriangleBatch>
 			</HitMesh>
-			<Camera type="TYPE_2" flag="true" boomLength="450.000000" boomPitch="17.000000" viewPitch="-7.000000" posA="1099,779,-554" posB="716,-75,-876" posC="1038,0,-556"/>
+			<Camera type="TYPE_2" flag="false" boomLength="450.000000" boomPitch="17.000000" viewPitch="-7.000000" posA="1088,779,-525" posB="715,-75,-859" posC="1027,0,-529"/>
 		</Zone>
 		<Zone ver="0">
 			<MapObject name="o1" id="0" hidden="true" dumped="true" fileOffset="1698"/>
@@ -19665,8 +19628,8 @@
 						<Vertex xyz="533,0,480"/>
 						<Vertex xyz="58,0,20"/>
 						<Vertex xyz="799,0,163"/>
-						<Vertex xyz="1036,0,-564"/>
-						<Vertex xyz="714,0,-883"/>
+						<Vertex xyz="1066,0,-618"/>
+						<Vertex xyz="632,0,-806"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
