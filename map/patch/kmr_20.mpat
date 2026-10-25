@@ -294,3 +294,130 @@
 	Return
 	End
 }
+
+#new:Function $Function_GivePlayerStartingStats {
+    LIO t0, 8010F290
+	
+    ORI t1, r0, 1
+    SB t5, 0000 (t0) % set Boots
+    SB t5, 0001 (t0) % set Hammer
+	
+    ORI t1, r0, A
+    SB t1, 0002 (t0) % set hp
+    SB t1, 0003 (t0) % max hp
+    SB t1, 0004 (t0) % true max hp
+	
+    ORI t1, r0, A
+    SB t4, 0005 (t0) % set fp
+    SB t4, 0006 (t0) % max fp
+    SB t4, 0007 (t0) % true max fp
+	
+    ORI t1, r0, 9
+    SB t8, 0008 (t0) % max BP
+    ORI t1, r0, 4
+    SB t4, 0009 (t0) % level
+    ORI t1, r0, 1
+    SB t5, 000A (t0) % Lucky Star
+	
+    % SB t1, 001C (t0) % Goombario Get
+    % SB t1, 001D (t0) % Goombario level
+    % SB t1, 002C (t0) % Bombette Get
+    % SB t1, 002D (t0) % Bombette level
+    % SB t1, 005C (t0) % Bow Get
+    % SB t1, 005D (t0) % Bow level
+    % SB t1, 0012 (t0) % Goombario out
+	
+    % ORI t1, r0, 4
+    % SB t7, 0290 (t0) % star power
+    % ORI t1, r0, 4
+    % SB t7, 028E (t0) % max star power
+    JR RA
+    ORI v0, r0, 2
+}
+
+@ $Script_Main {
+	% give starting stats
+    If *MF_StatsGiven == .False
+        Set *GF_Tutorial_SaveBlock .True
+        Call $Function_GivePlayerStartingStats (  )
+        Set *MF_StatsGiven .True
+        Call  GetEntryID    ( *Var0 )
+        Call GotoMap ( "kmr_20" *Var0 )
+        Return
+    EndIf
+	
+	% vanilla...
+	Set   *GB_WorldLocation  .Location:MariosHouse
+	Call  GetEntryID    ( *Var0 )
+	If  *Var0  ==  ~Entry:Entry2
+		Set   *GB_StoryProgress  .Story:Epilogue
+	EndIf
+	Call  GetEntryID    ( *Var0 )
+	If  *Var0  ==  ~Entry:Entry4
+		Set   *MapFlag[0A]  .False
+		If  *GF_KMR20_ReunitedWithLuigi  ==  .False
+			Set   *GF_KMR20_ReunitedWithLuigi  .True
+			If  *GB_StoryProgress  <  .Story:Ch3_InvitedToBoosMansion % FFFFFFCE
+				Set   *MapFlag[0A]  .True
+			EndIf
+		EndIf
+	EndIf
+	Set   *MapFlag[0C]  .False
+	Call  SetSpriteShading  ( .Shading:None )
+	Call  SetCamPerspective ( .Cam:Default 00000003  25`  16`  4096` )
+	Call  SetCamBGColor     ( .Cam:Default  0`  0`  0` )
+	Call  SetCamEnabled     ( .Cam:Default .True )
+	Call  SetCamLeadPlayer  ( .Cam:Default .False )
+	Exec  $Script_80242C40
+	Call  GetEntryID        ( *Var0 )
+	If  *Var0  <  ~Entry:Entry4
+		Call  MakeNpcs  ( .False $NpcGroupList_8024A88C )
+	Else
+		Call  MakeNpcs  ( .False $NpcGroupList_8024DEDC )
+	EndIf
+	ExecWait  $Script_MakeEntities
+	Call  EnableGroup   ( ~Model:g100 .False )
+	Exec  $Script_80246794
+	Exec  $Script_8024721C
+	Exec  $Script_80244228
+	Exec  $Script_80245638
+	If  *GB_StoryProgress  <  .Story:Epilogue % 60
+		Exec  $Script_8024A3A0
+	EndIf
+	Call  GetEntryID    ( *Var0 )
+	Switch  *Var0
+		Case  ==  ~Entry:Entry0
+			Call  $Function_80240310 ( )
+			Exec  $Script_8024FD70
+			Wait  5`
+		Case  ==  ~Entry:Entry1
+			Exec  $Script_80250C5C
+		Case  ==  ~Entry:Entry2
+			Wait  60`
+			Exec  $Script_8025232C
+		Case  ==  ~Entry:Entry3
+			Exec  $Script_80243B64
+			Exec  $Script_80252490
+		Case  ==  ~Entry:Entry4
+			Set   *GF_Map_MariosHouse  .True
+			If  *MapFlag[0A]  ==  .True
+				Exec  $Script_8024AC34
+				Thread
+					Call  DisablePlayerPhysics  ( .True )
+					Call  SetPlayerPos  (  0`  -1000`  0` )
+					Label  0
+					If  *MapFlag[0B]  ==  .False
+						Wait  1`
+						Goto  0
+					EndIf
+					Set   *VarA  $Script_80243B64
+					Exec  $Script_80242DA0
+				EndThread
+			Else
+				Set   *VarA  $Script_80243B64
+				Exec  $Script_80242DA0
+			EndIf
+	EndSwitch
+	Return
+	End
+}
