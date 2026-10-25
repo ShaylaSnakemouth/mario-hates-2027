@@ -366,7 +366,7 @@
         Return
     EndIf
 	
-	% vanilla...
+	% vanilla... :(
 	Set   *GB_WorldLocation  .Location:MariosHouse
 	Call  GetEntryID    ( *Var0 )
 	If  *Var0  ==  ~Entry:Entry2

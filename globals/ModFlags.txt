@@ -1,1 +1,3 @@
 000 = MF_StatsGiven
+001 = MF_IceStomp
+002 = MF_FireSmash
