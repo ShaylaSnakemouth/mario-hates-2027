@@ -1381,3 +1381,22 @@ tex: arn_jimen_edgetif
 	filter: yes
 	combine: 8
 }
+
+
+tex: hos_naminami3tif
+{
+	img: hos_naminami3tif.png
+	{
+		format: IA-16
+		hwrap: repeat
+		vwrap: repeat
+	}
+	aux: hos_naminami3tif_AUX.png
+	{
+		format: shared
+		hwrap: repeat
+		vwrap: repeat
+	}
+	filter: no
+	combine: 8
+}

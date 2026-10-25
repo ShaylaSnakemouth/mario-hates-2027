@@ -19,6 +19,10 @@ raw
 !/image/texture/kmr_tex/iwa_roadtif.png
 !/image/texture/kmr_tex/iwa_s_road_2tif.png
 !/image/texture/kmr_tex/arn_jimen_edgetif.png
+!/image/texture/kmr_tex/iwa_t_taki1tif.png
+!/image/texture/kmr_tex/iwa_t_taki1tif_AUX.png
+!/image/texture/kmr_tex/hos_naminami3tif.png
+!/image/texture/kmr_tex/hos_naminami3tif_AUX.png
 !/image/**/kmr_tex.txa
 /strings/**/*.png
 /strings/**/*.xml

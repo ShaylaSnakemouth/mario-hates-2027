@@ -1,0 +1,56 @@
+@ $Script_NpcSetup_NPC_Rex_0
+{
+    Call BindNpcIdle ( .Npc:Self $Script_Idle_Rex_0 )
+	Call  BindNpcDefeat     ( .Npc:Self $Script_NpcDefeat_NPC_Rex_0 )
+	Return
+	End
+}
+
+#new:Script $Script_Idle_Rex_0 {
+    Call AwaitPlayerApproach ( ~Vec2D:Pos_PlayerApproach 150` )
+    Call DisablePlayerInput ( .True )
+    Wait 5`
+    Loop 
+        Call GetPlayerActionState ( *Var0 )
+        If *Var0 == .ActionState:Idle
+            BreakLoop
+        EndIf
+        Wait 1`
+    EndLoop
+    Call SetPlayerAnimation ( 0001002A )
+    Call  PlaySoundAtPlayer     ( .Sound:EmoteIdea 00000000 )
+    Call  ShowEmote     ( 00000000 .Emote:Exclamation  -45`  39` .False  0` 0` 0` 0` )
+    ExecWait $Script_PanCamera_Cam_PanToRex
+    Call GetNpcPos ( 0 *Var0 0 *Var1 )
+    Call GetNpcPos ( 1 *Var2 0 *Var3 )
+    Sub *Var0 250`
+    Sub *Var2 250`
+    Call SetNpcSpeed ( 0 *Fixed[4.0] )
+    Call SetNpcSpeed ( 1 *Fixed[4.0] )
+    Call SetNpcAnimation ( 0 00ED0003 )
+    Call SetNpcAnimation ( 1 00ED0003 )
+    Thread
+        Wait 15`
+        Call NpcMoveTo ( 0 *Var0 *Var1 0 )
+    EndThread
+    Thread
+        Wait 15`
+        Call NpcMoveTo ( 1 *Var2 *Var3 0 )
+    EndThread
+    Exec $Script_PanCamera_Cam_ZoomOutForFight
+    Wait 45`
+    Call StartBossBattle ( .Song:SpecialBattle )
+	Return
+	End
+}
+
+@ $Script_PanCamera_Cam_ZoomOutForFight
+{
+	Call  UseSettingsFrom   ( .Cam:Default 630` 61` 3` )
+	Call  SetPanTarget      ( .Cam:Default ~Vec3d:Cam_ZoomOutForFight )
+	Call  SetCamSpeed       ( .Cam:Default *Fixed[1.000000] )
+	Call  PanToTarget       ( .Cam:Default 00000000 00000001 )
+	Call  WaitForCam        ( .Cam:Default *Fixed[2.5] )
+	Return
+	End
+}
