@@ -10,6 +10,8 @@ cache
 src
 raw
 /audio/**/*.*
+!/audio/**/Songs.xml
+!/audio/**/SoundEffects.xml
 !/audio/override/*
 /image/**/*.*
 !/image/**/*.xml
@@ -23,6 +25,7 @@ raw
 !/image/texture/kmr_tex/iwa_t_taki1tif_AUX.png
 !/image/texture/kmr_tex/hos_naminami3tif.png
 !/image/texture/kmr_tex/hos_naminami3tif_AUX.png
+!/image/texture/hos_tex/kmr_t_dokankun3tif.png
 !/image/**/kmr_tex.txa
 /strings/**/*.png
 /strings/**/*.xml
