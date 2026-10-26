@@ -9,7 +9,7 @@
     Exec  $Script_SetupMusic
 	Exec  $Script_SetupTexturePan
     Exec  $Script_EnterMap
-    Exec $Script_SpinnyThing
+    Exec $Script_SetupModels
     Return
     End
 }
@@ -28,6 +28,28 @@
 	End
 }
 
+#new:Script $Script_SetupModels
+{
+    Exec $Script_SpinnyThing
+    Exec $Script_Pillar_Handler
+    Exec $Script_Pillar_1_Move
+    % Exec $Script_Pillar_2_Move
+    % Exec $Script_Pillar_3_Move
+    % Exec $Script_Pillar_4_Move
+    Return
+    End
+}
+
+#new:Script $Script_Pillar_Handler
+{
+    Loop 
+        Call  TranslateGroup    ( ~Model:Two1Pillar_Group 0 *MapVar[00] 0 )
+        Wait 1`
+    EndLoop
+    Return
+    End
+}
+
 #new:Script $Script_SpinnyThing
 {
     Set *Var0 0`
@@ -38,6 +60,52 @@
         Call RotateModel ( ~Model:SpinnyThing2 *Var0 0 1 0 )
         Mul *Var0 -1`
         Wait 1`
+    EndLoop
+    Return
+    End
+}
+
+#new:Script $Script_Pillar_1_Move
+{
+    Loop
+        Call  MakeLerp  ( 0 15` 25` .Easing:QuadraticIn )
+        Loop
+            Call  UpdateLerp ( )
+            Set *MapVar[00] *Var0
+            If  *Var1  ==  00000000
+                BreakLoop
+            EndIf
+            Wait  1`
+        EndLoop
+        Call  MakeLerp  ( 15` 30` 25` .Easing:QuadraticOut )
+        Loop
+            Call  UpdateLerp ( )
+            Set *MapVar[00] *Var0
+            If  *Var1  ==  00000000
+                BreakLoop
+            EndIf
+            Wait  1`
+        EndLoop
+        Wait  5`
+        Call  MakeLerp  ( 30` 15` 25` .Easing:QuadraticIn )
+        Loop
+            Call  UpdateLerp ( )
+            Set *MapVar[00] *Var0
+            If  *Var1  ==  00000000
+                BreakLoop
+            EndIf
+            Wait  1`
+        EndLoop
+        Call  MakeLerp  ( 15` 0` 25` .Easing:QuadraticOut )
+        Loop
+            Call  UpdateLerp ( )
+            Set *MapVar[00] *Var0
+            If  *Var1  ==  00000000
+                BreakLoop
+            EndIf
+            Wait  1`
+        EndLoop
+        Wait  5`
     EndLoop
     Return
     End
