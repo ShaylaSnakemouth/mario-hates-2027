@@ -1,0 +1,193 @@
+@ $Script_Main {
+    Set   *GB_WorldLocation  .Location:GoombaRoad
+    Call  SetCamPerspective  ( .Cam:Default 00000003 00000019 00000010 00001000 )
+    Call  SetCamBGColor      ( .Cam:Default 00000000 00000000 00000000 )
+    Call  SetCamEnabled      ( .Cam:Default .True )
+    Call  SetCamLeadPlayer   ( .Cam:Default .False )
+    Call  MakeNpcs           ( .False $NpcGroupList_Nye00 )
+	Exec  $Script_MakeEntities
+    Exec  $Script_SetupMusic
+	Exec  $Script_SetupTexturePan
+    Exec  $Script_EnterMap
+    Exec $Script_SpinnyThing
+    Return
+    End
+}
+
+@ $Script_MakeEntities
+{
+	Call  MakeEntity    ( .Entity:SavePoint ~Vec4d:SaveBlock 80000000 )
+    Call  MakeEntity        ( .Entity:HiddenRedBlock ~Vec4d:AttackFXBlock1 .Item:AttackFXA 80000000 )
+    Call  MakeEntity        ( .Entity:HiddenRedBlock ~Vec4d:AttackFXBlock2 .Item:AttackFXB 80000000 )
+    Call  MakeEntity        ( .Entity:HiddenRedBlock ~Vec4d:AttackFXBlock3 .Item:AttackFXC 80000000 )
+    Call  MakeEntity        ( .Entity:HiddenRedBlock ~Vec4d:AttackFXBlock4 .Item:AttackFXD 80000000 )
+    Call  MakeEntity        ( .Entity:HiddenRedBlock ~Vec4d:AttackFXBlock5 .Item:AttackFXE 80000000 )
+    Call  MakeEntity        ( .Entity:HiddenRedBlock ~Vec4d:AttackFXBlock6 .Item:AttackFXF 80000000 )
+    Call  AssignBlockFlag   ( *GF_ARN03_ItemBlock_Coin )
+	Return
+	End
+}
+
+#new:Script $Script_SpinnyThing
+{
+    Set *Var0 0`
+    Loop
+        Add *Var0 1`
+        Call RotateModel ( ~Model:SpinnyThing1 *Var0 0 1 0 )
+        Mul *Var0 -1`
+        Call RotateModel ( ~Model:SpinnyThing2 *Var0 0 1 0 )
+        Mul *Var0 -1`
+        Wait 1`
+    EndLoop
+    Return
+    End
+}
+
+#new:NpcGroup $NpcGroup_2022 {
+    00000001 $NpcSettings_2022 ~Vec3f:Thousand % 100 0 -256
+	00002809 $Script_Init_2022 00000000 00000000 0000005A
+	~NoDrops
+	~Movement:Thousand
+	~AnimationTable:Thousand % .Sprite:Two
+	00000000 00000000 00000000 00000000 % What is that thing?
+    %
+    00000002 $NpcSettings_2022 ~Vec3f:Hundred % 100 0 -256
+    00002809 $Script_Init_2022 00000000 00000000 0000005A
+    ~NoDrops
+    ~Movement:Hundred
+    ~AnimationTable:Hundred % .Sprite:Zero
+    00000000 00000000 00000000 00000000 % What is that thing?
+    %
+    00000003 $NpcSettings_2022 ~Vec3f:Ten % 100 0 -256
+    00002809 $Script_Init_2022 00000000 00000000 0000005A
+    ~NoDrops
+    ~Movement:Ten
+    ~AnimationTable:Ten % .Sprite:One
+    00000000 00000000 00000000 00000000 % What is that thing?
+    %
+    00000004 $NpcSettings_2022 ~Vec3f:One % 100 0 -256
+    00002809 $Script_Init_2022 00000000 00000000 0000005A
+    ~NoDrops
+    ~Movement:One
+    ~AnimationTable:One % .Sprite:Three
+    00000000 00000000 00000000 00000000 % What is that thing?
+}
+
+#new:NpcSettings $NpcSettings_2022 {
+    00000000 00400020 00000000 00000000 00000000 00000000 00000000 00000000
+	00000000 00000000 00630010
+}
+
+
+
+#new:Script $Script_Init_2022 {
+    Call SetNpcYaw ( .Npc:Self 270` )
+    Call SetNpcScale ( .Npc:Self *Fixed[0.7] *Fixed[0.7] *Fixed[0.7] )
+    Call BindNpcIdle ( 1 $Script_Idle_2022 )
+    Call BindNpcInteract ( .Npc:Self $Script_Interact_2022 )
+    Call BindNpcDefeat ( .Npc:Self $Script_Defeat_2022 )
+    Return
+    End
+}
+
+#new:Script $Script_Defeat_2022 {
+    Call GotoMap ( "mac_01" 0 )
+    Return
+    End
+}
+
+#new:Script $Script_Interact_2022 {
+    Call SpeakToPlayer ( .Npc:Self 00EA0000 00EA0000 00000000 002F001F )
+    Call StartBossBattle ( .Song:NormalBattle )
+    Return
+    End
+}
+
+#new:Script $Script_Idle_2022 {
+    Exec $Script_VolumeControl
+    Label A
+    Wait 1`
+    Call AwaitPlayerApproach ( ~Vec2D:MarioPos 215` )
+    Call GetPlayerPos ( 0 *Var0 0` )
+    If *Var0 < 160`
+        Goto A
+        Wait 1`
+    EndIf
+    ExecWait $Script_BattleCutscene
+    Return
+    End
+}
+
+#new:NpcGroupList $NpcGroupList_Nye00 {
+    00000004 $NpcGroup_2022 2F000000
+    00000000 00000000 00000000
+}
+
+#new:Script $Script_BattleCutscene {
+    Call DisablePlayerInput ( .True )
+    Set *MapFlag[00] .True
+    Call SetMusicTrack ( 0 .Song:ForeverForestWarning 0 8 )
+
+    %
+    % TO DO: NEW STRING
+    %
+    % Call SpeakToPlayer ( 1 00EA0000 00EA0000 5 002F001F )
+
+    Call PlayerMoveTo ( ~Vec2D:MarioPos 110` )
+    ExecWait $Script_PanCamera_CameraPan
+    Wait 30`
+    Thread
+        Call NpcJump1 ( 1 ~Vec3D:Two1Pos 30` )
+    EndThread
+    Thread
+        Call NpcJump1 ( 2 ~Vec3D:ZeroPos 30` )
+    EndThread
+    Thread
+        Call NpcJump1 ( 3 ~Vec3D:Two2Pos 30` )
+    EndThread
+    Thread
+        Call NpcJump1 ( 4 ~Vec3D:FivePos 30` )
+    EndThread
+    Wait 10`
+    Call ResetCam ( .Cam:Default *Fixed[3.0] )
+
+    %
+    % TO DO: NEW STRING
+    %
+    % Call SpeakToPlayer ( 1 00EA0000 00EA0000 5 002F0020 )
+
+    Call StartBossBattle ( .Song:NormalBattle )
+    Call DisablePlayerInput ( .False )
+    Return
+    End
+}
+
+@ $Script_SetupMusic
+{
+
+    Call SetMusicTrack ( 0 .Song:MilkyWayLegend 0 8 )
+	Call  ClearAmbientSounds ( 250` )
+	Return
+	End
+}
+
+#new:Script $Script_VolumeControl
+{
+    Loop
+        If *MapFlag[00] == .True
+            BreakLoop
+        EndIf
+        Call GetPlayerPos ( 0` *Var0 0` )
+        Switch *Var0
+            Case >= 160`
+                Call SetMusicTrack ( 0 .Song:MilkyWayLegend 0 2 )
+            Case >= -100`
+                Call SetMusicTrack ( 0 .Song:MilkyWayLegend 0 4 )
+            Case >= -320`
+                Call SetMusicTrack ( 0 .Song:MilkyWayLegend 0 6 )
+        EndSwitch
+        Wait 1`
+    EndLoop
+    Return
+    End
+}
