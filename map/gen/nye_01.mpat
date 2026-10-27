@@ -779,11 +779,11 @@
 {
 	Call     802C9000 	( ~Model:LowerStars 0 )
 	Call     802C9000 	( ~Model:UpperStars 1 )
-	Call     802C9000 	( ~Model:FivePillar 3 )
-	Call     802C9000 	( ~Model:Two2Pillaer 3 )
-	Call     802C9000 	( ~Model:ZeroPillar 3 )
-	Call     802C9000 	( ~Model:Two1Pillar 3 )
 	Call     802C9000 	( ~Model:MeshModel 4 )
+	Call     802C9000 	( ~Model:Two1Pillar 3 )
+	Call     802C9000 	( ~Model:ZeroPillar 3 )
+	Call     802C9000 	( ~Model:Two2Pillaer 3 )
+	Call     802C9000 	( ~Model:FivePillar 3 )
 	Thread
 		Set  *Var[0] 0
 		Set  *Var[1] FA
