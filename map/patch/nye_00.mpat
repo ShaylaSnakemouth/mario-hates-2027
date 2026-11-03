@@ -17,7 +17,8 @@
 
 #new:Script $Script_Idle_Rex_0
 {
-    Call AwaitPlayerApproach ( ~Vec2D:Pos_PlayerApproach 150` )
+    % First warning
+    Call AwaitPlayerApproach ( ~Vec2D:Pos_PlayerApproach 260` )
     Call DisablePlayerInput ( .True )
     Wait 5`
     Loop 
@@ -27,9 +28,29 @@
         EndIf
         Wait 1`
     EndLoop
+    
     Call SetPlayerAnimation ( 0001002A )
     Call  PlaySoundAtPlayer     ( .Sound:EmoteIdea 00000000 )
     Call  ShowEmote     ( 00000000 .Emote:Exclamation  -45`  39` .False  0` 0` 0` 0` )
+    
+    Wait 20`
+    Call SpeakToPlayer ( .Npc:Self 00ED0003 00ED0003 00000000 ~String:nye_00_cutscene_0 )
+    Call SetPlayerAnimation ( 00010000 )
+    Call DisablePlayerInput ( .False )
+    
+    % combat
+    Call AwaitPlayerApproach ( ~Vec2D:Pos_PlayerApproach 80` )
+    Call DisablePlayerInput ( .True )
+    Wait 5`
+    Loop 
+        Call GetPlayerActionState ( *Var0 )
+        If *Var0 == .ActionState:Idle
+            BreakLoop
+        EndIf
+        Wait 1`
+    EndLoop
+    
+    Wait 20`
     ExecWait $Script_PanCamera_Cam_ZoomOutForFight
     Exec $Script_Rex_0_Approach
     ExecWait $Script_Rex_1_Approach

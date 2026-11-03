@@ -1,0 +1,19 @@
+#message:2F:(nye_00_cutscene_0)
+{
+[Style Left]
+Hey! What are you doing[BR]
+there?[BR]
+[Wait][Next]
+If you take one of our things[BR]
+or get too close to us,[BR]
+we will have to beat you up![BR]
+[Wait][END]
+}
+
+#message:2F:(nye_00_cutscene_1)
+{
+[Style Left]
+What did we say?! Go, at him![BR]
+[Wait][END]
+}
+
