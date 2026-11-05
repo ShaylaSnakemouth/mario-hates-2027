@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Map name="nye_02" author="unnamed" textures="sbk_tex">
+	<Editor>
+		<Camera pos="-160.429749,57.713173,107.893616" pitch="8.640022" yaw="354.159149"/>
+		<Camera pos="-179.049133,65536.000000,-6.904400"/>
+		<Camera pos="65536.000000,87.539322,-3.061917"/>
+		<Camera pos="-215.255997,46.371964,65536.000000"/>
+	</Editor>
+	<ModelTree>
+		<Node name="Root" id="D">
+			<Node name="Stage" id="0"/>
+			<Node name="Exit_North" id="1"/>
+			<Node name="Exit_East" id="4">
+				<Node name="ex_e_floor" id="2"/>
+				<Node name="ex_e_edge" id="3"/>
+			</Node>
+			<Node name="Exit_South" id="5"/>
+			<Node name="Exit_West" id="6"/>
+			<Node name="Planar GridModel" id="7"/>
+			<Node name="Split Model" id="8"/>
+			<Node name="Planar GridModel" id="9"/>
+			<Node name="Split Model" id="A"/>
+			<Node name="Split Model" id="B"/>
+			<Node name="Planar GridModel" id="C"/>
+		</Node>
+	</ModelTree>
+	<ColliderTree>
+		<Node name="Root" id="7">
+			<Node name="Stage" id="0"/>
+			<Node name="Exits" id="2">
+				<Node name="exit_trigger_e" id="1"/>
+			</Node>
+			<Node name="ExitGuards" id="4">
+				<Node name="npc_barrier_e" id="3"/>
+			</Node>
+			<Node name="MeshCollider" id="5"/>
+			<Node name="MeshCollider" id="6"/>
+		</Node>
+	</ColliderTree>
+	<ZoneTree>
+		<Node name="Root" id="1">
+			<Node name="boundary_e_cam" id="0"/>
+		</Node>
+	</ZoneTree>
+	<MarkerTree>
+		<Node name="Root" id="2">
+			<Node name="Entrances" id="1">
+				<Node name="Entry0" id="FFFFFFFF"/>
+				<Node name="Entry1" id="0"/>
+			</Node>
+		</Node>
+	</MarkerTree>
+	<LightSets>
+		<LightSet name="Lights_None" a="0">
+		</LightSet>
+	</LightSets>
+	<Models>
+		<Model ver="2" type="ROOT" lightset="0">
+			<MapObject name="Root" id="D"/>
+			<BoundingBox empty="false" min="-400,-20,-200" max="600,108,200"/>
+			<PropertyList>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Planar GridModel" id="C"/>
+			<ShapeMesh ver="3" texture="sbk_iseki_floortif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="-225,83,-50" uv="-544,-512" rgba="110,110,220,255"/>
+							<Vertex xyz="-195,0,-50" uv="994,-1024" rgba="184,184,255,255"/>
+							<Vertex xyz="-195,83,-50" uv="-544,-1024" rgba="110,110,220,255"/>
+							<Vertex xyz="-225,0,-50" uv="994,-512" rgba="184,184,255,255"/>
+							<Vertex xyz="-225,83,75" uv="-544,507" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="-195,0,75" uv="994,-5" rgba="184,184,255,255"/>
+							<Vertex xyz="-195,83,75" uv="-544,-5" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="-225,0,75" uv="994,507" rgba="184,184,255,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="1,0,3"/>
+							<Triangle ijk="4,5,6"/>
+							<Triangle ijk="5,4,7"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Split Model" id="B"/>
+			<ShapeMesh ver="3" texture="sbk_coin_walltif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="-195,108,75" uv="1536,0" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,83,-75" uv="-1024,-1024" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,108,-75" uv="-1024,-1" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,83,-75" uv="-1024,-1024" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,108,75" uv="1536,0" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,83,75" uv="1536,-1023" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-225,108,75" uv="2560,0" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="-195,83,75" uv="1536,-1023" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="-195,108,75" uv="1536,0" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="-225,83,75" uv="2560,-1023" rgba="-72,-72,-1,-1"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="7,6,9"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Split Model" id="A"/>
+			<ShapeMesh ver="3" texture="sbk_gyuutanntif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="-200,83,50" uv="45,1964" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-200,0,-50" uv="1971,49" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="-200,83,-50" uv="45,49" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-200,0,50" uv="1971,1964" rgba="-72,-72,-1,-1"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="1,0,3"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Planar GridModel" id="9"/>
+			<ShapeMesh ver="3" texture="sbk_iseki_floortif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="-195,83,-50" uv="-544,1" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,0,-75" uv="994,-511" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,83,-75" uv="-544,-511" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,0,-50" uv="994,1" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,83,75" uv="-544,1016" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,0,50" uv="994,504" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,83,50" uv="-544,504" rgba="110,110,-36,-1"/>
+							<Vertex xyz="-195,0,75" uv="994,1016" rgba="110,110,-36,-1"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="1,0,3"/>
+							<Triangle ijk="4,5,6"/>
+							<Triangle ijk="5,4,7"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Split Model" id="8"/>
+			<ShapeMesh ver="3" texture="sbk_iseki_floortif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="-200,0,-50" uv="-30,-1532" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="-400,100,50" uv="-1057,-3582" rgba="0,0,0,-1"/>
+							<Vertex xyz="-200,0,50" uv="-1057,-1532" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="-400,100,-50" uv="-30,-3582" rgba="0,0,0,-1"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="1,0,3"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Planar GridModel" id="7"/>
+			<ShapeMesh ver="3" texture="sbk_yuka_ctif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="-200,0,-100" uv="966,-3582" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="400,0,-200" uv="1966,2076" rgba="71,64,-94,-1"/>
+							<Vertex xyz="-200,0,-200" uv="1966,-3582" rgba="71,64,-94,-1"/>
+							<Vertex xyz="500,0,-100" uv="966,3076" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="-200,0,100" uv="-1034,-3582" rgba="184,184,255,255"/>
+							<Vertex xyz="500,0,100" uv="-1034,3076" rgba="184,184,255,255"/>
+							<Vertex xyz="-200,0,200" uv="-2034,-3582" rgba="-36,-36,-1,-1"/>
+							<Vertex xyz="400,0,200" uv="-2034,2076" rgba="-36,-36,-1,-1"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="1,0,3"/>
+							<Triangle ijk="4,3,0"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,5,4"/>
+							<Triangle ijk="5,6,7"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="GROUP" lightset="0">
+			<MapObject name="Exit_West" id="6"/>
+			<BoundingBox empty="true" min="-600,-20,-50" max="-500,0,50"/>
+			<PropertyList>
+				<Property v="60,0,0"/>
+				<Property v="60,0,1"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="GROUP" lightset="0">
+			<MapObject name="Exit_South" id="5"/>
+			<BoundingBox empty="true" min="-50,-20,500" max="50,0,600"/>
+			<PropertyList>
+				<Property v="60,0,0"/>
+				<Property v="60,0,1"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="GROUP" lightset="0">
+			<MapObject name="Exit_East" id="4"/>
+			<BoundingBox empty="false" min="500,-20,-50" max="600,0,50"/>
+			<PropertyList>
+				<Property v="60,0,0"/>
+				<Property v="60,0,1"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="ex_e_edge" id="3"/>
+			<ShapeMesh ver="3" texture="sbk_berosaidetif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="600,-20,-50" uv="2560,0" rgba="110,110,-36,-1"/>
+							<Vertex xyz="600,0,-50" uv="2560,512" rgba="110,110,-36,-1"/>
+							<Vertex xyz="600,0,50" uv="0,512" rgba="110,110,-36,-1"/>
+							<Vertex xyz="600,-20,50" rgba="110,110,-36,-1"/>
+							<Vertex xyz="600,-20,50" rgba="110,110,-36,-1"/>
+							<Vertex xyz="600,0,50" uv="0,512" rgba="110,110,-36,-1"/>
+							<Vertex xyz="500,0,50" uv="2560,512" rgba="110,110,-36,-1"/>
+							<Vertex xyz="520,-20,50" uv="2048,0" rgba="110,110,-36,-1"/>
+							<Vertex xyz="500,0,-50" uv="-2048,512" rgba="110,110,-36,-1"/>
+							<Vertex xyz="600,0,-50" uv="512,512" rgba="110,110,-36,-1"/>
+							<Vertex xyz="600,-20,-50" uv="512,0" rgba="110,110,-36,-1"/>
+							<Vertex xyz="520,-20,-50" uv="-1536,0" rgba="110,110,-36,-1"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="0,2,3"/>
+							<Triangle ijk="4,5,6"/>
+							<Triangle ijk="4,6,7"/>
+							<Triangle ijk="8,9,10"/>
+							<Triangle ijk="8,10,11"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="ex_e_floor" id="2"/>
+			<ShapeMesh ver="3" texture="sbk_yuka_ctif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="500,0,-50" uv="466,3076" rgba="-72,-72,-1,-1"/>
+							<Vertex xyz="500,0,50" uv="-534,3076" rgba="184,184,255,255"/>
+							<Vertex xyz="600,0,50" uv="-534,4076" rgba="184,184,255,255"/>
+							<Vertex xyz="600,0,-50" uv="466,4076" rgba="-72,-72,-1,-1"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="0,2,3"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="GROUP" lightset="0">
+			<MapObject name="Exit_North" id="1"/>
+			<BoundingBox empty="true" min="-50,-20,-600" max="50,0,-500"/>
+			<PropertyList>
+				<Property v="60,0,0"/>
+				<Property v="60,0,1"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="GROUP" lightset="0">
+			<MapObject name="Stage" id="0"/>
+			<BoundingBox empty="true" min="-600,-100,-600" max="600,0,600"/>
+			<PropertyList>
+				<Property v="60,0,0"/>
+				<Property v="60,0,1"/>
+			</PropertyList>
+		</Model>
+	</Models>
+	<Colliders>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="Root" id="7"/>
+			<HitObject type="ROOT"/>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="MeshCollider" id="6" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="-200,0,-50" uv="-542,12" rgba="-72,-72,-1,-1"/>
+						<Vertex xyz="-400,100,50" uv="-1057,-3582" rgba="0,0,0,-1"/>
+						<Vertex xyz="-200,0,50" uv="-1057,12" rgba="-72,-72,-1,-1"/>
+						<Vertex xyz="-400,100,50" uv="-1057,-3582" rgba="0,0,0,-1"/>
+						<Vertex xyz="-200,0,-50" uv="-542,12" rgba="-72,-72,-1,-1"/>
+						<Vertex xyz="-400,100,-50" uv="-542,-3582" rgba="0,0,0,-1"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="3,4,5"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="MeshCollider" id="5" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="-200,0,-100" uv="966,-3924"/>
+						<Vertex xyz="400,0,-200" uv="1966,2076"/>
+						<Vertex xyz="-200,0,-200" uv="1966,-3924"/>
+						<Vertex xyz="400,0,-200" uv="1966,2076"/>
+						<Vertex xyz="-200,0,-100" uv="966,-3924"/>
+						<Vertex xyz="500,0,-100" uv="966,3076"/>
+						<Vertex xyz="-200,0,100" uv="-1034,-3924"/>
+						<Vertex xyz="500,0,-100" uv="966,3076"/>
+						<Vertex xyz="-200,0,-100" uv="966,-3924"/>
+						<Vertex xyz="500,0,-100" uv="966,3076"/>
+						<Vertex xyz="-200,0,100" uv="-1034,-3924"/>
+						<Vertex xyz="500,0,100" uv="-1034,3076"/>
+						<Vertex xyz="-200,0,200" uv="-2034,-3924"/>
+						<Vertex xyz="500,0,100" uv="-1034,3076"/>
+						<Vertex xyz="-200,0,100" uv="-1034,-3924"/>
+						<Vertex xyz="500,0,100" uv="-1034,3076"/>
+						<Vertex xyz="-200,0,200" uv="-2034,-3924"/>
+						<Vertex xyz="400,0,200" uv="-2034,2076"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="3,4,5"/>
+						<Triangle ijk="6,7,8"/>
+						<Triangle ijk="9,10,11"/>
+						<Triangle ijk="12,13,14"/>
+						<Triangle ijk="15,16,17"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="ExitGuards" id="4"/>
+			<HitObject type="GROUP"/>
+		</Collider>
+		<Collider ver="0" flags="18000" surface="0">
+			<MapObject name="npc_barrier_e" id="3" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="500,0,-50"/>
+						<Vertex xyz="500,0,50"/>
+						<Vertex xyz="500,100,50"/>
+						<Vertex xyz="500,100,-50"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="0,2,3"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="Exits" id="2"/>
+			<HitObject type="GROUP"/>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="exit_trigger_e" id="1" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="500,0,-50"/>
+						<Vertex xyz="500,0,50"/>
+						<Vertex xyz="600,0,50"/>
+						<Vertex xyz="600,0,-50"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="0,2,3"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+		</Collider>
+		<Collider ver="0" flags="0" surface="0">
+			<MapObject name="Stage" id="0"/>
+			<HitObject type="GROUP"/>
+		</Collider>
+	</Colliders>
+	<Zones>
+		<Zone ver="0">
+			<MapObject name="Root" id="1"/>
+			<HitObject type="ROOT"/>
+		</Zone>
+		<Zone ver="0">
+			<MapObject name="boundary_e_cam" id="0" hidden="true"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="500,0,-50"/>
+						<Vertex xyz="500,0,50"/>
+						<Vertex xyz="600,0,50"/>
+						<Vertex xyz="600,0,-50"/>
+						<Vertex xyz="326,0,381"/>
+						<Vertex xyz="500,0,207"/>
+						<Vertex xyz="500,0,-207"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="0,2,3"/>
+						<Triangle ijk="4,5,6"/>
+						<Triangle ijk="4,5,6"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+			<Camera type="TYPE_2" flag="false" boomLength="450.000000" boomPitch="15.000000" viewPitch="-5.000000" posA="500,325,207" posB="500,402,-207" posC="325,0,402"/>
+		</Zone>
+	</Zones>
+	<Markers>
+		<Marker ver="6" type="Root">
+			<MapObject name="Root" id="2"/>
+		</Marker>
+		<Marker ver="6" type="Group">
+			<MapObject name="Entrances" id="1"/>
+		</Marker>
+		<Marker ver="6" type="Entry" pos="475,0,0" yaw="270.000000">
+			<MapObject name="Entry1" id="0"/>
+		</Marker>
+		<Marker ver="6" type="Entry" pos="-400,100,0" yaw="90.000000">
+			<MapObject name="Entry0" id="FFFFFFFF"/>
+		</Marker>
+	</Markers>
+	<ScriptData>
+		<TexPanners>
+			<TexPanner id="0" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="1" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="2" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="3" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="4" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="5" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="6" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="7" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="8" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="9" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="A" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="B" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="C" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="D" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="E" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+			<TexPanner id="F" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
+		</TexPanners>
+		<Generators>
+		</Generators>
+		<Camera vfov="25" near="16" far="4096" bgcolor="0,0,0" leadsPlayer="false"/>
+		<Fog world="0,10,10,10,255,950,1000" entity="0,10,10,10,255,950,1000"/>
+		<Options location="1F" hasMusic="false" hasSounds="false" sounds="1" hasShading="false" shadingName="None"/>
+		<Override tex="true"/>
+	</ScriptData>
+</Map>
