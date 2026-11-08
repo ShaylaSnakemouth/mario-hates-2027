@@ -29,6 +29,7 @@ raw
 !/image/texture/hos_tex/hos_h_madotif.png
 !/image/**/kmr_tex.txa
 !/image/**/hos_tex.txa
+!/image/**/isk_tex.txa
 /strings/**/*.png
 /strings/**/*.xml
 /battle/formation/import/*
