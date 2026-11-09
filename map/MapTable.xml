@@ -572,6 +572,7 @@
 		<Map name="nye_00" nickname="40M BC - Next to kmr_20"/>
 		<Map name="nye_01" nickname="2027 - Confrontation Room"/>
 		<Map name="nye_02" nickname="3k BC - Pyramid #1"/>
+		<Map name="nye_03" nickname="3k BC - Pyramid #2"/>
 		<Stage name="nye_bt00" nickname="2027 Stage"/>
 		<Stage name="nye_bt01" nickname="40M BC Stage"/>
 	</Area>
