@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_02" author="unnamed" textures="isk_tex">
 	<Editor>
-		<Camera pos="-107.513405,90.945404,208.854843" pitch="13.760175" yaw="9.642016"/>
-		<Camera pos="140.698853,65536.000000,-62.951313"/>
-		<Camera pos="65536.000000,55.518932,-56.902554"/>
+		<Camera pos="292.851990,68.645500,44.331573" pitch="10.240174" yaw="28.362085"/>
+		<Camera pos="-195.315338,65536.000000,-18.842220"/>
+		<Camera pos="65536.000000,103.622345,-10.169743"/>
 		<Camera pos="114.517670,40.647392,65536.000000"/>
 	</Editor>
 	<ModelTree>
@@ -693,17 +693,17 @@
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
 			<MapObject name="Split Model" id="2D"/>
-			<ShapeMesh ver="3" texture="isk_hekiga3tif">
+			<ShapeMesh ver="3" texture="isk_kabe_htif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
 					<F3DEX2 cmd="D9FDFFFF,0"/>
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="399,111,50" uv="2012,959" rgba="110,110,220,255"/>
-							<Vertex xyz="399,111,-50" uv="2748,961" rgba="110,110,220,255"/>
-							<Vertex xyz="399,0,-50" uv="2748,30" rgba="161,161,254,255"/>
-							<Vertex xyz="399,0,50" uv="2012,30" rgba="161,161,254,255"/>
+							<Vertex xyz="394,108,50" uv="-10070,4576" rgba="110,110,-36,-1"/>
+							<Vertex xyz="394,108,-50" uv="-12270,4576" rgba="110,110,-36,-1"/>
+							<Vertex xyz="394,0,-50" uv="-12270,-36" rgba="110,110,-36,-1"/>
+							<Vertex xyz="394,0,50" uv="-10070,-36" rgba="110,110,-36,-1"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -3592,7 +3592,7 @@
 			<HitObject type="ROOT"/>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="B" hidden="true"/>
+			<MapObject name="MeshCollider" id="B"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3844,7 +3844,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="A" hidden="true"/>
+			<MapObject name="MeshCollider" id="A"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3872,7 +3872,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="9" hidden="true"/>
+			<MapObject name="MeshCollider" id="9"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4100,7 +4100,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_4_Coll" id="8" hidden="true"/>
+			<MapObject name="Item_4_Coll" id="8"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4144,7 +4144,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_3_Coll" id="7" hidden="true"/>
+			<MapObject name="Item_3_Coll" id="7"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4178,7 +4178,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_2_Coll" id="6" hidden="true"/>
+			<MapObject name="Item_2_Coll" id="6"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4212,7 +4212,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_1_Coll" id="5" hidden="true"/>
+			<MapObject name="Item_1_Coll" id="5"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4246,7 +4246,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Trapdoor_coll" id="4" hidden="true"/>
+			<MapObject name="Trapdoor_coll" id="4"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4266,7 +4266,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="3" hidden="true"/>
+			<MapObject name="MeshCollider" id="3"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4277,10 +4277,10 @@
 						<Vertex xyz="-50,0,-50" uv="484,-3582" rgba="110,110,220,255"/>
 						<Vertex xyz="-50,0,50" uv="-540,-3582" rgba="175,175,241,255"/>
 						<Vertex xyz="400,0,50" uv="-540,2561" rgba="175,175,241,255"/>
-						<Vertex xyz="-200,0,-50" uv="484,-3642" rgba="110,110,220,255"/>
-						<Vertex xyz="-200,0,50" uv="-540,-3642" rgba="110,110,220,255"/>
+						<Vertex xyz="-300,0,-50" uv="484,-3642" rgba="110,110,220,255"/>
+						<Vertex xyz="-300,0,50" uv="-540,-3642" rgba="110,110,220,255"/>
 						<Vertex xyz="-195,0,50" uv="-540,-3582" rgba="175,175,241,255"/>
-						<Vertex xyz="-200,0,-50" uv="484,-3642" rgba="110,110,220,255"/>
+						<Vertex xyz="-300,0,-50" uv="484,-3642" rgba="110,110,220,255"/>
 						<Vertex xyz="-195,0,50" uv="-540,-3582" rgba="175,175,241,255"/>
 						<Vertex xyz="-195,0,-50" uv="484,-3582" rgba="110,110,220,255"/>
 						<Vertex xyz="400,0,75" uv="-1568,1" rgba="184,184,255,255"/>
@@ -4354,22 +4354,22 @@
 			<MapObject name="Root" id="5"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="370,20,67" yaw="0.000000">
-			<MapObject name="Pos_Item_4" id="4"/>
+			<MapObject name="Pos_Item_4" id="4" hidden="true"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="370,20,-69" yaw="0.000000">
-			<MapObject name="Pos_Item_3" id="3"/>
+			<MapObject name="Pos_Item_3" id="3" hidden="true"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="331,20,67" yaw="0.000000">
-			<MapObject name="Pos_Item_2" id="2"/>
+			<MapObject name="Pos_Item_2" id="2" hidden="true"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="331,20,-69" yaw="0.000000">
-			<MapObject name="Pos_Item_1" id="1"/>
+			<MapObject name="Pos_Item_1" id="1" hidden="true"/>
 		</Marker>
 		<Marker ver="6" type="Group">
 			<MapObject name="Entrances" id="0"/>
 		</Marker>
 		<Marker ver="6" type="Entry" pos="-169,0,0" yaw="90.000000">
-			<MapObject name="Entry0" id="FFFFFFFF"/>
+			<MapObject name="Entry0" id="FFFFFFFF" hidden="true"/>
 		</Marker>
 	</Markers>
 	<ScriptData>

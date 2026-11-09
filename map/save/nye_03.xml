@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_03" author="unnamed" textures="isk_tex">
 	<Editor>
-		<Camera pos="-57.225998,96.768761,394.225403" pitch="9.000000" yaw="0.000000"/>
+		<Camera pos="247.063812,99.746155,215.815094" pitch="13.000005" yaw="5.440031"/>
 		<Camera pos="-114.504509,65536.000000,1.771560"/>
 		<Camera pos="65536.000000,34.072483,-44.990974"/>
 		<Camera pos="114.517670,40.647392,65536.000000"/>
@@ -128,16 +128,16 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="-195,0,50" uv="1600,1024" rgba="71,64,-94,-1"/>
-							<Vertex xyz="-195,-64,-50" rgba="0,0,0,-1"/>
-							<Vertex xyz="-195,0,-50" uv="0,1024" rgba="71,64,-94,-1"/>
-							<Vertex xyz="-195,-64,50" uv="1600,0" rgba="0,0,0,-1"/>
-							<Vertex xyz="-69,0,-50" uv="5216,1024" rgba="71,64,-94,-1"/>
-							<Vertex xyz="-69,-64,50" uv="3616,0" rgba="0,0,0,-1"/>
-							<Vertex xyz="-69,0,50" uv="3616,1024" rgba="71,64,-94,-1"/>
-							<Vertex xyz="-69,-64,-50" uv="5216,0" rgba="0,0,0,-1"/>
-							<Vertex xyz="-195,0,-50" uv="7232,1024" rgba="71,64,-94,-1"/>
-							<Vertex xyz="-195,-64,-50" uv="7232,0" rgba="0,0,0,-1"/>
+							<Vertex xyz="-195,0,50" uv="1600,1024" rgba="71,64,162,255"/>
+							<Vertex xyz="-195,-64,-50" rgba="0,0,0,255"/>
+							<Vertex xyz="-195,0,-50" uv="0,1024" rgba="71,64,162,255"/>
+							<Vertex xyz="-195,-64,50" uv="1600,0" rgba="0,0,0,255"/>
+							<Vertex xyz="-69,0,-50" uv="5216,1024" rgba="71,64,162,255"/>
+							<Vertex xyz="-69,-64,50" uv="3616,0" rgba="0,0,0,255"/>
+							<Vertex xyz="-69,0,50" uv="3616,1024" rgba="71,64,162,255"/>
+							<Vertex xyz="-69,-64,-50" uv="5216,0" rgba="0,0,0,255"/>
+							<Vertex xyz="-195,0,-50" uv="7232,1024" rgba="71,64,162,255"/>
+							<Vertex xyz="-195,-64,-50" uv="7232,0" rgba="0,0,0,255"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -4358,22 +4358,22 @@
 			<MapObject name="Root" id="5"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="370,20,67" yaw="0.000000">
-			<MapObject name="Pos_Item_4" id="4"/>
+			<MapObject name="Pos_Item_4" id="4" hidden="true"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="370,20,-69" yaw="0.000000">
-			<MapObject name="Pos_Item_3" id="3"/>
+			<MapObject name="Pos_Item_3" id="3" hidden="true"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="331,20,67" yaw="0.000000">
-			<MapObject name="Pos_Item_2" id="2"/>
+			<MapObject name="Pos_Item_2" id="2" hidden="true"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="331,20,-69" yaw="0.000000">
-			<MapObject name="Pos_Item_1" id="1"/>
+			<MapObject name="Pos_Item_1" id="1" hidden="true"/>
 		</Marker>
 		<Marker ver="6" type="Group">
 			<MapObject name="Entrances" id="0"/>
 		</Marker>
 		<Marker ver="6" type="Entry" pos="-169,0,0" yaw="90.000000">
-			<MapObject name="Entry0" id="FFFFFFFF"/>
+			<MapObject name="Entry0" id="FFFFFFFF" hidden="true"/>
 		</Marker>
 	</Markers>
 	<ScriptData>

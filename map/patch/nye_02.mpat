@@ -1,0 +1,51 @@
+#define .ChompX *MapVar[0]
+#define .ChompY *MapVar[1]
+#define .ChompZ *MapVar[2]
+#define .ChompRotation *MapVar[3]
+
+@ $Script_Main {
+	Set   *GB_WorldLocation  .Location:GoombaRoad
+	Call  SetCamPerspective  ( .Cam:Default 00000003 00000019 00000010 00001000 )
+	Call  SetCamBGColor      ( .Cam:Default 00000000 00000000 00000000 )
+	Call  SetCamEnabled      ( .Cam:Default .True
+	Call  SetCamLeadPlayer   ( .Cam:Default .False )
+    Exec  $Script_SetupColls
+	Exec  $Script_SetupMusic
+	Exec  $Script_EnterMap
+	Return
+	End
+}
+
+#new:Script $Script_SetupColls
+{
+    Bind $Script_GetItem_1 .Trigger:WallPressA ~Collider:Item_1_Coll 1 0
+    Bind $Script_GetItem_2 .Trigger:WallPressA ~Collider:Item_2_Coll 1 0
+    Bind $Script_GetItem_3 .Trigger:WallPressA ~Collider:Item_3_Coll 1 0
+    Bind $Script_GetItem_4 .Trigger:WallPressA ~Collider:Item_4_Coll 1 0
+    Return
+    End
+}
+
+#new:Script $Script_GetItem_1
+{
+	Return
+	End
+}
+
+#new:Script $Script_GetItem_2
+{
+	Return
+	End
+}
+
+#new:Script $Script_GetItem_3
+{
+	Return
+	End
+}
+
+#new:Script $Script_GetItem_4
+{
+	Return
+	End
+}
