@@ -49,3 +49,41 @@
 	Return
 	End
 }
+
+@ $Script_Callback_Entrance_Entry0 {
+	Call TranslateModel ( ~Model:EntranceDoor 0 100` 0 )
+	
+	Call DisablePlayerInput ( .True )
+	Wait 30`
+	
+    Call  PlaySoundAtPlayer     ( .Sound:EmoteIdea 00000000 )
+    Call  ShowEmote     ( 00000000 .Emote:Exclamation  -45`  39` .False  0` 0` 0` 0` )
+	
+	Wait 30`
+	
+	Call PlaySound ( .Sound:LrawIskLowerStairs )
+	
+	Thread
+		Call ShakeCam ( .Cam:Default 2` 40` *Fixed[0.6] )
+	EndThread
+	
+	Call  MakeLerp  ( 100` 0` 65` .Easing:Linear )
+	Loop
+		Call  UpdateLerp ( )
+		Call TranslateModel ( ~Model:EntranceDoor 0 *Var0 0 )
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+	
+	Call StopSound ( .Sound:LrawIskLowerStairs )
+	Call PlaySound ( .Sound:LargeNpcImpact )
+	
+	Wait 30`
+	
+	Call DisablePlayerInput ( .False )
+	Return
+	End
+}

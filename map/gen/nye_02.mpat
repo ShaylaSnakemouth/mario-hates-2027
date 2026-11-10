@@ -50,6 +50,7 @@
 	Call  GetEntryID    ( *Var[0] )
 	Switch  *Var[0]
 		Case  ==  ~Entry:Entry0
+			Exec  $Script_Callback_Entrance_Entry0
 			Set   *Var[0] $Script_CreateExitTriggers
 			Exec  EnterWalk
 		Default
@@ -60,6 +61,12 @@
 }
 
 #new:Script $Script_CreateExitTriggers
+{
+	Return
+	End
+}
+
+#new:Script $Script_Callback_Entrance_Entry0
 {
 	Return
 	End

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_02" author="unnamed" textures="isk_tex">
 	<Editor>
-		<Camera pos="292.851990,68.645500,44.331573" pitch="10.240174" yaw="28.362085"/>
+		<Camera pos="-114.521942,63.071190,159.792603" pitch="11.520188" yaw="348.042664"/>
 		<Camera pos="-195.315338,65536.000000,-18.842220"/>
 		<Camera pos="65536.000000,103.622345,-10.169743"/>
 		<Camera pos="114.517670,40.647392,65536.000000"/>
@@ -16,7 +16,7 @@
 			<Node name="Exit_South" id="4"/>
 			<Node name="Exit_West" id="5"/>
 			<Node name="Planar GridModel" id="6"/>
-			<Node name="Split Model" id="7"/>
+			<Node name="EntranceDoor" id="7"/>
 			<Node name="Split Model" id="8"/>
 			<Node name="Planar GridModel" id="9"/>
 			<Node name="o1118" id="A"/>
@@ -700,10 +700,10 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="394,108,50" uv="-10070,4576" rgba="110,110,-36,-1"/>
-							<Vertex xyz="394,108,-50" uv="-12270,4576" rgba="110,110,-36,-1"/>
-							<Vertex xyz="394,0,-50" uv="-12270,-36" rgba="110,110,-36,-1"/>
-							<Vertex xyz="394,0,50" uv="-10070,-36" rgba="110,110,-36,-1"/>
+							<Vertex xyz="394,108,50" uv="-10070,4576" rgba="110,110,220,255"/>
+							<Vertex xyz="394,108,-50" uv="-12270,4576" rgba="110,110,220,255"/>
+							<Vertex xyz="394,0,-50" uv="-12270,-36" rgba="110,110,220,255"/>
+							<Vertex xyz="394,0,50" uv="-10070,-36" rgba="110,110,220,255"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -3450,7 +3450,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="7"/>
+			<MapObject name="EntranceDoor" id="7"/>
 			<ShapeMesh ver="3" texture="isk_hekiga3tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -3592,7 +3592,7 @@
 			<HitObject type="ROOT"/>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="B"/>
+			<MapObject name="MeshCollider" id="B" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3844,7 +3844,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="A"/>
+			<MapObject name="MeshCollider" id="A" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3872,7 +3872,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="9"/>
+			<MapObject name="MeshCollider" id="9" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4100,7 +4100,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_4_Coll" id="8"/>
+			<MapObject name="Item_4_Coll" id="8" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4144,7 +4144,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_3_Coll" id="7"/>
+			<MapObject name="Item_3_Coll" id="7" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4178,7 +4178,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_2_Coll" id="6"/>
+			<MapObject name="Item_2_Coll" id="6" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4212,7 +4212,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_1_Coll" id="5"/>
+			<MapObject name="Item_1_Coll" id="5" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4246,7 +4246,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Trapdoor_coll" id="4"/>
+			<MapObject name="Trapdoor_coll" id="4" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4266,7 +4266,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="3"/>
+			<MapObject name="MeshCollider" id="3" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4354,22 +4354,22 @@
 			<MapObject name="Root" id="5"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="370,20,67" yaw="0.000000">
-			<MapObject name="Pos_Item_4" id="4" hidden="true"/>
+			<MapObject name="Pos_Item_4" id="4"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="370,20,-69" yaw="0.000000">
-			<MapObject name="Pos_Item_3" id="3" hidden="true"/>
+			<MapObject name="Pos_Item_3" id="3"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="331,20,67" yaw="0.000000">
-			<MapObject name="Pos_Item_2" id="2" hidden="true"/>
+			<MapObject name="Pos_Item_2" id="2"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="331,20,-69" yaw="0.000000">
-			<MapObject name="Pos_Item_1" id="1" hidden="true"/>
+			<MapObject name="Pos_Item_1" id="1"/>
 		</Marker>
 		<Marker ver="6" type="Group">
 			<MapObject name="Entrances" id="0"/>
 		</Marker>
 		<Marker ver="6" type="Entry" pos="-169,0,0" yaw="90.000000">
-			<MapObject name="Entry0" id="FFFFFFFF" hidden="true"/>
+			<MapObject name="Entry0" id="FFFFFFFF"/>
 		</Marker>
 	</Markers>
 	<ScriptData>
@@ -4392,7 +4392,7 @@
 			<TexPanner id="F" generate="false" useTexels="false" max="131072" init="0,0,0,0" step="0,0,0,0" freq="0,0,0,0"/>
 		</TexPanners>
 		<Generators>
-			<Entrance type="Walk" hasCallback="false" entry="Entry0"/>
+			<Entrance type="Walk" hasCallback="true" entry="Entry0"/>
 		</Generators>
 		<Camera vfov="25" near="16" far="4096" bgcolor="0,0,0" leadsPlayer="false"/>
 		<Fog world="0,10,10,10,255,950,1000" entity="0,10,10,10,255,950,1000"/>
