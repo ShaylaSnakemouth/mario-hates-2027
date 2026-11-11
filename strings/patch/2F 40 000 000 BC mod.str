@@ -3,14 +3,25 @@
 [Style Left]
 Hey! What are you doing[BR]
 there?[BR]
-[Wait][Next]
-If you take one of our things[BR]
-or get too close to us,[BR]
-we will have to beat you up![BR]
 [Wait][END]
 }
 
 #message:2F:(nye_00_cutscene_1)
+{
+[Style Left]
+Those badges are ours and[BR]
+they're very important to us.[BR]
+[Wait][Next]
+Don't even think about[BR]
+stealing one or we will get you![BR]
+[Wait][Next]
+And don't dare getting into[BR]
+our territory! That will end[BR]
+even worse for you.[BR]
+[Wait][END]
+}
+
+#message:2F:(nye_00_cutscene_2)
 {
 [Style Left]
 What did we say?! Go, at him![BR]
