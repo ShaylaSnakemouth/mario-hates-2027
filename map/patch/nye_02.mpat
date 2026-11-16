@@ -28,24 +28,32 @@
 
 #new:Script $Script_GetItem_1
 {
+	Exec $Script_Trap_Cutscene
+	Unbind
 	Return
 	End
 }
 
 #new:Script $Script_GetItem_2
 {
+	Exec $Script_Trap_Cutscene
+	Unbind
 	Return
 	End
 }
 
 #new:Script $Script_GetItem_3
 {
+	Exec $Script_Trap_Cutscene
+	Unbind
 	Return
 	End
 }
 
 #new:Script $Script_GetItem_4
 {
+	Exec $Script_Trap_Cutscene
+	Unbind
 	Return
 	End
 }
@@ -57,17 +65,22 @@
 	Wait 30`
 	
     Call  PlaySoundAtPlayer     ( .Sound:EmoteIdea 00000000 )
-    Call  ShowEmote     ( 00000000 .Emote:Exclamation  -45`  39` .False  0` 0` 0` 0` )
+    Call  ShowEmote     ( 00000000 .Emote:Exclamation  -45`  25` .False  0` 0` 0` 0` )
+	Call SetPlayerAnimation ( 0001002B )
 	
-	Wait 30`
+	% Wait 30`
 	
 	Call PlaySound ( .Sound:LrawIskLowerStairs )
-	
 	Thread
-		Call ShakeCam ( .Cam:Default 2` 40` *Fixed[0.6] )
+		Wait 25`
+		Call InterpPlayerYaw ( -127` 0` )
+	EndThread
+
+	Thread
+		Call ShakeCam ( .Cam:Default 2` 20` *Fixed[0.6] )
 	EndThread
 	
-	Call  MakeLerp  ( 100` 0` 65` .Easing:Linear )
+	Call  MakeLerp  ( 100` 0` 60` .Easing:CubicIn )
 	Loop
 		Call  UpdateLerp ( )
 		Call TranslateModel ( ~Model:EntranceDoor 0 *Var0 0 )
@@ -77,13 +90,135 @@
 		EndIf
 		Wait  1`
 	EndLoop
-	
+
 	Call StopSound ( .Sound:LrawIskLowerStairs )
 	Call PlaySound ( .Sound:LargeNpcImpact )
-	
-	Wait 30`
-	
+	Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_1 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+	Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_2 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+	Call SetPlayerAnimation ( 00010002 )
+
 	Call DisablePlayerInput ( .False )
+	Return
+	End
+}
+
+#new:Script $Script_Trap_Cutscene
+{
+	Call DisablePlayerInput ( .True )
+	
+	Call PlaySound ( .Sound:LrawIskLowerStairs )
+	Thread
+		Wait 25`
+		Call InterpPlayerYaw ( -127` 0` )
+	EndThread
+	Thread
+		Call ShakeCam ( .Cam:Default 2` 20` *Fixed[0.6] )
+	EndThread
+
+	Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_3 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+	Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_4 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+
+	Call  MakeLerp  ( 0` 100` 60` .Easing:CubicOut )
+	Loop
+		Call  UpdateLerp ( )
+		Call TranslateModel ( ~Model:SecretDoor 0 *Var0 0 )
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+
+	Call StopSound ( .Sound:LrawIskLowerStairs )
+	Call PlaySound ( .Sound:LargeNpcImpact )
+
+	Call PlaySound ( .Sound:LrawTrompRoll )
+
+	Thread
+		Call ShakeCam ( .Cam:Default 2` 45` *Fixed[0.3] )
+	EndThread
+	Exec $Script_ChompHandler
+	Exec $Script_ChompSpin
+
+	Call SetPlayerSpeed ( *Fixed[6.0] )
+	Thread
+		Wait 10`
+		Call PlayerMoveTo ( ~Vec2D:Pos_Mario_Escape_To 0` )
+	EndThread
+
+	Call  MakeLerp  ( 0` -100` 15` .Easing:Linear )
+	Loop
+		Call  UpdateLerp ( )
+		Set *MapVar[00] *Var0
+		Div *Var0 2
+		Set *MapVar[01] *Var0
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+
+	Call  MakeLerp  ( -100` -400` 60` .Easing:Linear )
+	Loop
+		Call  UpdateLerp ( )
+		Set *MapVar[00] *Var0
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+
+	Call  MakeLerp  ( -400` -500` 40` .Easing:CubicOut )
+	Loop
+		Call  UpdateLerp ( )
+		Set *MapVar[00] *Var0
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+	Call StopSound ( .Sound:LrawTrompRoll )
+
+	Return
+	End
+}
+
+#new:Script $Script_ChompHandler
+{
+	Loop 
+		Call TranslateGroup ( ~Model:BigChomp_Group *MapVar[00] *MapVar[01] 0` )
+		Call RotateGroup ( ~Model:BigChomp_Group *MapVar[02] 0` 0` 1` )
+		Wait 1`
+	EndLoop
+	Return
+	End
+}
+
+#new:Script $Script_ChompSpin
+{
+	Call  MakeLerp  ( 135` 1035` 75` .Easing:Linear )
+	Loop
+		Call  UpdateLerp ( )
+		Set *MapVar[02] *Var0
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+	Call  MakeLerp  ( 1035` 1215` 40` .Easing:CubicOut )
+	Loop
+		Call  UpdateLerp ( )
+		Set *MapVar[02] *Var0
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
 	Return
 	End
 }
