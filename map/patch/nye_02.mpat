@@ -108,17 +108,13 @@
 	
 	Call PlaySound ( .Sound:LrawIskLowerStairs )
 	Thread
-		Wait 25`
-		Call InterpPlayerYaw ( -127` 0` )
-	EndThread
-	Thread
-		Call ShakeCam ( .Cam:Default 2` 20` *Fixed[0.6] )
+		Call ShakeCam ( .Cam:Default 2` 40` *Fixed[0.6] )
 	EndThread
 
 	Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_3 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
 	Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_4 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
 
-	Call  MakeLerp  ( 0` 100` 60` .Easing:CubicOut )
+	Call  MakeLerp  ( 0` 100` 90` .Easing:CubicOut )
 	Loop
 		Call  UpdateLerp ( )
 		Call TranslateModel ( ~Model:SecretDoor 0 *Var0 0 )
@@ -132,18 +128,46 @@
 	Call StopSound ( .Sound:LrawIskLowerStairs )
 	Call PlaySound ( .Sound:LargeNpcImpact )
 
-	Call PlaySound ( .Sound:LrawTrompRoll )
+	Call SetPlayerSpeed ( *Fixed[3.0] )
+	Call PlayerMoveTo ( ~Vec2D:Pos_MarioWalkTo 0` )
+	Wait 10`
 
+	Call  PlaySoundAtPlayer     ( .Sound:EmoteQuestion 00000000 )
+    Call  ShowEmote     ( 00000000 .Emote:Question  45`  25` .False  0` 0` 0` 0` )
+	Call SetPlayerAnimation ( 00010028 )
+	Wait 15`
+
+	Call PlaySound ( .Sound:LrawTrompRoll )
+	Wait 25`
+
+	Call TranslateModel ( ~Model:EntranceDoor 0 100` 0 )
+	Call  PlaySoundAtPlayer     ( .Sound:EmoteIdea 00000000 )
+    Call  ShowEmote     ( 00000000 .Emote:Exclamation  45`  25` .False  0` 0` 0` 0` )
+	Call SetPlayerAnimation ( 0001002B )
+	Call SetPlayerJumpscale ( *Fixed[1.0] )
+	Call PlayerJump2 ( ~Vec3D:Pos_MarioWalkTo 10` )
+	Wait 10`
+
+	Call InterpPlayerYaw ( -127` 0` )
+	Wait 5`
+
+	Call SetPlayerAnimation ( 00010005 )
+	Call DisablePlayerPhysics ( .True )
+	Call PlaySound ( .Sound:RunAwayBuildup )
 	Thread
 		Call ShakeCam ( .Cam:Default 2` 45` *Fixed[0.3] )
 	EndThread
 	Exec $Script_ChompHandler
 	Exec $Script_ChompSpin
+	Wait 15`
 
-	Call SetPlayerSpeed ( *Fixed[6.0] )
+	Call SetPlayerSpeed ( *Fixed[5.0] )
 	Thread
-		Wait 10`
+		Wait 5`
+		Call DisablePlayerPhysics ( .False )
+		Call PlaySound ( .Sound:RunAway )
 		Call PlayerMoveTo ( ~Vec2D:Pos_Mario_Escape_To 0` )
+		Exec $Script_MarioFalls
 	EndThread
 
 	Call  MakeLerp  ( 0` -100` 15` .Easing:Linear )
@@ -219,6 +243,39 @@
 		EndIf
 		Wait  1`
 	EndLoop
+	Return
+	End
+}
+
+#new:Script $Script_MarioFalls
+{
+	Wait 15`
+	Call DisablePlayerPhysics ( .True )
+	Call  MakeLerp  ( 0` 75` 15` .Easing:CubicOut )
+	Loop
+		Call  UpdateLerp ( )
+		Call RotateModel ( ~Model:Trapdoor_Top *Var0 1` 0` 0` )
+		Mul *Var0 -1`
+		Call RotateModel ( ~Model:Trapdoor_Bottom *Var0 1` 0` 0` )
+		Mul *Var0 -1`
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+	Call SetPlayerAnimation ( 00010023 )
+	Wait 20`
+	Call GetPlayerPos ( *Var0 *Var1 *Var2 )
+	Sub *Var1 200`
+	Call SetPlayerJumpscale ( *Fixed[1.0] )
+	Call SetPlayerAnimation ( 0001001B )
+	Thread
+		Wait 15`
+		Call PlaySound ( .Sound:PlayerLongFall )
+	EndThread
+	Call PlayerJump2 ( *Var0 *Var1 *Var2 30` )
+	Call GotoMap ( "nye_02" 0 )
 	Return
 	End
 }
