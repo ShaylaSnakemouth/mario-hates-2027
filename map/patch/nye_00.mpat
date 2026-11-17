@@ -1,3 +1,35 @@
+#define .StartEncounter *MapVar[0]
+#define .ItemID:IceStomp *MapVar[1]
+#define .ItemID:FireSmash *MapVar[2]
+
+@ $Script_Main {
+    Set   *GB_WorldLocation  .Location:GoombaRoad
+    Call  SetCamPerspective  ( .Cam:Default 00000003 00000019 00000010 00001000 )
+    Call  SetCamBGColor      ( .Cam:Default 00000000 00000000 00000000 )
+    Call  SetCamEnabled      ( .Cam:Default .True
+    Call  SetCamLeadPlayer   ( .Cam:Default .False )
+    Call  MakeNpcs  ( .False $NpcGroupList_Generated )
+    Exec  $Script_MakeEntities
+    Exec  $Script_SetupMusic
+    Exec  $Script_SetupTexturePan
+    Exec  $Script_EnterMap
+    
+    Bind  $Script_PlayerApproachCombat .Trigger:FloorTouch ~Collider:UpperStaircase_coll 00000001 00000000
+    Bind  $Script_GetItem0 .Trigger:WallPressA ~Collider:IceStomp_Interact_coll 1 0
+    Bind  $Script_GetItem1 .Trigger:WallPressA ~Collider:FireSmash_Interact_coll 1 0
+    Return
+    End
+}
+
+@ $Script_MakeEntities {
+	Call  MakeItemEntity    ( .Item:PowerJump ~Vec3d:Pos_IceStomp .ItemSpawnMode:Decoration *MF_IceStomp )
+    Set .ItemID:IceStomp *Var0
+	Call  MakeItemEntity    ( .Item:PowerSmash1 ~Vec3d:Pos_FireSmash .ItemSpawnMode:Decoration *MF_FireSmash )
+    Set .ItemID:FireSmash *Var0
+	Return
+	End
+}
+
 @ $Script_NpcSetup_NPC_Rex_0
 {
     Call NpcFaceNpc ( .Npc:Self 1 0` )
@@ -17,7 +49,8 @@
 
 #new:Script $Script_Idle_Rex_0
 {
-    Call AwaitPlayerApproach ( ~Vec2D:Pos_PlayerApproach 150` )
+    % First warning
+    Call AwaitPlayerApproach ( ~Vec2D:Pos_PlayerApproach 260` )
     Call DisablePlayerInput ( .True )
     Wait 5`
     Loop 
@@ -27,13 +60,44 @@
         EndIf
         Wait 1`
     EndLoop
+    
+    Call SpeakToPlayer ( .Npc:Self 00ED0003 00ED0003 00000000 ~String:nye_00_cutscene_0 )
+    Wait 10`
+    
     Call SetPlayerAnimation ( 0001002A )
     Call  PlaySoundAtPlayer     ( .Sound:EmoteIdea 00000000 )
     Call  ShowEmote     ( 00000000 .Emote:Exclamation  -45`  39` .False  0` 0` 0` 0` )
+    
+    Wait 30`
+    Call SpeakToPlayer ( .Npc:Self 00ED0003 00ED0003 00000000 ~String:nye_00_cutscene_1 )
+    Call SetPlayerAnimation ( 00010000 )
+    Call DisablePlayerInput ( .False )
+    
+    % combat
+    Loop
+        If .StartEncounter == .True
+            BreakLoop
+        EndIf
+        Wait 1`
+    EndLoop
+    
+    Call DisablePlayerInput ( .True )
+    
+    Wait 5`
+    Loop 
+        Call GetPlayerActionState ( *Var0 )
+        If *Var0 == .ActionState:Idle
+            BreakLoop
+        EndIf
+        Wait 1`
+    EndLoop
+    
+    Call SpeakToPlayer ( .NpcID:NPC_Rex_0 00ED0003 00ED0003 00000000 ~String:nye_00_cutscene_2 )
+    
     ExecWait $Script_PanCamera_Cam_ZoomOutForFight
     Exec $Script_Rex_0_Approach
     ExecWait $Script_Rex_1_Approach
-    Wait 25`
+    Wait 10`
     Call NpcFacePlayer ( 0 0 )
     Call NpcFacePlayer ( 1 0 )
     Call GetNpcPos ( 0 *Var0 0 *Var1 )
@@ -54,8 +118,52 @@
     Call SetPlayerAnimation ( 0001002B )
     Wait 15`
     Call StartBossBattle ( .Song:SpecialBattle )
+    
+    Call DisablePlayerInput ( .False )
 	Return
 	End
+}
+
+#new:Script $Script_GetItem0 {
+    Call DisablePlayerInput ( .True )
+    
+    Thread
+        Wait 4`
+        Call RemoveItemEntity ( .ItemID:IceStomp )
+    EndThread
+    
+    Call ShowGotItem   ( .Item:PowerJump .True 00000000 )
+    Call AddBadge ( .Item:PowerJump *Var0 )
+    
+    Set .StartEncounter .True
+    
+    Call DisablePlayerInput ( .False )
+    Return
+    End
+}
+
+#new:Script $Script_GetItem1 {
+    Call DisablePlayerInput ( .True )
+    
+    Thread
+        Wait 4`
+        Call RemoveItemEntity ( .ItemID:FireSmash )
+    EndThread
+    
+    Call ShowGotItem   ( .Item:PowerSmash1 .True 00000000 )
+    Call AddBadge ( .Item:PowerSmash1 *Var0 )
+    
+    Set .StartEncounter .True
+    
+    Call DisablePlayerInput ( .False )
+    Return
+    End
+}
+
+#new:Script $Script_PlayerApproachCombat {
+    Set .StartEncounter .True
+    Return
+    End
 }
 
 @ $Script_PanCamera_Cam_ZoomOutForFight
