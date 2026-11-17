@@ -1,0 +1,58 @@
+@ $Script_802A3228 {
+	Call  GetMenuSelection  ( *Var0 *Var1 *Var2 )
+	Switch  *Var1
+		Case  ==  .Item:Nothing % 0
+			ExecWait  $Script_802A1B40
+		Case  ==  .Item:Jump % 1
+			ExecWait  $Script_802A2000
+		Case  ==  .Item:SpinJump % 2
+			ExecWait  $Script_802A23E8
+	EndSwitch
+	Call  PlayerTestEnemy       ( *Var0 ~Flags:DamageType:Smash 00000019 00000000 00000000 00000010 )
+	Call  UseBattleCamPreset    ( 0000002C )
+	Wait  1`
+	ExecWait  $Script_802A3188
+	Call  PlayerTestEnemy       ( *Var0 ~Flags:DamageType:Smash 00000019 00000000 00000000 00000010 )
+	If  *Var0  ==  .HitResult:Miss % 6
+		Call  EnablePlayerBlur  ( 00000000 )
+		ExecWait  $Script_802A1A64
+		Return
+	EndIf
+	Call  DidActionSucceed  ( *Var0 )
+	Switch  *Var0
+		Case  >  .False
+			Call  GetMenuSelection  ( *Var0 *Var1 *Var2 )
+			Switch  *Var1
+				Case  ==  .Item:Nothing % 0
+					Call  PlaySoundAtActor  ( .Actor:Player .Sound:HitNormal )
+				Case  ==  .Item:Jump % 1
+					Call  PlaySoundAtActor  ( .Actor:Player .Sound:Empty_010E )
+				Case  ==  .Item:SpinJump % 2
+					Call  PlaySoundAtActor  ( .Actor:Player .Sound:Empty_010E )
+			EndSwitch
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Smash|Fire 00000019 00000000 *VarF 00000070 )
+		Default
+			Call  GetMenuSelection  ( *Var0 *Var1 *Var2 )
+			Switch  *Var1
+				Case  ==  .Item:Nothing % 0
+					Call  PlaySoundAtActor  ( .Actor:Player .Sound:HitNormal )
+				Case  ==  .Item:Jump % 1
+					Call  PlaySoundAtActor  ( .Actor:Player .Sound:Empty_010E )
+				Case  ==  .Item:SpinJump % 2
+					Call  PlaySoundAtActor  ( .Actor:Player .Sound:Empty_010E )
+			EndSwitch
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Smash|Fire 00000019 00000000 *VarE 00000030 )
+	EndSwitch
+	Switch  *Var0
+		CaseOR  ==  00000001 % 1
+		CaseOR  ==  00000003 % 3
+			ExecWait  $Script_802A18AC
+		EndCaseGroup
+		CaseOR  ==  .HitResult:Hit % 0
+		CaseOR  ==  .HitResult:QuakeImmune % 2
+			ExecWait  $Script_802A1A64
+		EndCaseGroup
+	EndSwitch
+	Return
+	End
+}

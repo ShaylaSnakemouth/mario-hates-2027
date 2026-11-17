@@ -1,0 +1,11 @@
+#string:24:058
+{
+	Mario stomps on a single enemy[BR]
+	using ice power.[End]
+}
+
+#string:24:062
+{
+	Hammers an enemy using fire[BR]
+	power.[End]
+}

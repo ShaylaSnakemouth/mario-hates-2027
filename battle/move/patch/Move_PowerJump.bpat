@@ -1,0 +1,84 @@
+@ $Script_802A2754 {
+	ExecWait  $Script_802A2184
+	Call  PlayerTestEnemy   ( *Var0 ~Flags:DamageType:Jump 00000000 00000000 00000001 00000000 )
+	If  *Var0  ==  .HitResult:Miss % 6
+		ExecWait  $Script_802A1FEC
+		Return
+	EndIf
+	ExecWait  $Script_802A26B4
+	Wait  1`
+	Call  DidActionSucceed  ( *Var0 )
+	Switch  *Var0
+		Case  >  .False
+			Call  SetActorSounds    ( .Actor:Player .ActorSound:Hurt 0000015A 00000000 )
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Jump|Ice 00000000 00000000 00000004 00000070 )
+		Default
+			Call  SetActorSounds    ( .Actor:Player .ActorSound:Hurt 0000015A 00000000 )
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Jump|Ice 00000000 00000000 00000003 00000030 )
+	EndSwitch
+	Switch  *Var0
+		Case  >  .HitResult:Hit % 0
+			ExecWait  $Script_802A15D8
+		Default
+			ExecWait  $Script_802A17C4
+	EndSwitch
+	Return
+	End
+}
+
+@ $Script_802A28D0 {
+	ExecWait  $Script_802A2184
+	Call  PlayerTestEnemy   ( *Var0 ~Flags:DamageType:Jump 00000000 00000000 00000001 00000000 )
+	If  *Var0  ==  .HitResult:Miss % 6
+		ExecWait  $Script_802A1FEC
+		Return
+	EndIf
+	ExecWait  $Script_802A26B4
+	Wait  1`
+	Call  DidActionSucceed  ( *Var0 )
+	Switch  *Var0
+		Case  >  .False
+			Call  SetActorSounds    ( .Actor:Player .ActorSound:Hurt 0000015B 00000000 )
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Jump|Ice 00000000 00000000 00000006 00000070 )
+		Default
+			Call  SetActorSounds    ( .Actor:Player .ActorSound:Hurt 0000015B 00000000 )
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Jump|Ice 00000000 00000000 00000004 00000030 )
+	EndSwitch
+	Switch  *Var0
+		Case  >  .HitResult:Hit % 0
+			ExecWait  $Script_802A15D8
+		Default
+			ExecWait  $Script_802A17C4
+	EndSwitch
+	Return
+	End
+}
+
+@ $Script_802A2A4C {
+	ExecWait  $Script_802A2184
+	Call  PlayerTestEnemy   ( *Var0 ~Flags:DamageType:Jump 00000000 00000000 00000001 00000000 )
+	If  *Var0  ==  .HitResult:Miss % 6
+		ExecWait  $Script_802A1FEC
+		Return
+	EndIf
+	ExecWait  $Script_802A26B4
+	Wait  1`
+	Call  DidActionSucceed  ( *Var0 )
+	Switch  *Var0
+		Case  >  .False
+			Call  SetActorSounds    ( .Actor:Player .ActorSound:Hurt 0000015C 00000000 )
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Jump|Ice 00000000 00000000 00000008 00000070 )
+		Default
+			Call  SetActorSounds    ( .Actor:Player .ActorSound:Hurt 0000015C 00000000 )
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Jump|Ice 00000000 00000000 00000005 00000030 )
+	EndSwitch
+	Switch  *Var0
+		Case  >  .HitResult:Hit % 0
+			ExecWait  $Script_802A15D8
+		Default
+			ExecWait  $Script_802A17C4
+	EndSwitch
+	Return
+	End
+}
+

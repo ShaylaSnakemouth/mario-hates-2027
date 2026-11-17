@@ -132,19 +132,14 @@
 	Exec $Script_DinoFootRotate
 	ExecWait $Script_DinoFootMove
 
-	%
-	% DINO STOMP ANIM
-	%
-
 	Wait 85`
 
 	Call DisablePlayerPhysics ( .False )
 	Call ResetCam ( .Cam:Default *Fixed[2.0] )
 	Call  EnableGroup   ( ~Model:g100 .False )
 	Call  ClearAmbientSounds    ( 000000FA )
-	Wait  100`
 	Call DisablePlayerInput ( .False )
-	
+	Set *GB_StoryProgress 90
 	Exec $Script_CreateExitTriggers
 	Return
 	End

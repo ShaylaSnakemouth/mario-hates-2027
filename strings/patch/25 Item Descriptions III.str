@@ -1,0 +1,15 @@
+#string:25:058
+{
+	Lets you do an Ice Jump.[BR]
+	Uses 2 FP.[BR]
+	Mario stomps on a single enemy[BR]
+	using ice power.[End]
+}
+
+#string:25:062
+{
+	Lets you do a Flame Smash.[BR]
+	Uses 2 FP.[BR]
+	Hammers an enemy using fire[BR]
+	power.[End]
+}
