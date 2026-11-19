@@ -1,38 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_03" author="unnamed" textures="isk_tex">
 	<Editor>
-		<Camera pos="-115.886940,153.250549,377.055573" pitch="17.960003" yaw="5.760030"/>
-		<Camera pos="-114.504509,65536.000000,1.771560"/>
-		<Camera pos="65536.000000,34.072483,-44.990974"/>
-		<Camera pos="114.517670,40.647392,65536.000000"/>
+		<Camera pos="3.958710,396.384064,183.888428" pitch="9.800024" yaw="1.920160"/>
+		<Camera pos="-3.634887,65536.000000,33.030319"/>
+		<Camera pos="65536.000000,-26.830563,-80.619431"/>
+		<Camera pos="10.341040,403.379578,65536.000000"/>
 	</Editor>
 	<ModelTree>
-		<Node name="Root" id="2">
+		<Node name="Root" id="3">
 			<Node name="Stage" id="1">
 				<Node name="HullModel" id="0"/>
 			</Node>
+			<Node name="Split Model" id="2"/>
 		</Node>
 	</ModelTree>
 	<ColliderTree>
-		<Node name="Root" id="C">
+		<Node name="Root" id="3">
 			<Node name="Stage" id="0"/>
 			<Node name="Exits" id="1"/>
 			<Node name="ExitGuards" id="2"/>
-			<Node name="MeshCollider" id="3"/>
-			<Node name="Trapdoor_coll" id="4"/>
-			<Node name="Item_1_Coll" id="5"/>
-			<Node name="Item_2_Coll" id="6"/>
-			<Node name="Item_3_Coll" id="7"/>
-			<Node name="Item_4_Coll" id="8"/>
-			<Node name="MeshCollider" id="9"/>
-			<Node name="MeshCollider" id="A"/>
-			<Node name="MeshCollider" id="B"/>
 		</Node>
 	</ColliderTree>
 	<ZoneTree>
-		<Node name="Root" id="1">
-			<Node name="hallwayZone" id="0"/>
-		</Node>
+		<Node name="Root" id="0"/>
 	</ZoneTree>
 	<MarkerTree>
 		<Node name="Root" id="1">
@@ -47,14 +37,40 @@
 	</LightSets>
 	<Models>
 		<Model ver="2" type="ROOT" lightset="0">
-			<MapObject name="Root" id="2"/>
-			<BoundingBox empty="false" min="-195,-64,-50" max="-69,0,50"/>
+			<MapObject name="Root" id="3"/>
+			<BoundingBox empty="false" min="-63,336,-50" max="63,464,50"/>
 			<PropertyList>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Split Model" id="2"/>
+			<ShapeMesh ver="3" texture="">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="-63,464,50" uv="7232,1024" rgba="0,0,0,-1"/>
+							<Vertex xyz="63,400,50" uv="5216,0" rgba="0,0,0,-1"/>
+							<Vertex xyz="63,464,50" uv="5216,1024" rgba="0,0,0,-1"/>
+							<Vertex xyz="-63,400,50" uv="7232,0" rgba="0,0,0,-1"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="1,0,3"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
 			<MapObject name="Stage" id="1"/>
-			<BoundingBox empty="false" min="-195,-64,-50" max="-69,0,50"/>
+			<BoundingBox empty="false" min="-63,336,-50" max="63,400,50"/>
 			<PropertyList>
 				<Property v="60,0,0"/>
 				<Property v="60,0,1"/>
@@ -69,16 +85,16 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="-195,0,50" uv="1600,1024" rgba="71,64,162,255"/>
-							<Vertex xyz="-195,-64,-50" rgba="0,0,0,255"/>
-							<Vertex xyz="-195,0,-50" uv="0,1024" rgba="71,64,162,255"/>
-							<Vertex xyz="-195,-64,50" uv="1600,0" rgba="0,0,0,255"/>
-							<Vertex xyz="-69,0,-50" uv="5216,1024" rgba="71,64,162,255"/>
-							<Vertex xyz="-69,-64,50" uv="3616,0" rgba="0,0,0,255"/>
-							<Vertex xyz="-69,0,50" uv="3616,1024" rgba="71,64,162,255"/>
-							<Vertex xyz="-69,-64,-50" uv="5216,0" rgba="0,0,0,255"/>
-							<Vertex xyz="-195,0,-50" uv="7232,1024" rgba="71,64,162,255"/>
-							<Vertex xyz="-195,-64,-50" uv="7232,0" rgba="0,0,0,255"/>
+							<Vertex xyz="-63,400,50" uv="1600,1024" rgba="0,0,0,-1"/>
+							<Vertex xyz="-63,336,-50" rgba="71,64,-94,-1"/>
+							<Vertex xyz="-63,400,-50" uv="0,1024" rgba="0,0,0,-1"/>
+							<Vertex xyz="-63,336,50" uv="1600,0" rgba="71,64,-94,-1"/>
+							<Vertex xyz="63,400,-50" uv="5216,1024" rgba="0,0,0,-1"/>
+							<Vertex xyz="63,336,50" uv="3616,0" rgba="71,64,-94,-1"/>
+							<Vertex xyz="63,400,50" uv="3616,1024" rgba="0,0,0,-1"/>
+							<Vertex xyz="63,336,-50" uv="5216,0" rgba="71,64,-94,-1"/>
+							<Vertex xyz="-63,400,-50" uv="7232,1024" rgba="0,0,0,-1"/>
+							<Vertex xyz="-63,336,-50" uv="7232,0" rgba="71,64,-94,-1"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -99,726 +115,8 @@
 	</Models>
 	<Colliders>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Root" id="C"/>
+			<MapObject name="Root" id="3"/>
 			<HitObject type="ROOT"/>
-		</Collider>
-		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="B" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="-147,100,-75" uv="11404,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-153,100,-67" uv="11784,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-153,55,-67" uv="11784,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-147,100,-75" uv="11404,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-153,55,-67" uv="11784,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-147,55,-75" uv="11404,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-153,100,-67" uv="11784,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-163,100,-67" uv="12417,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-163,55,-67" uv="12417,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-153,100,-67" uv="11784,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-163,55,-67" uv="12417,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-153,55,-67" uv="11784,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-163,100,-67" uv="12417,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-168,100,-75" uv="12734,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-168,55,-75" uv="12734,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-163,100,-67" uv="12417,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-168,55,-75" uv="12734,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-163,55,-67" uv="12417,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-153,55,-67" uv="11784,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-163,55,-67" uv="12417,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-160,50,-71" uv="12227,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-153,55,-67" uv="11784,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-160,50,-71" uv="12227,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-156,50,-71" uv="11974,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-163,55,-67" uv="12417,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-168,55,-75" uv="12734,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-163,50,-75" uv="12417,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-163,55,-67" uv="12417,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-163,50,-75" uv="12417,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-160,50,-71" uv="12227,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-147,55,-75" uv="11404,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-153,55,-67" uv="11784,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-156,50,-71" uv="11974,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-152,50,-75" uv="11721,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-156,50,-71" uv="11974,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-160,50,-71" uv="12227,-24" rgba="28,28,28,255"/>
-						<Vertex xyz="-20,100,-75" uv="3357,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-26,100,-67" uv="3737,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-26,55,-67" uv="3737,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-20,100,-75" uv="3357,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-26,55,-67" uv="3737,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-20,55,-75" uv="3357,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-26,100,-67" uv="3737,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-36,100,-67" uv="4371,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-36,55,-67" uv="4371,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-26,100,-67" uv="3737,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-36,55,-67" uv="4371,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-26,55,-67" uv="3737,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-36,100,-67" uv="4371,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-41,100,-75" uv="4688,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-41,55,-75" uv="4688,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-36,100,-67" uv="4371,981" rgba="189,95,252,255"/>
-						<Vertex xyz="-41,55,-75" uv="4688,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-36,55,-67" uv="4371,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-26,55,-67" uv="3737,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-36,55,-67" uv="4371,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-33,50,-71" uv="4181,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-26,55,-67" uv="3737,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-33,50,-71" uv="4181,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-29,50,-71" uv="3928,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-36,55,-67" uv="4371,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-41,55,-75" uv="4688,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-36,50,-75" uv="4371,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-36,55,-67" uv="4371,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-36,50,-75" uv="4371,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-33,50,-71" uv="4181,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-20,55,-75" uv="3357,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-26,55,-67" uv="3737,480" rgba="20,0,106,255"/>
-						<Vertex xyz="-29,50,-71" uv="3928,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-25,50,-75" uv="3674,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-29,50,-71" uv="3928,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="-33,50,-71" uv="4181,-24" rgba="28,28,28,255"/>
-						<Vertex xyz="107,100,-75" uv="-4688,981" rgba="189,95,252,255"/>
-						<Vertex xyz="101,100,-67" uv="-4307,981" rgba="189,95,252,255"/>
-						<Vertex xyz="101,55,-67" uv="-4307,480" rgba="20,0,106,255"/>
-						<Vertex xyz="107,100,-75" uv="-4688,981" rgba="189,95,252,255"/>
-						<Vertex xyz="101,55,-67" uv="-4307,480" rgba="20,0,106,255"/>
-						<Vertex xyz="107,55,-75" uv="-4688,480" rgba="20,0,106,255"/>
-						<Vertex xyz="101,100,-67" uv="-4307,981" rgba="189,95,252,255"/>
-						<Vertex xyz="91,100,-67" uv="-3674,981" rgba="189,95,252,255"/>
-						<Vertex xyz="91,55,-67" uv="-3674,480" rgba="20,0,106,255"/>
-						<Vertex xyz="101,100,-67" uv="-4307,981" rgba="189,95,252,255"/>
-						<Vertex xyz="91,55,-67" uv="-3674,480" rgba="20,0,106,255"/>
-						<Vertex xyz="101,55,-67" uv="-4307,480" rgba="20,0,106,255"/>
-						<Vertex xyz="91,100,-67" uv="-3674,981" rgba="189,95,252,255"/>
-						<Vertex xyz="86,100,-75" uv="-3357,981" rgba="189,95,252,255"/>
-						<Vertex xyz="86,55,-75" uv="-3357,480" rgba="20,0,106,255"/>
-						<Vertex xyz="91,100,-67" uv="-3674,981" rgba="189,95,252,255"/>
-						<Vertex xyz="86,55,-75" uv="-3357,480" rgba="20,0,106,255"/>
-						<Vertex xyz="91,55,-67" uv="-3674,480" rgba="20,0,106,255"/>
-						<Vertex xyz="101,55,-67" uv="-4307,480" rgba="20,0,106,255"/>
-						<Vertex xyz="91,55,-67" uv="-3674,480" rgba="20,0,106,255"/>
-						<Vertex xyz="94,50,-71" uv="-3864,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="101,55,-67" uv="-4307,480" rgba="20,0,106,255"/>
-						<Vertex xyz="94,50,-71" uv="-3864,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="98,50,-71" uv="-4118,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="91,55,-67" uv="-3674,480" rgba="20,0,106,255"/>
-						<Vertex xyz="86,55,-75" uv="-3357,480" rgba="20,0,106,255"/>
-						<Vertex xyz="91,50,-75" uv="-3674,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="91,55,-67" uv="-3674,480" rgba="20,0,106,255"/>
-						<Vertex xyz="91,50,-75" uv="-3674,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="94,50,-71" uv="-3864,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="107,55,-75" uv="-4688,480" rgba="20,0,106,255"/>
-						<Vertex xyz="101,55,-67" uv="-4307,480" rgba="20,0,106,255"/>
-						<Vertex xyz="98,50,-71" uv="-4118,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="102,50,-75" uv="-4371,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="98,50,-71" uv="-4118,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="94,50,-71" uv="-3864,-24" rgba="28,28,28,255"/>
-						<Vertex xyz="234,100,-75" uv="-12734,981" rgba="189,95,252,255"/>
-						<Vertex xyz="228,100,-67" uv="-12355,981" rgba="189,95,252,255"/>
-						<Vertex xyz="228,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="234,100,-75" uv="-12734,981" rgba="189,95,252,255"/>
-						<Vertex xyz="228,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="234,55,-75" uv="-12734,480" rgba="20,0,106,255"/>
-						<Vertex xyz="228,100,-67" uv="-12355,981" rgba="189,95,252,255"/>
-						<Vertex xyz="218,100,-67" uv="-11721,981" rgba="189,95,252,255"/>
-						<Vertex xyz="218,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="228,100,-67" uv="-12355,981" rgba="189,95,252,255"/>
-						<Vertex xyz="218,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="228,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="218,100,-67" uv="-11721,981" rgba="189,95,252,255"/>
-						<Vertex xyz="213,100,-75" uv="-11404,981" rgba="189,95,252,255"/>
-						<Vertex xyz="213,55,-75" uv="-11404,480" rgba="20,0,106,255"/>
-						<Vertex xyz="218,100,-67" uv="-11721,981" rgba="189,95,252,255"/>
-						<Vertex xyz="213,55,-75" uv="-11404,480" rgba="20,0,106,255"/>
-						<Vertex xyz="218,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="228,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="218,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="221,50,-71" uv="-11910,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="228,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="221,50,-71" uv="-11910,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="225,50,-71" uv="-12164,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="218,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="213,55,-75" uv="-11404,480" rgba="20,0,106,255"/>
-						<Vertex xyz="218,50,-75" uv="-11721,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="218,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="218,50,-75" uv="-11721,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="221,50,-71" uv="-11910,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="234,55,-75" uv="-12734,480" rgba="20,0,106,255"/>
-						<Vertex xyz="228,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="225,50,-71" uv="-12164,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="229,50,-75" uv="-12417,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="225,50,-71" uv="-12164,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="221,50,-71" uv="-11910,-24" rgba="28,28,28,255"/>
-						<Vertex xyz="361,100,-75" uv="-12734,981" rgba="189,95,252,255"/>
-						<Vertex xyz="355,100,-67" uv="-12355,981" rgba="189,95,252,255"/>
-						<Vertex xyz="355,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="361,100,-75" uv="-12734,981" rgba="189,95,252,255"/>
-						<Vertex xyz="355,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="361,55,-75" uv="-12734,480" rgba="20,0,106,255"/>
-						<Vertex xyz="355,100,-67" uv="-12355,981" rgba="189,95,252,255"/>
-						<Vertex xyz="345,100,-67" uv="-11721,981" rgba="189,95,252,255"/>
-						<Vertex xyz="345,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="355,100,-67" uv="-12355,981" rgba="189,95,252,255"/>
-						<Vertex xyz="345,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="355,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="345,100,-67" uv="-11721,981" rgba="189,95,252,255"/>
-						<Vertex xyz="340,100,-75" uv="-11404,981" rgba="189,95,252,255"/>
-						<Vertex xyz="340,55,-75" uv="-11404,480" rgba="20,0,106,255"/>
-						<Vertex xyz="345,100,-67" uv="-11721,981" rgba="189,95,252,255"/>
-						<Vertex xyz="340,55,-75" uv="-11404,480" rgba="20,0,106,255"/>
-						<Vertex xyz="345,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="355,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="345,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="348,50,-71" uv="-11910,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="355,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="348,50,-71" uv="-11910,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="352,50,-71" uv="-12164,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="345,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="340,55,-75" uv="-11404,480" rgba="20,0,106,255"/>
-						<Vertex xyz="345,50,-75" uv="-11721,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="345,55,-67" uv="-11721,480" rgba="20,0,106,255"/>
-						<Vertex xyz="345,50,-75" uv="-11721,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="348,50,-71" uv="-11910,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="361,55,-75" uv="-12734,480" rgba="20,0,106,255"/>
-						<Vertex xyz="355,55,-67" uv="-12355,480" rgba="20,0,106,255"/>
-						<Vertex xyz="352,50,-71" uv="-12164,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="356,50,-75" uv="-12417,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="352,50,-71" uv="-12164,-24" rgba="0,0,120,255"/>
-						<Vertex xyz="348,50,-71" uv="-11910,-24" rgba="28,28,28,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-						<Triangle ijk="6,7,8"/>
-						<Triangle ijk="9,10,11"/>
-						<Triangle ijk="12,13,14"/>
-						<Triangle ijk="15,16,17"/>
-						<Triangle ijk="18,19,20"/>
-						<Triangle ijk="21,22,23"/>
-						<Triangle ijk="24,25,26"/>
-						<Triangle ijk="27,28,29"/>
-						<Triangle ijk="30,31,32"/>
-						<Triangle ijk="33,34,35"/>
-						<Triangle ijk="36,37,38"/>
-						<Triangle ijk="39,40,41"/>
-						<Triangle ijk="42,43,44"/>
-						<Triangle ijk="45,46,47"/>
-						<Triangle ijk="48,49,50"/>
-						<Triangle ijk="51,52,53"/>
-						<Triangle ijk="54,55,56"/>
-						<Triangle ijk="57,58,59"/>
-						<Triangle ijk="60,61,62"/>
-						<Triangle ijk="63,64,65"/>
-						<Triangle ijk="66,67,68"/>
-						<Triangle ijk="69,70,71"/>
-						<Triangle ijk="72,73,74"/>
-						<Triangle ijk="75,76,77"/>
-						<Triangle ijk="78,79,80"/>
-						<Triangle ijk="81,82,83"/>
-						<Triangle ijk="84,85,86"/>
-						<Triangle ijk="87,88,89"/>
-						<Triangle ijk="90,91,92"/>
-						<Triangle ijk="93,94,95"/>
-						<Triangle ijk="96,97,98"/>
-						<Triangle ijk="99,100,101"/>
-						<Triangle ijk="102,103,104"/>
-						<Triangle ijk="105,106,107"/>
-						<Triangle ijk="108,109,110"/>
-						<Triangle ijk="111,112,113"/>
-						<Triangle ijk="114,115,116"/>
-						<Triangle ijk="117,118,119"/>
-						<Triangle ijk="120,121,122"/>
-						<Triangle ijk="123,124,125"/>
-						<Triangle ijk="126,127,128"/>
-						<Triangle ijk="129,130,131"/>
-						<Triangle ijk="132,133,134"/>
-						<Triangle ijk="135,136,137"/>
-						<Triangle ijk="138,139,140"/>
-						<Triangle ijk="141,142,143"/>
-						<Triangle ijk="144,145,146"/>
-						<Triangle ijk="147,148,149"/>
-						<Triangle ijk="150,151,152"/>
-						<Triangle ijk="153,154,155"/>
-						<Triangle ijk="156,157,158"/>
-						<Triangle ijk="159,160,161"/>
-						<Triangle ijk="162,163,164"/>
-						<Triangle ijk="165,166,167"/>
-						<Triangle ijk="168,169,170"/>
-						<Triangle ijk="171,172,173"/>
-						<Triangle ijk="174,175,176"/>
-						<Triangle ijk="177,178,179"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
-		</Collider>
-		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="A" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="394,100,-75" uv="-544,1" rgba="110,110,220,255"/>
-						<Vertex xyz="394,0,75" uv="482,-511" rgba="110,110,220,255"/>
-						<Vertex xyz="394,100,75" uv="-544,-511" rgba="110,110,220,255"/>
-						<Vertex xyz="394,0,75" uv="482,-511" rgba="110,110,220,255"/>
-						<Vertex xyz="394,100,-75" uv="-544,1" rgba="110,110,220,255"/>
-						<Vertex xyz="394,0,-75" uv="482,1" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,100,-75" uv="-544,1" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,100,75" uv="-544,-511" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,0,75" uv="482,-511" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,0,75" uv="482,-511" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,0,-75" uv="482,1" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,100,-75" uv="-544,1" rgba="110,110,220,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-						<Triangle ijk="6,7,8"/>
-						<Triangle ijk="9,10,11"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
-		</Collider>
-		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="9" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="-84,0,-58" uv="-382,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="-73,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="-84,15,-58" uv="-382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="-84,0,-58" uv="-382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="-84,100,-58" uv="-382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="-104,100,-58" uv="382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="-84,0,-58" uv="-382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="-104,100,-58" uv="382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="-104,0,-58" uv="382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="-114,100,-75" uv="766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="-114,0,-75" uv="766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="-104,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="-114,100,-75" uv="766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="-104,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="-104,100,-58" uv="382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="-73,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="-73,100,-75" uv="-766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="-84,100,-58" uv="-382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="-73,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="-84,100,-58" uv="-382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="-84,15,-58" uv="-382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="-114,0,-75" uv="766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="-104,0,-58" uv="382,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="-104,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="43,0,-58" uv="-382,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="54,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="43,15,-58" uv="-382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="43,0,-58" uv="-382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="43,100,-58" uv="-382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="23,100,-58" uv="382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="43,0,-58" uv="-382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="23,100,-58" uv="382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="23,0,-58" uv="382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="13,100,-75" uv="766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="13,0,-75" uv="766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="23,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="13,100,-75" uv="766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="23,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="23,100,-58" uv="382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="54,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="54,100,-75" uv="-766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="43,100,-58" uv="-382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="54,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="43,100,-58" uv="-382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="43,15,-58" uv="-382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="13,0,-75" uv="766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="23,0,-58" uv="382,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="23,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="170,0,-58" uv="-382,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="181,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="170,15,-58" uv="-382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="170,0,-58" uv="-382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="170,100,-58" uv="-382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="150,100,-58" uv="382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="170,0,-58" uv="-382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="150,100,-58" uv="382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="150,0,-58" uv="382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="140,100,-75" uv="766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="140,0,-75" uv="766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="150,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="140,100,-75" uv="766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="150,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="150,100,-58" uv="382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="181,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="181,100,-75" uv="-766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="170,100,-58" uv="-382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="181,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="170,100,-58" uv="-382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="170,15,-58" uv="-382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="140,0,-75" uv="766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="150,0,-58" uv="382,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="150,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="297,0,-58" uv="-382,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="308,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="297,15,-58" uv="-382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="297,0,-58" uv="-382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="297,100,-58" uv="-382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="277,100,-58" uv="382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="297,0,-58" uv="-382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="277,100,-58" uv="382,992" rgba="107,106,211,255"/>
-						<Vertex xyz="277,0,-58" uv="382,-540" rgba="107,106,211,255"/>
-						<Vertex xyz="267,100,-75" uv="766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="267,0,-75" uv="766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="277,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="267,100,-75" uv="766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="277,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="277,100,-58" uv="382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="308,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="308,100,-75" uv="-766,992" rgba="71,64,162,255"/>
-						<Vertex xyz="297,100,-58" uv="-382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="308,0,-75" uv="-766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="297,100,-58" uv="-382,992" rgba="71,64,162,255"/>
-						<Vertex xyz="297,15,-58" uv="-382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="267,0,-75" uv="766,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="277,0,-58" uv="382,-540" rgba="71,64,162,255"/>
-						<Vertex xyz="277,15,-58" uv="382,34" rgba="71,64,162,255"/>
-						<Vertex xyz="181,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="181,0,-75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="267,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="181,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="267,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="267,100,-75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="54,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="54,0,-75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="140,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="54,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="140,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="140,100,-75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="-73,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="-73,0,-75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="13,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="-73,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="13,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="13,100,-75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="-195,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="-195,0,-75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="-114,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="-195,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="-114,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="-114,100,-75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="308,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="318,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="318,100,-75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="308,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="308,0,-75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="318,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="343,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="358,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="358,100,-75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="343,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="343,0,-75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="358,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="383,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="394,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="394,100,-75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="383,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="383,0,-75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="394,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="343,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="358,100,75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="358,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="308,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="318,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="308,0,75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="-195,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="308,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="-195,0,75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="308,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="318,100,75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="318,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="383,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="394,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="383,0,75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="-195,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="308,100,75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="308,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="383,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="394,100,75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="394,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="343,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="358,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="343,0,75" uv="-3382,-16" rgba="44,41,92,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-						<Triangle ijk="6,7,8"/>
-						<Triangle ijk="9,10,11"/>
-						<Triangle ijk="12,13,14"/>
-						<Triangle ijk="15,16,17"/>
-						<Triangle ijk="18,19,20"/>
-						<Triangle ijk="21,22,23"/>
-						<Triangle ijk="24,25,26"/>
-						<Triangle ijk="27,28,29"/>
-						<Triangle ijk="30,31,32"/>
-						<Triangle ijk="33,34,35"/>
-						<Triangle ijk="36,37,38"/>
-						<Triangle ijk="39,40,41"/>
-						<Triangle ijk="42,43,44"/>
-						<Triangle ijk="45,46,47"/>
-						<Triangle ijk="48,49,50"/>
-						<Triangle ijk="51,52,53"/>
-						<Triangle ijk="54,55,56"/>
-						<Triangle ijk="57,58,59"/>
-						<Triangle ijk="60,61,62"/>
-						<Triangle ijk="63,64,65"/>
-						<Triangle ijk="66,67,68"/>
-						<Triangle ijk="69,70,71"/>
-						<Triangle ijk="72,73,74"/>
-						<Triangle ijk="75,76,77"/>
-						<Triangle ijk="78,79,80"/>
-						<Triangle ijk="81,82,83"/>
-						<Triangle ijk="84,85,86"/>
-						<Triangle ijk="87,88,89"/>
-						<Triangle ijk="90,91,92"/>
-						<Triangle ijk="93,94,95"/>
-						<Triangle ijk="96,97,98"/>
-						<Triangle ijk="99,100,101"/>
-						<Triangle ijk="102,103,104"/>
-						<Triangle ijk="105,106,107"/>
-						<Triangle ijk="108,109,110"/>
-						<Triangle ijk="111,112,113"/>
-						<Triangle ijk="114,115,116"/>
-						<Triangle ijk="117,118,119"/>
-						<Triangle ijk="120,121,122"/>
-						<Triangle ijk="123,124,125"/>
-						<Triangle ijk="126,127,128"/>
-						<Triangle ijk="129,130,131"/>
-						<Triangle ijk="132,133,134"/>
-						<Triangle ijk="135,136,137"/>
-						<Triangle ijk="138,139,140"/>
-						<Triangle ijk="141,142,143"/>
-						<Triangle ijk="144,145,146"/>
-						<Triangle ijk="147,148,149"/>
-						<Triangle ijk="150,151,152"/>
-						<Triangle ijk="153,154,155"/>
-						<Triangle ijk="156,157,158"/>
-						<Triangle ijk="159,160,161"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
-		</Collider>
-		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_4_Coll" id="8" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="376,0,63" uv="-382,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="376,5,63" uv="-382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="383,0,75" uv="-766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="376,0,63" uv="-382,-38" rgba="107,106,211,255"/>
-						<Vertex xyz="364,100,63" uv="382,484" rgba="107,106,211,255"/>
-						<Vertex xyz="376,100,63" uv="-382,484" rgba="107,106,211,255"/>
-						<Vertex xyz="376,0,63" uv="-382,-38" rgba="107,106,211,255"/>
-						<Vertex xyz="364,0,63" uv="382,-38" rgba="107,106,211,255"/>
-						<Vertex xyz="364,100,63" uv="382,484" rgba="107,106,211,255"/>
-						<Vertex xyz="358,100,75" uv="766,484" rgba="71,64,162,255"/>
-						<Vertex xyz="364,5,63" uv="382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="358,0,75" uv="766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="358,100,75" uv="766,484" rgba="71,64,162,255"/>
-						<Vertex xyz="364,100,63" uv="382,484" rgba="71,64,162,255"/>
-						<Vertex xyz="364,5,63" uv="382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="383,0,75" uv="-766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="376,100,63" uv="-382,484" rgba="71,64,162,255"/>
-						<Vertex xyz="383,100,75" uv="-766,484" rgba="71,64,162,255"/>
-						<Vertex xyz="383,0,75" uv="-766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="376,5,63" uv="-382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="376,100,63" uv="-382,484" rgba="71,64,162,255"/>
-						<Vertex xyz="358,0,75" uv="766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="364,5,63" uv="382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="364,0,63" uv="382,-38" rgba="71,64,162,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-						<Triangle ijk="6,7,8"/>
-						<Triangle ijk="9,10,11"/>
-						<Triangle ijk="12,13,14"/>
-						<Triangle ijk="15,16,17"/>
-						<Triangle ijk="18,19,20"/>
-						<Triangle ijk="21,22,23"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
-		</Collider>
-		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_3_Coll" id="7" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="376,0,-63" uv="-382,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="383,0,-75" uv="-766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="376,5,-63" uv="-382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="376,0,-63" uv="-382,-38" rgba="107,106,211,255"/>
-						<Vertex xyz="376,100,-63" uv="-382,484" rgba="107,106,211,255"/>
-						<Vertex xyz="364,100,-63" uv="382,484" rgba="107,106,211,255"/>
-						<Vertex xyz="364,0,-63" uv="382,-38" rgba="107,106,211,255"/>
-						<Vertex xyz="358,100,-75" uv="766,484" rgba="71,64,162,255"/>
-						<Vertex xyz="358,0,-75" uv="766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="364,5,-63" uv="382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="364,100,-63" uv="382,484" rgba="71,64,162,255"/>
-						<Vertex xyz="383,100,-75" uv="-766,484" rgba="71,64,162,255"/>
-						<Vertex xyz="376,100,-63" uv="-382,484" rgba="71,64,162,255"/>
-						<Vertex xyz="364,0,-63" uv="382,-38" rgba="71,64,162,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-						<Triangle ijk="3,5,6"/>
-						<Triangle ijk="7,8,9"/>
-						<Triangle ijk="7,9,10"/>
-						<Triangle ijk="1,11,12"/>
-						<Triangle ijk="1,12,2"/>
-						<Triangle ijk="8,13,9"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
-		</Collider>
-		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_2_Coll" id="6" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="336,0,63" uv="-382,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="336,5,63" uv="-382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="343,0,75" uv="-766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="336,0,63" uv="-382,-38" rgba="107,106,211,255"/>
-						<Vertex xyz="324,100,63" uv="382,484" rgba="107,106,211,255"/>
-						<Vertex xyz="336,100,63" uv="-382,484" rgba="107,106,211,255"/>
-						<Vertex xyz="324,0,63" uv="382,-38" rgba="107,106,211,255"/>
-						<Vertex xyz="318,100,75" uv="766,484" rgba="71,64,162,255"/>
-						<Vertex xyz="324,5,63" uv="382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="318,0,75" uv="766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="324,100,63" uv="382,484" rgba="71,64,162,255"/>
-						<Vertex xyz="336,100,63" uv="-382,484" rgba="71,64,162,255"/>
-						<Vertex xyz="343,100,75" uv="-766,484" rgba="71,64,162,255"/>
-						<Vertex xyz="324,0,63" uv="382,-38" rgba="71,64,162,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-						<Triangle ijk="3,6,4"/>
-						<Triangle ijk="7,8,9"/>
-						<Triangle ijk="7,10,8"/>
-						<Triangle ijk="2,11,12"/>
-						<Triangle ijk="2,1,11"/>
-						<Triangle ijk="9,8,13"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
-		</Collider>
-		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_1_Coll" id="5" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="336,0,-63" uv="-382,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="343,0,-75" uv="-766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="336,5,-63" uv="-382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="336,0,-63" uv="-382,-38" rgba="107,106,211,255"/>
-						<Vertex xyz="336,100,-63" uv="-382,484" rgba="107,106,211,255"/>
-						<Vertex xyz="324,100,-63" uv="382,484" rgba="107,106,211,255"/>
-						<Vertex xyz="324,0,-63" uv="382,-38" rgba="107,106,211,255"/>
-						<Vertex xyz="318,100,-75" uv="766,484" rgba="71,64,162,255"/>
-						<Vertex xyz="318,0,-75" uv="766,-38" rgba="71,64,162,255"/>
-						<Vertex xyz="324,5,-63" uv="382,220" rgba="71,64,162,255"/>
-						<Vertex xyz="324,100,-63" uv="382,484" rgba="71,64,162,255"/>
-						<Vertex xyz="343,100,-75" uv="-766,484" rgba="71,64,162,255"/>
-						<Vertex xyz="336,100,-63" uv="-382,484" rgba="71,64,162,255"/>
-						<Vertex xyz="324,0,-63" uv="382,-38" rgba="71,64,162,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-						<Triangle ijk="3,5,6"/>
-						<Triangle ijk="7,8,9"/>
-						<Triangle ijk="7,9,10"/>
-						<Triangle ijk="1,11,12"/>
-						<Triangle ijk="1,12,2"/>
-						<Triangle ijk="8,13,9"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
-		</Collider>
-		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Trapdoor_coll" id="4" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="-195,0,-50" uv="484,-3577" rgba="110,110,220,255"/>
-						<Vertex xyz="-50,0,50" uv="-29,-1805" rgba="161,161,254,255"/>
-						<Vertex xyz="-50,0,-50" uv="484,-1805" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,0,-50" uv="484,-3577" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,0,50" uv="-29,-3577" rgba="161,161,254,255"/>
-						<Vertex xyz="-50,0,50" uv="-29,-1805" rgba="161,161,254,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
-		</Collider>
-		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="3" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="-50,0,-50" uv="484,-3582" rgba="110,110,220,255"/>
-						<Vertex xyz="400,0,50" uv="-540,2561" rgba="175,175,241,255"/>
-						<Vertex xyz="400,0,-50" uv="484,2561" rgba="110,110,220,255"/>
-						<Vertex xyz="-50,0,-50" uv="484,-3582" rgba="110,110,220,255"/>
-						<Vertex xyz="-50,0,50" uv="-540,-3582" rgba="175,175,241,255"/>
-						<Vertex xyz="400,0,50" uv="-540,2561" rgba="175,175,241,255"/>
-						<Vertex xyz="-200,0,-50" uv="484,-3642" rgba="110,110,220,255"/>
-						<Vertex xyz="-200,0,50" uv="-540,-3642" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,0,50" uv="-540,-3582" rgba="175,175,241,255"/>
-						<Vertex xyz="-200,0,-50" uv="484,-3642" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,0,50" uv="-540,-3582" rgba="175,175,241,255"/>
-						<Vertex xyz="-195,0,-50" uv="484,-3582" rgba="110,110,220,255"/>
-						<Vertex xyz="400,0,75" uv="-1568,1" rgba="184,184,255,255"/>
-						<Vertex xyz="400,0,50" uv="-1568,-511" rgba="184,184,255,255"/>
-						<Vertex xyz="-195,0,50" uv="4573,-511" rgba="184,184,255,255"/>
-						<Vertex xyz="-195,0,50" uv="4573,-511" rgba="184,184,255,255"/>
-						<Vertex xyz="-195,0,75" uv="4573,1" rgba="184,184,255,255"/>
-						<Vertex xyz="400,0,75" uv="-1568,1" rgba="184,184,255,255"/>
-						<Vertex xyz="-195,0,-75" uv="4573,-511" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,0,-50" uv="4573,1" rgba="110,110,220,255"/>
-						<Vertex xyz="400,0,-50" uv="-1568,1" rgba="110,110,220,255"/>
-						<Vertex xyz="400,0,-50" uv="-1568,1" rgba="110,110,220,255"/>
-						<Vertex xyz="400,0,-75" uv="-1568,-511" rgba="110,110,220,255"/>
-						<Vertex xyz="-195,0,-75" uv="4573,-511" rgba="110,110,220,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-						<Triangle ijk="6,7,8"/>
-						<Triangle ijk="9,10,11"/>
-						<Triangle ijk="12,13,14"/>
-						<Triangle ijk="15,16,17"/>
-						<Triangle ijk="18,19,20"/>
-						<Triangle ijk="21,22,23"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
 			<MapObject name="ExitGuards" id="2"/>
@@ -835,29 +133,8 @@
 	</Colliders>
 	<Zones>
 		<Zone ver="0">
-			<MapObject name="Root" id="1"/>
+			<MapObject name="Root" id="0"/>
 			<HitObject type="ROOT"/>
-		</Zone>
-		<Zone ver="0">
-			<MapObject name="hallwayZone" id="0" hidden="true"/>
-			<HitObject type="HIT"/>
-			<HitMesh ver="0">
-				<TriangleBatch ver="0">
-					<VertexTable>
-						<Vertex xyz="-500,0,-200" uv="484,-3582" rgba="110,110,220,255"/>
-						<Vertex xyz="500,0,200" uv="-540,3583" rgba="175,175,241,255"/>
-						<Vertex xyz="500,0,-200" uv="484,3583" rgba="110,110,220,255"/>
-						<Vertex xyz="-500,0,-200" uv="484,-3582" rgba="110,110,220,255"/>
-						<Vertex xyz="-500,0,200" uv="-540,-3582" rgba="175,175,241,255"/>
-						<Vertex xyz="500,0,200" uv="-540,3583" rgba="175,175,241,255"/>
-					</VertexTable>
-					<TriangleList>
-						<Triangle ijk="0,1,2"/>
-						<Triangle ijk="3,4,5"/>
-					</TriangleList>
-				</TriangleBatch>
-			</HitMesh>
-			<Camera type="TYPE_6" flag="false" boomLength="400.000000" boomPitch="14.000000" viewPitch="-5.000000" posA="-100,0,0" posB="300,10,0" posC="10,0,10"/>
 		</Zone>
 	</Zones>
 	<Markers>
@@ -867,7 +144,7 @@
 		<Marker ver="6" type="Group">
 			<MapObject name="Entrances" id="0"/>
 		</Marker>
-		<Marker ver="6" type="Entry" pos="-169,0,0" yaw="90.000000">
+		<Marker ver="6" type="Entry" pos="0,400,0" yaw="90.000000">
 			<MapObject name="Entry0" id="FFFFFFFF"/>
 		</Marker>
 	</Markers>
