@@ -117,18 +117,13 @@
 			<PointLight flags="5" pos="683,-897,118" color="255,255,255" coef="0.010000" unk="0"/>
 		</ShadingProfile>
 		<ShadingProfile name="isk_18" protected="true" power="1E" ambient="140,130,255">
-			<PointLight flags="5" pos="-508,-729,239" color="255,30,10" coef="0.010000" unk="0"/>
-			<PointLight flags="5" pos="-389,-731,394" color="255,30,10" coef="0.010000" unk="0"/>
-			<PointLight flags="5" pos="-231,-732,505" color="255,30,10" coef="0.010000" unk="0"/>
-			<PointLight flags="5" pos="-51,-731,562" color="255,30,10" coef="0.010000" unk="0"/>
-			<PointLight flags="5" pos="140,-728,546" color="255,30,10" coef="0.010000" unk="0"/>
-			<PointLight flags="5" pos="320,-727,465" color="255,30,10" coef="0.010000" unk="0"/>
-			<PointLight flags="5" pos="-145,-729,556" color="175,175,175" coef="0.010000" unk="0"/>
+			<PointLight flags="5" pos="-158,65,-80" color="255,30,10" coef="0.020000" unk="0"/>
+			<PointLight flags="5" pos="-31,65,-87" color="255,30,10" coef="0.020000" unk="0"/>
+			<PointLight flags="5" pos="97,65,-87" color="255,30,10" coef="0.020000" unk="0"/>
+			<PointLight flags="5" pos="224,65,-87" color="255,30,10" coef="0.020000" unk="0"/>
+			<PointLight flags="5" pos="350,65,-87" color="255,30,10" coef="0.020000" unk="0"/>
 		</ShadingProfile>
-		<ShadingProfile name="isk_19" protected="true" power="1E" ambient="140,130,252">
-			<PointLight flags="5" pos="528,-830,131" color="255,30,0" coef="0.010000" unk="0"/>
-			<PointLight flags="5" pos="560,-829,54" color="255,30,10" coef="0.010000" unk="0"/>
-		</ShadingProfile>
+		<ShadingProfile name="isk_19" protected="true" power="1E" ambient="140,130,252"/>
 	</ShadingGroup>
 	<ShadingGroup>
 		<ShadingProfile name="hos_01" protected="true" power="1E" ambient="150,150,200">

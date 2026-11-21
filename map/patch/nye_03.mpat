@@ -1,0 +1,82 @@
+@ $Script_EnterMap {
+	Call  GetEntryID    ( *Var[0] )
+	Switch  *Var[0]
+		Default
+			Exec  $Script_CreateExitTriggers
+	EndSwitch
+    Exec $Script_EnterCutscene
+    Exec $Script_ModelSetup
+	Return
+	End
+}
+
+#new:Script $Script_EnterCutscene
+{
+    Call DisablePlayerInput ( .True )
+    ExecWait $Script_PanCamera_Cam_Target_Intro
+	Call SetPlayerAnimation ( 0001001B )
+    Call SetPlayerJumpscale ( *Fixed[0.25] )
+    Call PlayerJump1 ( 0 -15` 0 30` )
+    Call PlaySoundAtPlayer ( 000003E3 00000000 )
+    Call ShakeCam ( .Cam:Default 1 5` 1` )
+    Call SetPlayerAnimation ( 0001000F )
+    Call ResetCam ( .Cam:Default *Fixed[1.0] )
+    Call WaitForCam ( .Cam:Default *Fixed[1.0] )
+    Call SetPlayerAnimation ( 00010030 )
+    Wait 15`
+    Thread
+        Call  PlaySoundAtPlayer ( 00000172 00000000 )
+        Wait 10`
+        Call  PlaySoundAtPlayer ( 00000172 00000000 )
+    EndThread
+    Call SetPlayerAnimation ( 00010031 )
+    Wait 15`
+    Call SetPlayerAnimation ( 00010002 )
+    Call SetCamSpeed     ( .Cam:Default *Fixed[1.0] )
+    Call DisablePlayerInput ( .False )
+    Return
+    End
+}
+
+#new:Script $Script_MarioJumpsOut
+{
+    Call SetPlayerJumpscale    ( *Fixed[1.5] )
+    Call PlayerJump (  0` -15` 0` 13` )
+    Call SetCamLeadPlayer   ( .Cam:Default .False )
+    Call ResetCam ( .Cam:Default *Fixed[4.0] )
+    Call SetCamSpeed     ( .Cam:Default *Fixed[1.0] )
+    Call DisablePlayerInput ( .False )
+    Return
+    End
+}
+
+@ $Script_PanCamera_Cam_Target_Intro {
+	Call  UseSettingsFrom   ( .Cam:Default 0` 292` 0` )
+	Call  SetCamPitch       ( .Cam:Default *Fixed[7.500000] *Fixed[-2.000000] )
+	Call  SetPanTarget      ( .Cam:Default ~Vec3d:Cam_Target_Intro )
+	Call  SetCamSpeed       ( .Cam:Default *Fixed[100.000000] )
+	Call  PanToTarget       ( .Cam:Default 00000000 00000001 )
+	Call  WaitForCam        ( .Cam:Default *Fixed[1.0] )
+	Return
+	End
+}
+
+#new:Function $Function_GetPlayerInput
+{
+    PUSH s0, s1, rA %Save them incase set_variable uses it
+    LI s1, 80074024
+    LW s0, 0010(s1) %Loads byte at the address (this case Gamestatus) at offset 0x0010 in s0
+    LI a1, *Var0 %Argument 1 is *Var0
+    JAL ~Func:set_variable
+    ADD a2, r0, s0 %Easy way to load s0 into a2
+    POP s0, s1, rA %Restore s0 and rA
+    JR rA %ra (Return Adress)
+    ORI v0, r0, 2 %funcs return into v0, value "2" to signal that it is done
+}
+
+#new:Script $Script_ModelSetup
+{
+    Call RotateGroup ( ~Model:Chomp_Platform_Group 180` 0` 1` 0` )
+    Return
+    End
+}

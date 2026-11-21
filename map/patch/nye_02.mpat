@@ -159,7 +159,7 @@
 	EndThread
 	Exec $Script_ChompHandler
 	Exec $Script_ChompSpin
-	Wait 15`
+	Wait 18`
 
 	Call SetPlayerSpeed ( *Fixed[5.0] )
 	Thread
@@ -275,7 +275,7 @@
 		Call PlaySound ( .Sound:PlayerLongFall )
 	EndThread
 	Call PlayerJump2 ( *Var0 *Var1 *Var2 30` )
-	Call GotoMap ( "nye_02" 0 )
+	Call GotoMap ( "nye_03" 0 )
 	Return
 	End
 }

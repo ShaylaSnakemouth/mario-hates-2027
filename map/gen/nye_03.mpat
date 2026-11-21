@@ -13,13 +13,17 @@
 	~Vec4f:Entry0
 }
 
+#define .NpcID:NPC_Tutankoopa 0`
+
 #new:Script_Main $Script_Main
 {
 	Set   *GB_WorldLocation  .Location:GoombaRoad
+	Call  SetSpriteShading   ( .Shading:isk_19 )
 	Call  SetCamPerspective  ( .Cam:Default 00000003 00000019 00000010 00001000 )
 	Call  SetCamBGColor      ( .Cam:Default 00000000 00000000 00000000 )
 	Call  SetCamEnabled      ( .Cam:Default .True
 	Call  SetCamLeadPlayer   ( .Cam:Default .False )
+	Call  MakeNpcs  ( .False $NpcGroupList_Generated )
 	Exec  $Script_SetupMusic
 	Exec  $Script_EnterMap
 	Return
@@ -37,9 +41,54 @@
 	JPOP   RA
 }
 
+#new:NpcGroupList $NpcGroupList_Generated
+{
+	1` $NpcGroup_Generated 00000000
+	00000000 00000000 00000000
+}
+
+#new:NpcGroup $NpcGroup_Generated
+{
+	.NpcID:NPC_Tutankoopa $NpcSettings_NPC_Tutankoopa ~Vec3f:NPC_Tutankoopa
+	00000000 $Script_NpcSetup_NPC_Tutankoopa 00000000 00000000 FFFFFFA6
+	~NoDrops
+	~Movement:NPC_Tutankoopa
+	~AnimationTable:NPC_Tutankoopa
+	00000000 00000000 00000000 00000000
+}
+
+#new:NpcSettings $NpcSettings_NPC_Tutankoopa
+{
+	00680001 000As 000As
+	00000000 00000000 00000000 00000000 00000000 00000000
+	00000000 00000000 0000s 0000s
+}
+
+#new:Script $Script_NpcSetup_NPC_Tutankoopa
+{
+	Call  BindNpcIdle       ( .Npc:Self $Script_NpcIdle_NPC_Tutankoopa )
+	Call  BindNpcDefeat     ( .Npc:Self $Script_NpcDefeat_NPC_Tutankoopa )
+	ExecWait  $Script_NpcInit_NPC_Tutankoopa
+	Return
+	End
+}
+
+#new:Script $Script_PanCamera_Cam_Target_Intro
+{
+	Call  UseSettingsFrom   ( .Cam:Default 0` 292` 0` )
+	Call  SetCamPitch       ( .Cam:Default *Fixed[7.500000] *Fixed[-2.000000] )
+	Call  SetCamDistance    ( .Cam:Default 450` )
+	Call  SetPanTarget      ( .Cam:Default ~Vec3d:Cam_Target_Intro )
+	Call  SetCamSpeed       ( .Cam:Default *Fixed[1.000000] )
+	Call  PanToTarget       ( .Cam:Default 00000000 00000001 )
+	Call  WaitForCam        ( .Cam:Default *Fixed[1.0] )
+	Return
+	End
+}
+
 #new:Script $Script_SetupMusic
 {
-	Call  FadeOutMusic  ( 00000000 500` ) % usually between 500-1000
+	Call  SetMusicTrack ( 00000000 .Song:DryDryRuins 00000000 00000008 )
 	Call  ClearAmbientSounds ( 250` )
 	Return
 	End
@@ -49,9 +98,6 @@
 {
 	Call  GetEntryID    ( *Var[0] )
 	Switch  *Var[0]
-		Case  ==  ~Entry:Entry0
-			Set   *Var[0] $Script_CreateExitTriggers
-			Exec  EnterWalk
 		Default
 			Exec  $Script_CreateExitTriggers
 	EndSwitch
@@ -60,6 +106,24 @@
 }
 
 #new:Script $Script_CreateExitTriggers
+{
+	Return
+	End
+}
+
+#new:Script $Script_NpcInit_NPC_Tutankoopa
+{
+	Return
+	End
+}
+
+#new:Script $Script_NpcIdle_NPC_Tutankoopa
+{
+	Return
+	End
+}
+
+#new:Script $Script_NpcDefeat_NPC_Tutankoopa
 {
 	Return
 	End
