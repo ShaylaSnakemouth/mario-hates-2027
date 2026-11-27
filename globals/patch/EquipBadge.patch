@@ -14,7 +14,7 @@
     LI t0, 8010F290 % gPlayerData
     ADDIU S0, t0, 208 % equippedBadges
     
-    ORI t2, t2, 40 % 64 i.e. length of equippedBadges
+    ORI t2, R0, 40 % 64 i.e. length of equippedBadges
     
 .loopStart
     LH t1, 0(S0) % t1 = equippedBadges[i]
@@ -26,6 +26,7 @@
 
     % equippedBadges full
     B .return
+    NOP
     
 .addBadge
     SH S1, 0(S0) % equippedBadges[i] = badgeID
