@@ -1,6 +1,6 @@
 #define .StartEncounter *MapVar[0]
-#define .ItemID:IceStomp *MapVar[1]
-#define .ItemID:FireSmash *MapVar[2]
+#define .ItemEntity:IceStomp *MapVar[1]
+#define .ItemEntity:FireSmash *MapVar[2]
 
 @ $Script_Main {
     Set   *GB_WorldLocation  .Location:GoombaRoad
@@ -21,11 +21,16 @@
     End
 }
 
+@ $NpcGroupList_Generated {
+	2` $NpcGroup_Generated 2F010000
+	00000000 00000000 00000000
+}
+
 @ $Script_MakeEntities {
 	Call  MakeItemEntity    ( .Item:PowerJump ~Vec3d:Pos_IceStomp .ItemSpawnMode:Decoration *MF_IceStomp )
-    Set .ItemID:IceStomp *Var0
+    Set .ItemEntity:IceStomp *Var0
 	Call  MakeItemEntity    ( .Item:PowerSmash1 ~Vec3d:Pos_FireSmash .ItemSpawnMode:Decoration *MF_FireSmash )
-    Set .ItemID:FireSmash *Var0
+    Set .ItemEntity:FireSmash *Var0
 	Return
 	End
 }
@@ -127,13 +132,24 @@
 #new:Script $Script_GetItem0 {
     Call DisablePlayerInput ( .True )
     
+    Call ShowMessageAtScreenPos ( ~String:nye_00_ice_jump 000000A0 00000028 )
+    Call ShowChoice ( ~String:nye_item_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
     Thread
         Wait 4`
-        Call RemoveItemEntity ( .ItemID:IceStomp )
+        Call RemoveItemEntity ( .ItemEntity:IceStomp )
     EndThread
     
     Call ShowGotItem   ( .Item:PowerJump .True 00000000 )
     Call AddBadge ( .Item:PowerJump *Var0 )
+    Call $Function_EquipBadge ( .Item:PowerJump )
     
     Set .StartEncounter .True
     
@@ -145,13 +161,24 @@
 #new:Script $Script_GetItem1 {
     Call DisablePlayerInput ( .True )
     
+    Call ShowMessageAtScreenPos ( ~String:nye_00_flame_smash 000000A0 00000028 )
+    Call ShowChoice ( ~String:nye_item_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
     Thread
         Wait 4`
-        Call RemoveItemEntity ( .ItemID:FireSmash )
+        Call RemoveItemEntity ( .ItemEntity:FireSmash )
     EndThread
     
     Call ShowGotItem   ( .Item:PowerSmash1 .True 00000000 )
     Call AddBadge ( .Item:PowerSmash1 *Var0 )
+    Call $Function_EquipBadge ( .Item:PowerSmash1 )
     
     Set .StartEncounter .True
     

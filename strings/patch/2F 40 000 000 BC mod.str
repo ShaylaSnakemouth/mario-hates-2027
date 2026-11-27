@@ -28,3 +28,32 @@ What did we say?! Go, at him![BR]
 [Wait][END]
 }
 
+#message:2F:(nye_00_ice_jump)
+{
+[Style Inspect]
+Take and equip [Color:07]Ice Jump[Color:00]?[BR]
+Mario stomps on a single enemy[BR]
+using ice power.[BR]
+Uses 2 FP and 1 BP.[BR]
+[Yield][END]
+}
+
+#message:2F:(nye_00_flame_smash)
+{
+[Style Inspect]
+Take and equip [Color:07]Flame Smash[Color:00]?[BR]
+Hammers an enemy using fire[BR]
+power.[BR]
+Uses 2 FP and 1 BP.[BR]
+[Yield][END]
+}
+
+#message:2F:(nye_item_choice)
+{
+[Style Choice pos=95,90 size=150,46]
+[StartChoice]
+[Option 0]Take and equip[BR]
+[Option 1]Leave it[BR]
+[EndChoice cancel=1][End]
+}
+
