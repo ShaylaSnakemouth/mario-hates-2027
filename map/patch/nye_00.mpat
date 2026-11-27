@@ -1,4 +1,4 @@
-#define .StartEncounter *MapVar[0]
+#define .StartEncounterFlag *MapVar[0]
 #define .ItemEntity:IceStomp *MapVar[1]
 #define .ItemEntity:FireSmash *MapVar[2]
 
@@ -80,7 +80,7 @@
     
     % combat
     Loop
-        If .StartEncounter == .True
+        If .StartEncounterFlag == .True
             BreakLoop
         EndIf
         Wait 1`
@@ -151,7 +151,7 @@
     Call AddBadge ( .Item:PowerJump *Var0 )
     Call $Function_EquipBadge ( .Item:PowerJump )
     
-    Set .StartEncounter .True
+    Set .StartEncounterFlag .True
     
     Call DisablePlayerInput ( .False )
     Return
@@ -180,7 +180,7 @@
     Call AddBadge ( .Item:PowerSmash1 *Var0 )
     Call $Function_EquipBadge ( .Item:PowerSmash1 )
     
-    Set .StartEncounter .True
+    Set .StartEncounterFlag .True
     
     Call DisablePlayerInput ( .False )
     Return
@@ -188,7 +188,7 @@
 }
 
 #new:Script $Script_PlayerApproachCombat {
-    Set .StartEncounter .True
+    Set .StartEncounterFlag .True
     Return
     End
 }

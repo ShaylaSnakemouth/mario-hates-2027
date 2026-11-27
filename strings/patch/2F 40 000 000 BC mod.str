@@ -57,3 +57,10 @@ Uses 2 FP and 1 BP.[BR]
 [EndChoice cancel=1][End]
 }
 
+#message:2F:(nye_03_tutankoopa)
+{
+[Style Left]
+Hiii[BR]
+[Wait][END]
+}
+

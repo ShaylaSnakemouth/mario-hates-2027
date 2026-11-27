@@ -1,3 +1,22 @@
+#define .StartEncounterFlag *MapFlag[0]
+
+@ $Script_Main {
+	Set   *GB_WorldLocation  .Location:GoombaRoad
+	Call  SetSpriteShading   ( .Shading:isk_19 )
+	Call  SetCamPerspective  ( .Cam:Default 00000003 00000019 00000010 00001000 )
+	Call  SetCamBGColor      ( .Cam:Default 00000000 00000000 00000000 )
+	Call  SetCamEnabled      ( .Cam:Default .True
+	Call  SetCamLeadPlayer   ( .Cam:Default .False )
+	Call  MakeNpcs  ( .False $NpcGroupList_Generated )
+	Exec  $Script_SetupMusic
+	Exec  $Script_EnterMap
+    
+    Bind  $Script_PlayerApproachCombat .Trigger:FloorTouch ~Collider:event_collider 00000001 00000000
+    Set *Debug[0] .False
+	Return
+	End
+}
+
 @ $Script_EnterMap {
 	Call  GetEntryID    ( *Var[0] )
 	Switch  *Var[0]
@@ -80,3 +99,50 @@
     Return
     End
 }
+
+#new:Script $Script_PlayerApproachCombat {
+    Set .StartEncounterFlag .True
+    Return
+    End
+}
+
+@ $Script_NpcIdle_NPC_Tutankoopa {
+    Loop
+        If .StartEncounterFlag == .True
+            BreakLoop
+        EndIf
+        Wait 1`
+    EndLoop
+    
+    Call DisablePlayerInput ( .True )
+    
+    Wait 15`
+    Call  PlaySoundAtPlayer     ( .Sound:EmoteIdea 00000000 )
+    Call  ShowEmote     ( 00000000 .Emote:Exclamation  -45`  39` .False  0` 0` 0` 0` )
+	
+    Wait 15`
+    ExecWait $Script_PanCamera_Cam_Tutankoopa
+    
+    Wait 15`
+	Call  MakeLerp  ( 180` 0` 100` .Easing:CosInOut )
+	Loop
+		Call  UpdateLerp ( )
+        
+        Call RotateGroup ( ~Model:Chomp_Platform_Group *Var0 0` 1` 0` )
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+    
+    Wait 15`
+    Call SpeakToPlayer ( .Npc:Self 0068000B 00680001 00000000 ~String:nye_03_tutankoopa )
+    
+    Wait 15`
+    Call StartBossBattle ( .Song:SpecialBattle )
+    Call DisablePlayerInput ( .False )
+	Return
+	End
+}
+

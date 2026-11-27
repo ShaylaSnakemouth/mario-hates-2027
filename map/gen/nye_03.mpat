@@ -86,6 +86,19 @@
 	End
 }
 
+#new:Script $Script_PanCamera_Cam_Tutankoopa
+{
+	Call  UseSettingsFrom   ( .Cam:Default 374` 78` 385` )
+	Call  SetCamPitch       ( .Cam:Default *Fixed[15.000000] *Fixed[-6.000000] )
+	Call  SetCamDistance    ( .Cam:Default 450` )
+	Call  SetPanTarget      ( .Cam:Default ~Vec3d:Cam_Tutankoopa )
+	Call  SetCamSpeed       ( .Cam:Default *Fixed[0.400000] )
+	Call  PanToTarget       ( .Cam:Default 00000000 00000001 )
+	Call  WaitForCam        ( .Cam:Default *Fixed[1.0] )
+	Return
+	End
+}
+
 #new:Script $Script_SetupMusic
 {
 	Call  SetMusicTrack ( 00000000 .Song:DryDryRuins 00000000 00000008 )
