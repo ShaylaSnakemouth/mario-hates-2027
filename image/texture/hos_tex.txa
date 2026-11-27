@@ -1201,3 +1201,63 @@ tex: kmr_t_dokankun3tif
 	filter: yes
 	combine: 8
 }
+
+tex: nye_smb1_brick
+{
+	img: nye_smb1_brick.png
+	{
+		format: CI-4
+		hwrap: repeat
+		vwrap: repeat
+	}
+	filter: no
+	combine: 8
+}
+
+tex: nye_smb1_bridge
+{
+	img: nye_smb1_bridge.png
+	{
+		format: CI-4
+		hwrap: repeat
+		vwrap: repeat
+	}
+	filter: no
+	combine: 8
+}
+
+tex: nye_smb1_axe
+{
+	img: nye_smb1_axe.png
+	{
+		format: CI-4
+		hwrap: repeat
+		vwrap: repeat
+	}
+	filter: no
+	combine: 8
+}
+
+tex: nye_smb1_chain
+{
+	img: nye_smb1_chain.png
+	{
+		format: CI-4
+		hwrap: repeat
+		vwrap: repeat
+	}
+	filter: no
+	combine: 8
+}
+
+tex: nye_smb1_lava
+{
+	img: nye_smb1_lava.png
+	{
+		format: CI-4
+		hwrap: repeat
+		vwrap: clamp
+	}
+	filter: no
+	combine: 8
+}
