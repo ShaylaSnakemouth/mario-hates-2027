@@ -124,7 +124,25 @@
     ExecWait $Script_PanCamera_Cam_Tutankoopa
     
     Wait 15`
-	Call  MakeLerp  ( 180` 0` 100` .Easing:CosInOut )
+    
+	Call PlaySound ( .Sound:LrawIskLowerStairs )
+	Thread
+		Call ShakeCam ( .Cam:Default 2` 60` *Fixed[0.4] )
+	EndThread
+    Exec $Script_RandomDustParticles
+    
+    Thread
+        Wait 136`
+        Call StopSound ( .Sound:LrawIskLowerStairs )
+        Call PlaySound ( .Sound:LargeNpcImpact )
+        
+        Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_1 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+        Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_2 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+        Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_3 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+        Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_4 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+    EndThread
+    
+	Call  MakeLerp  ( 180` 0` 140` .Easing:CosInOut )
 	Loop
 		Call  UpdateLerp ( )
         
@@ -144,5 +162,70 @@
     Call DisablePlayerInput ( .False )
 	Return
 	End
+}
+
+#new:Script $Script_RandomDustParticles {
+    Thread
+        Set *Var0 0`
+        Loop
+            Call RandInt ( 20` *Var1 )
+            Add *Var1 16`
+            Add *Var0 *Var1
+            Wait *Var1
+            
+            If *Var0 > 110`
+                BreakLoop
+            EndIf
+            
+            Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_1 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+        EndLoop
+    EndThread
+    Thread
+        Set *Var0 0`
+        Loop
+            Call RandInt ( 20` *Var1 )
+            Add *Var1 16`
+            Add *Var0 *Var1
+            Wait *Var1
+            
+            If *Var0 > 110`
+                BreakLoop
+            EndIf
+            
+            Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_2 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+        EndLoop
+    EndThread
+    Thread
+        Set *Var0 0`
+        Loop
+            Call RandInt ( 20` *Var1 )
+            Add *Var1 16`
+            Add *Var0 *Var1
+            Wait *Var1
+            
+            If *Var0 > 110`
+                BreakLoop
+            EndIf
+            
+            Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_3 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+        EndLoop
+    EndThread
+    Thread
+        Set *Var0 0`
+        Loop
+            Call RandInt ( 20` *Var1 )
+            Add *Var1 16`
+            Add *Var0 *Var1
+            Wait *Var1
+            
+            If *Var0 > 110`
+                BreakLoop
+            EndIf
+            
+            Call PlayEffect ( ~FX:Steam:SmallOutward ~Vec3D:Pos_Dust_FX_4 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+        EndLoop
+    EndThread
+    Return
+    End
 }
 

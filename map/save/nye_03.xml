@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_03" author="unnamed" textures="isk_tex">
 	<Editor>
-		<Camera pos="149.556747,331.380737,306.389648" pitch="41.160042" yaw="78.560402"/>
+		<Camera pos="404.316528,398.729187,149.096573" pitch="68.200058" yaw="0.000244"/>
 		<Camera pos="457.018829,65536.000000,-62.715160"/>
 		<Camera pos="65536.000000,24.325216,-169.860489"/>
 		<Camera pos="-20.956017,30.578674,65536.000000"/>
@@ -65,13 +65,17 @@
 		</Node>
 	</ZoneTree>
 	<MarkerTree>
-		<Node name="Root" id="4">
+		<Node name="Root" id="8">
 			<Node name="Entrances" id="0">
 				<Node name="Entry0" id="FFFFFFFF"/>
 			</Node>
 			<Node name="NPC_Tutankoopa" id="1"/>
 			<Node name="Cam_Target_Intro" id="2"/>
 			<Node name="Cam_Tutankoopa" id="3"/>
+			<Node name="Pos_Dust_FX_1" id="4"/>
+			<Node name="Pos_Dust_FX_2" id="5"/>
+			<Node name="Pos_Dust_FX_3" id="6"/>
+			<Node name="Pos_Dust_FX_4" id="7"/>
 		</Node>
 	</MarkerTree>
 	<LightSets>
@@ -1913,7 +1917,7 @@
 			<HitObject type="ROOT"/>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="B"/>
+			<MapObject name="MeshCollider" id="B" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -1938,7 +1942,7 @@
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
 					<VertexTable>
-						<Vertex xyz="385,60,210" uv="5596,0" rgba="66,66,117,255"/>
+						<Vertex xyz="419,60,210" uv="5596,0" rgba="66,66,117,255"/>
 						<Vertex xyz="654,60,-330" uv="8676,2565" rgba="66,66,117,255"/>
 						<Vertex xyz="292,60,-330" uv="8676,0" rgba="66,66,117,255"/>
 						<Vertex xyz="654,60,210" uv="5596,2565" rgba="66,66,117,255"/>
@@ -2756,7 +2760,7 @@
 						<Vertex xyz="250,60,210" uv="5596,423" rgba="44,41,92,255"/>
 						<Vertex xyz="292,60,-330" uv="8676,2565" rgba="66,66,117,255"/>
 						<Vertex xyz="250,60,210" uv="5596,0" rgba="66,66,117,255"/>
-						<Vertex xyz="385,60,210" uv="5596,2565" rgba="66,66,117,255"/>
+						<Vertex xyz="419,60,210" uv="5596,2565" rgba="66,66,117,255"/>
 						<Vertex xyz="250,60,210" uv="5596,0" rgba="66,66,117,255"/>
 						<Vertex xyz="292,60,-330" uv="8676,2565" rgba="66,66,117,255"/>
 						<Vertex xyz="250,60,-330" uv="8676,0" rgba="66,66,117,255"/>
@@ -2849,7 +2853,7 @@
 			<HitObject type="ROOT"/>
 		</Zone>
 		<Zone ver="0">
-			<MapObject name="tutankoopaEventZone" id="2"/>
+			<MapObject name="tutankoopaEventZone" id="2" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -2868,7 +2872,7 @@
 			<Camera type="TYPE_4" flag="false" boomLength="450.000000" boomPitch="16.000000" viewPitch="-6.000000" posA="451,10,-27" posB="451,60,-88" posC="10,0,10"/>
 		</Zone>
 		<Zone ver="0">
-			<MapObject name="stopZone" id="1"/>
+			<MapObject name="stopZone" id="1" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -2887,7 +2891,7 @@
 			<Camera type="TYPE_6" flag="true" boomLength="450.000000" boomPitch="16.000000" viewPitch="-6.000000" posA="-100,10,100" posB="600,10,100" posC="10,0,10"/>
 		</Zone>
 		<Zone ver="0">
-			<MapObject name="mainZone" id="0"/>
+			<MapObject name="mainZone" id="0" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -2908,7 +2912,19 @@
 	</Zones>
 	<Markers>
 		<Marker ver="6" type="Root">
-			<MapObject name="Root" id="4"/>
+			<MapObject name="Root" id="8"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="540,59,-166" yaw="0.000000">
+			<MapObject name="Pos_Dust_FX_4" id="7"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="498,59,-125" yaw="0.000000">
+			<MapObject name="Pos_Dust_FX_3" id="6"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="407,60,-121" yaw="0.000000">
+			<MapObject name="Pos_Dust_FX_2" id="5"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="368,60,-165" yaw="0.000000">
+			<MapObject name="Pos_Dust_FX_1" id="4"/>
 		</Marker>
 		<Marker ver="6" type="CamTarget" pos="374,78,385" yaw="0.000000">
 			<MapObject name="Cam_Tutankoopa" id="3"/>
