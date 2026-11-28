@@ -1,0 +1,17 @@
+#message:0B:0BA
+{
+	[Style Right]
+	Oh hey Mario. What are you-[Pause 10][BR]
+	[Size 24][PrintRising]What?![/fx][SizeReset][BR]
+	[BR]
+	[Wait][Next]
+	Are those dinosaurs?![Pause 10] Where[BR]
+	even are we?[Pause 10] I had no idea[BR]
+	this place exists[BR]
+	right next to your house.[BR]
+	[Wait][Next]
+	I simply wanted to visit you[BR]
+	but I guess I will join you[BR]
+	in whatever you're doing.[BR]
+	[Wait][End]
+}

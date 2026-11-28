@@ -26,6 +26,18 @@
 	00000000 00000000 00000000
 }
 
+#new:Function $Function_GiveGoombario {
+    LIO t0, 8010F290
+    
+    ORI t1, R0, 1
+    SB t1, 001C (t0) % Goombario Get
+    SB t1, 001D (t0) % Goombario level
+    SB t1, 0012 (t0) % Goombario out
+
+    JR RA
+    ORI v0, r0, 2
+}
+
 @ $Script_MakeEntities {
 	Call  MakeItemEntity    ( .Item:PowerJump ~Vec3d:Pos_IceStomp .ItemSpawnMode:Decoration *MF_IceStomp )
     Set .ItemEntity:IceStomp *Var0
@@ -122,6 +134,7 @@
     Wait 15`
     Call SetPlayerAnimation ( 0001002B )
     Wait 15`
+    Call $Function_GiveGoombario ()
     Call StartBossBattle ( .Song:SpecialBattle )
     
     Call DisablePlayerInput ( .False )
