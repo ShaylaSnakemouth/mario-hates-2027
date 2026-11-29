@@ -27,6 +27,11 @@ raw
 !/image/texture/kmr_tex/hos_naminami3tif_AUX.png
 !/image/texture/hos_tex/kmr_t_dokankun3tif.png
 !/image/texture/hos_tex/hos_h_madotif.png
+!/image/texture/hos_tex/nye_smb1_axe.png
+!/image/texture/hos_tex/nye_smb1_brick.png
+!/image/texture/hos_tex/nye_smb1_bridge.png
+!/image/texture/hos_tex/nye_smb1_chain.png
+!/image/texture/hos_tex/nye_smb1_lava.png
 !/image/**/kmr_tex.txa
 !/image/**/hos_tex.txa
 !/image/**/isk_tex.txa
