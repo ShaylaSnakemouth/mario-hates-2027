@@ -1,7 +1,7 @@
 #new:FormationTable $FormationTable_NYE {
     "2027Boss" 00000004 $Formation_00 $Stage_Nye00 00000000
     "Rex" 00000002 $Formation_01 $Stage_Nye01 00000000
-	00000000 00000000 00000000 00000000 00000000
+    00000000 00000000 00000000 00000000 00000000
 }
 
 #new:StageTable $StageTable_NYE {
@@ -11,7 +11,7 @@
 }
 
 #new:Stage $Stage_Nye00 {
-	"hos_tex" %texture archive
+    "hos_tex" %texture archive
     "nye_bt00_shape" %shape file
     "nye_bt00_hit" %hit file
     $Script_BeforeBattle_nye00 % BeforeBattle
@@ -24,7 +24,7 @@
 }
 
 #new:Stage $Stage_Nye01 {
-	"kmr_tex" %texture archive
+    "kmr_tex" %texture archive
     "nye_bt01_shape" %shape file
     "nye_bt01_hit" %hit file
     $Script_BeforeBattle_nye01 % BeforeBattle
@@ -66,7 +66,7 @@
 #new:Actor $Rex {
 [Index]        D7b 
 [Level]        32`b 
-[MaxHP]        22`b 
+[MaxHP]        10`b 
 [Coins]         1`b
 [Flags]       00000000 
 [StatusTable] $StatusTable_Rex
@@ -297,6 +297,256 @@
 }
 
 #new:Script $Script_Init_Rex {
+    Call BindTakeTurn ( .Actor:Self $Script_TakeTurn_Rex )
+    % Call BindIdle ( .Actor:Self $Script_Idle_Rex )
+    Call BindHandleEvent ( .Actor:Self $Script_HandleEvent_Rex )
+    Return
+    End
+}
+
+#new:Script $Script_TakeTurn_Rex {
+    Call RandInt ( 100` *Var0 )
+    Switch *Var0
+    Case <= 50`
+        ExecWait $Script_Attack_Rex_Jump
+    Case <= 100`
+        ExecWait $Script_Attack_Rex_Jump
+    EndSwitch
+    Return
+    End
+}
+
+#new:Script $Script_Attack_Rex_Jump {
+    Call  UseIdleAnimation  ( .Actor:Self .False )
+    Call  EnableIdleScript  ( .Actor:Self 00000000 )
+    Call  SetTargetActor    ( .Actor:Self .Actor:Player )
+    Call  UseBattleCamPreset    ( 0000003F )
+    Call  BattleCamTargetActor  ( .Actor:Self )
+    Call  8024ECF8  ( FFFFFFFF 00000001 00000000 )
+    Call  SetAnimation      ( .Actor:Self 00000001 00ED0003 )
+    Call  SetGoalToTarget   ( .Actor:Self )
+    Call  AddGoalPos        ( .Actor:Self  50`  0`  0` )
+    Call  SetActorSpeed     ( .Actor:Self *Fixed[6.0] )
+    Call  RunToGoal ( .Actor:Self  0` .False )
+    Call  SetAnimation      ( .Actor:Self 00000001 00ED0001 )
+    Call  SetActorDispOffset    ( .Actor:Self 00000000 -1` 00000000 )
+    Wait  1`
+    Call  SetActorDispOffset    ( .Actor:Self 00000000 -2` 00000000 )
+    Wait  5`
+    Call  SetActorDispOffset    ( .Actor:Self 00000000 00000000 00000000 )
+    Call  EnemyTestTarget   ( .Actor:Self *Var0 ~Flags:DamageType:0 00000000 00000001 00000010 )
+    Switch  *Var0 
+        CaseOR  ==  .HitResult:Miss % 6
+        CaseOR  ==  .HitResult:Lucky % 5
+            Set   *VarA  *Var0 
+            Call  SetGoalToTarget   ( .Actor:Self )
+            Call  GetGoalPos        ( .Actor:Self *Var0 *Var1 *Var2 )
+            Sub   *Var0  10` 
+            Set   *Var1  10` 
+            Add   *Var2  3` 
+            Call  SetGoalPos        ( .Actor:Self *Var0 *Var1 *Var2 )
+            Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
+            Thread
+                Wait  6`
+                Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            EndThread
+            Call  JumpToGoal    ( .Actor:Self  16` .False .True .False )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Wait  5`
+            If  *VarA  ==  .HitResult:Lucky % 5
+                Call  EnemyTestTarget   ( .Actor:Self *Var0 ~Flags:DamageType:TriggerLucky 00000000 00000000 00000000 )
+            EndIf
+            Wait  5`
+            Call  SetAnimation      ( .Actor:Self 00000001 00ED0000 )
+            Call  SetGoalToTarget   ( .Actor:Self )
+            Call  GetGoalPos        ( .Actor:Self *Var0 *Var1 *Var2 )
+            Add   *Var0  20` 
+            Set   *Var1  0` 
+            Call  SetGoalPos        ( .Actor:Self *Var0 *Var1 *Var2 )
+            Call  SetActorJumpGravity   ( .Actor:Self *Fixed[2.0] )
+            Thread
+                Wait  8`
+                Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            EndThread
+            Call  JumpToGoal        ( .Actor:Self  15` .False .True .False )
+            Call  SetAnimation      ( .Actor:Self 00000001 00ED0003 )
+            Wait  5`
+            Call  UseBattleCamPreset    ( 00000002 )
+            Call  YieldTurn ( )
+            Call  SetActorYaw       ( .Actor:Self  180` )
+            Call  AddActorDecoration    ( .Actor:Self 00000001 00000000 .Decoration:Sweat )
+            Call  SetAnimationRate  ( .Actor:Self 00000001 *Fixed[2.0] )
+            Call  SetGoalToHome     ( .Actor:Self )
+            Call  SetActorSpeed     ( .Actor:Self *Fixed[8.0] )
+            Call  RunToGoal ( .Actor:Self  0` .False )
+            Call  SetAnimationRate  ( .Actor:Self 00000001 *Fixed[1.0] )
+            Call  SetActorYaw       ( .Actor:Self  0` )
+            Wait  5`
+            Call  SetAnimation      ( .Actor:Self 00000001 00ED0000 )
+            Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.6] )
+            Call  JumpToGoal        ( .Actor:Self  5` .False .True .False )
+            Call  RemoveActorDecoration ( .Actor:Self 00000001 00000000 )
+            Call  EnableIdleScript  ( .Actor:Self 00000001 )
+            Call  UseIdleAnimation  ( .Actor:Self .True )
+            Return
+        EndCaseGroup
+        Default
+            Call  SetGoalToTarget       ( .Actor:Self )
+            Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
+            Thread
+                Wait  6`
+                Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            EndThread
+            Call  JumpToGoal    ( .Actor:Self  16` .False .True .False )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Wait  2`
+    EndSwitch
+    Call  EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 00000000 00000000 00000001 00000020 )
+    Switch  *Var0 
+        CaseOR  ==  .HitResult:Hit % 0
+        CaseOR  ==  .HitResult:QuakeImmune % 2
+            Call  UseBattleCamPreset    ( 00000002 )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Call  GetGoalPos    ( .Actor:Self *Var0 *Var1 *Var2 )
+            Add   *Var0  40` 
+            Set   *Var1  0` 
+            Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
+            Call  SetGoalPos    ( .Actor:Self *Var0 *Var1 *Var2 )
+            Call  JumpToGoal    ( .Actor:Self  16` .False .True .False )
+            Add   *Var0  30` 
+            Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
+            Call  SetGoalPos    ( .Actor:Self *Var0 *Var1 *Var2 )
+            Call  JumpToGoal    ( .Actor:Self  8` .False .True .False )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Wait  3`
+            Call  YieldTurn ( )
+            Call  SetAnimationRate      ( .Actor:Self 00000001 *Fixed[2.0] )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0003 )
+            Call  SetGoalToHome ( .Actor:Self )
+            Call  SetActorSpeed ( .Actor:Self *Fixed[8.0] )
+            Call  RunToGoal     ( .Actor:Self  0` .False )
+            Call  SetAnimationRate      ( .Actor:Self 00000001 *Fixed[1.0] )
+        EndCaseGroup
+    EndSwitch
+    Call  EnableIdleScript  ( .Actor:Self 00000001 )
+    Call  UseIdleAnimation  ( .Actor:Self .True )
+    Return
+    End
+}
+
+#new:Script $Script_HandleEvent_Rex {
+    Call  UseIdleAnimation  ( .Actor:Self .False )
+    Call  EnableIdleScript  ( .Actor:Self 00000000 )
+    Call  SetActorScale     ( .Actor:Self *Fixed[1.0] *Fixed[1.0] *Fixed[1.0] )
+    Call  GetLastEvent      ( .Actor:Self *Var0 )
+    Switch  *Var0 
+        CaseOR  ==  .Event:HitCombo % 9
+        CaseOR  ==  .Event:Hit % A
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoNormalHit 
+        EndCaseGroup
+        Case  ==  .Event:BurnHit % E
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            SetConst  *Var2  00ED0000 
+            ExecWait  DoBurnHit 
+        Case  ==  .Event:BurnDeath % 24
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            SetConst  *Var2  00ED0000 
+            ExecWait  DoBurnHit 
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoDeath 
+            Return
+        Case  ==  .Event:SpinSmashHit % B
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoSpinSmashHit 
+        Case  ==  .Event:SpinSmashDeath % 21
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoSpinSmashHit 
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoDeath 
+            Return
+        Case  ==  .Event:ShockHit % 2F
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoShockHit 
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoJumpBack 
+            Call  JumpToGoal    ( .Actor:Self  5` .False .True .False )
+            Call  SetAnimationRate      ( .Actor:Self 00000001 *Fixed[2.0] )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Call  SetGoalToHome ( .Actor:Self )
+            Call  SetActorSpeed ( .Actor:Self *Fixed[8.0] )
+            Call  RunToGoal     ( .Actor:Self  0` .False )
+            Call  SetAnimationRate      ( .Actor:Self 00000001 *Fixed[1.0] )
+            Wait  5`
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.6] )
+            Call  JumpToGoal    ( .Actor:Self  5` .False .True .False )
+        Case  ==  .Event:ShockDeath % 26
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoShockHit 
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoDeath 
+            Return
+        Case  ==  .Event:StarBeam % 13
+        CaseOR  ==  00000017 % 17
+        CaseOR  ==  .Event:Immune % 19
+        CaseOR  ==  .Event:AirLiftFailed % 1F
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoImmune 
+        EndCaseGroup
+        Case  ==  .Event:Death % 20
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoNormalHit 
+            Wait  10`
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoDeath 
+            Return
+        Case  ==  .Event:EndFirstStrike % 35
+            Call  SetAnimationRate  ( .Actor:Self 00000001 *Fixed[2.0] )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Call  SetGoalToHome ( .Actor:Self )
+            Call  SetActorSpeed ( .Actor:Self *Fixed[4.0] )
+            Call  RunToGoal     ( .Actor:Self  0` .False )
+            Call  SetAnimationRate  ( .Actor:Self 00000001 *Fixed[1.0] )
+            Call  HPBarToHome   ( .Actor:Self )
+        Case  ==  .Event:RecoverStatus % 31
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoRecover 
+        Case  ==  .Event:ScareAway % 39
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            SetConst  *Var2  00ED0000 
+            ExecWait  DoScareAway 
+            Return
+        Case  ==  .Event:BeginAirLift % 3A
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoAirLift 
+        Case  ==  .Event:BlowAway % 16
+            SetConst  *Var0  00000001 
+            SetConst  *Var1  00ED0000 
+            ExecWait  DoBlowAway 
+            Return
+        Default
+    EndSwitch
+    Call  SetAnimation      ( .Actor:Self 00000001 00ED0000 )
+    Call  EnableIdleScript  ( .Actor:Self 00000001 )
+    Call  UseIdleAnimation  ( .Actor:Self .True )
     Return
     End
 }
@@ -514,26 +764,26 @@
     Call  GetOwnerTarget        ( *Var0 *Var1 )
     Call  GetOriginalActorType  ( *Var0 *Var1 )
     If  *Var1  ==  00000047 
-    	Call  GetActorVar   ( *Var0 00000008 *Var1 )
-    	Set   *Flag[00]  .True 
+        Call  GetActorVar   ( *Var0 00000008 *Var1 )
+        Set   *Flag[00]  .True 
     EndIf
     If  *Flag[00]  ==  .False 
-    	Thread
-    		Wait  5`
-    		Call  PlaySoundAtActor  ( *Var0 0000206D )
-    		Call  PlaySoundAtActor  ( *Var0 00000214 )
-    		Wait  30`
-    		Call  PlaySoundAtActor  ( *Var0 0000025C )
-    	EndThread
-    	Thread
-    		Call  8026BF48  ( 00000001 )
-    		Call  HealActor ( *Var0 00000005 .True )
-    		Call  8026BF48  ( 00000000 )
-    	EndThread
+        Thread
+            Wait  5`
+            Call  PlaySoundAtActor  ( *Var0 0000206D )
+            Call  PlaySoundAtActor  ( *Var0 00000214 )
+            Wait  30`
+            Call  PlaySoundAtActor  ( *Var0 0000025C )
+        EndThread
+        Thread
+            Call  8026BF48  ( 00000001 )
+            Call  HealActor ( *Var0 00000005 .True )
+            Call  8026BF48  ( 00000000 )
+        EndThread
     EndIf
     Call  ChooseNextTarget  ( .Iter:Next *Var0 )
     If  *Var0  !=  FFFFFFFF 
-    	Goto  0
+        Goto  0
     EndIf
     % Call  WaitForBuffDone ( )
     Call  SetAnimation ( .Actor:Self 1 00EB0000 )
@@ -666,18 +916,18 @@
         SetConst  *Var2  00EA0001 
         ExecWait  DoBurnHit 
     Case  ==  .Event:BurnDeath % 24
-     	SetConst  *Var0  00000001 
-     	SetConst  *Var1  00EA0001 
-     	SetConst  *Var2  00EA0001 
-     	ExecWait  DoBurnHit 
-     	SetConst  *Var0  00000001 
-     	SetConst  *Var1  00EA0001 
-     	ExecWait  DoDeath
+         SetConst  *Var0  00000001 
+         SetConst  *Var1  00EA0001 
+         SetConst  *Var2  00EA0001 
+         ExecWait  DoBurnHit 
+         SetConst  *Var0  00000001 
+         SetConst  *Var1  00EA0001 
+         ExecWait  DoDeath
     CaseOR  ==  .Event:HitCombo % 9
     CaseOR  ==  .Event:Hit % A
-    	SetConst  *Var0  00000001
-    	SetConst  *Var1  00EA0001 
-    	ExecWait  DoNormalHit 
+        SetConst  *Var0  00000001
+        SetConst  *Var1  00EA0001 
+        ExecWait  DoNormalHit 
     EndCaseGroup
     EndSwitch 
     Return
@@ -712,18 +962,18 @@
         SetConst  *Var2  00EB0001 
         ExecWait  DoBurnHit 
     Case  ==  .Event:BurnDeath % 24
-     	SetConst  *Var0  00000001 
-     	SetConst  *Var1  00EB0001 
-     	SetConst  *Var2  00EB0001 
-     	ExecWait  DoBurnHit 
-     	SetConst  *Var0  00000001 
-     	SetConst  *Var1  00EB0001 
-     	ExecWait  DoDeath
+         SetConst  *Var0  00000001 
+         SetConst  *Var1  00EB0001 
+         SetConst  *Var2  00EB0001 
+         ExecWait  DoBurnHit 
+         SetConst  *Var0  00000001 
+         SetConst  *Var1  00EB0001 
+         ExecWait  DoDeath
     CaseOR  ==  .Event:HitCombo % 9
     CaseOR  ==  .Event:Hit % A
-    	SetConst  *Var0  00000001
-    	SetConst  *Var1  00EB0001 
-    	ExecWait  DoNormalHit 
+        SetConst  *Var0  00000001
+        SetConst  *Var1  00EB0001 
+        ExecWait  DoNormalHit 
     EndCaseGroup
     EndSwitch 
     Return
@@ -758,18 +1008,18 @@
         SetConst  *Var2  00EC0001 
         ExecWait  DoBurnHit 
     Case  ==  .Event:BurnDeath % 24
-     	SetConst  *Var0  00000001 
-     	SetConst  *Var1  00EC0001 
-     	SetConst  *Var2  00EC0001 
-     	ExecWait  DoBurnHit 
-     	SetConst  *Var0  00000001 
-     	SetConst  *Var1  00EC0001 
-     	ExecWait  DoDeath
+         SetConst  *Var0  00000001 
+         SetConst  *Var1  00EC0001 
+         SetConst  *Var2  00EC0001 
+         ExecWait  DoBurnHit 
+         SetConst  *Var0  00000001 
+         SetConst  *Var1  00EC0001 
+         ExecWait  DoDeath
     CaseOR  ==  .Event:HitCombo % 9
     CaseOR  ==  .Event:Hit % A
-    	SetConst  *Var0  00000001
-    	SetConst  *Var1  00EC0001 
-    	ExecWait  DoNormalHit 
+        SetConst  *Var0  00000001
+        SetConst  *Var1  00EC0001 
+        ExecWait  DoNormalHit 
     EndCaseGroup
     EndSwitch 
     Return
@@ -869,77 +1119,77 @@
 
 #new:Script $Script_SetupTexturePan
 {
-	Call     802C9000 	( ~Model:nye_bt00:UpperStars 1 )
-	Call     802C9000 	( ~Model:nye_bt00:FivePillar 3 )
-	Call     802C9000 	( ~Model:nye_bt00:Two2Pillaer 3 )
-	Call     802C9000 	( ~Model:nye_bt00:ZeroPillar 3 )
-	Call     802C9000 	( ~Model:nye_bt00:Two1Pillar 3 )
-	Thread
-		Set  *Var[0] 0
-		Set  *Var[1] FA
-		Set  *Var[2] FA
-		Set  *Var[3] 0
-		Set  *Var[4] 0
-		Set  *Var[5] 1
-		Set  *Var[6] 1
-		Set  *Var[7] 0
-		Set  *Var[8] 0
-		Set  *Var[9] 0
-		Set  *Var[A] 0
-		Set  *Var[B] 0
-		Set  *Var[C] 0
-		Exec $Script_TexturePan_Update
-	EndThread
-	Thread
-		Set  *Var[0] 1
-		Set  *Var[1] FA
-		Set  *Var[2] FFFFFF06
-		Set  *Var[3] 0
-		Set  *Var[4] 0
-		Set  *Var[5] 1
-		Set  *Var[6] 1
-		Set  *Var[7] 0
-		Set  *Var[8] 0
-		Set  *Var[9] 0
-		Set  *Var[A] 0
-		Set  *Var[B] 0
-		Set  *Var[C] 0
-		Exec $Script_TexturePan_Update
-	EndThread
-	Thread
-		Set  *Var[0] 2
-		Set  *Var[1] FA
-		Set  *Var[2] FA
-		Set  *Var[3] 0
-		Set  *Var[4] 0
-		Set  *Var[5] 1
-		Set  *Var[6] 1
-		Set  *Var[7] 0
-		Set  *Var[8] 0
-		Set  *Var[9] 0
-		Set  *Var[A] 0
-		Set  *Var[B] 0
-		Set  *Var[C] 0
-		Exec $Script_TexturePan_Update
-	EndThread
-	Thread
-		Set  *Var[0] 3
-		Set  *Var[1] FA
-		Set  *Var[2] FFFFFE0C
-		Set  *Var[3] 0
-		Set  *Var[4] 0
-		Set  *Var[5] 1
-		Set  *Var[6] 1
-		Set  *Var[7] 0
-		Set  *Var[8] 0
-		Set  *Var[9] 0
-		Set  *Var[A] 0
-		Set  *Var[B] 0
-		Set  *Var[C] 0
-		Exec $Script_TexturePan_Update
-	EndThread
-	Return
-	End
+    Call     802C9000 	( ~Model:nye_bt00:UpperStars 1 )
+    Call     802C9000 	( ~Model:nye_bt00:FivePillar 3 )
+    Call     802C9000 	( ~Model:nye_bt00:Two2Pillaer 3 )
+    Call     802C9000 	( ~Model:nye_bt00:ZeroPillar 3 )
+    Call     802C9000 	( ~Model:nye_bt00:Two1Pillar 3 )
+    Thread
+        Set  *Var[0] 0
+        Set  *Var[1] FA
+        Set  *Var[2] FA
+        Set  *Var[3] 0
+        Set  *Var[4] 0
+        Set  *Var[5] 1
+        Set  *Var[6] 1
+        Set  *Var[7] 0
+        Set  *Var[8] 0
+        Set  *Var[9] 0
+        Set  *Var[A] 0
+        Set  *Var[B] 0
+        Set  *Var[C] 0
+        Exec $Script_TexturePan_Update
+    EndThread
+    Thread
+        Set  *Var[0] 1
+        Set  *Var[1] FA
+        Set  *Var[2] FFFFFF06
+        Set  *Var[3] 0
+        Set  *Var[4] 0
+        Set  *Var[5] 1
+        Set  *Var[6] 1
+        Set  *Var[7] 0
+        Set  *Var[8] 0
+        Set  *Var[9] 0
+        Set  *Var[A] 0
+        Set  *Var[B] 0
+        Set  *Var[C] 0
+        Exec $Script_TexturePan_Update
+    EndThread
+    Thread
+        Set  *Var[0] 2
+        Set  *Var[1] FA
+        Set  *Var[2] FA
+        Set  *Var[3] 0
+        Set  *Var[4] 0
+        Set  *Var[5] 1
+        Set  *Var[6] 1
+        Set  *Var[7] 0
+        Set  *Var[8] 0
+        Set  *Var[9] 0
+        Set  *Var[A] 0
+        Set  *Var[B] 0
+        Set  *Var[C] 0
+        Exec $Script_TexturePan_Update
+    EndThread
+    Thread
+        Set  *Var[0] 3
+        Set  *Var[1] FA
+        Set  *Var[2] FFFFFE0C
+        Set  *Var[3] 0
+        Set  *Var[4] 0
+        Set  *Var[5] 1
+        Set  *Var[6] 1
+        Set  *Var[7] 0
+        Set  *Var[8] 0
+        Set  *Var[9] 0
+        Set  *Var[A] 0
+        Set  *Var[B] 0
+        Set  *Var[C] 0
+        Exec $Script_TexturePan_Update
+    EndThread
+    Return
+    End
 }
 
 #new:Script $Script_TexturePan_Update
