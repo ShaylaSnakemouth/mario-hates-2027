@@ -2,6 +2,8 @@
 #define .ItemEntity:IceStomp *MapVar[1]
 #define .ItemEntity:FireSmash *MapVar[2]
 
+#define .PlayerAnim:ShakingHead 00090000
+
 @ $Script_Main {
     Set   *GB_WorldLocation  .Location:GoombaRoad
     Call  SetCamPerspective  ( .Cam:Default 00000003 00000019 00000010 00001000 )
@@ -14,7 +16,7 @@
     Exec  $Script_SetupTexturePan
     Exec  $Script_EnterMap
     
-    Bind  $Script_PlayerApproachCombat .Trigger:FloorTouch ~Collider:UpperStaircase_coll 00000001 00000000
+    Bind  $Script_UpperStaircase .Trigger:FloorTouch ~Collider:UpperStaircase_coll 00000001 00000000
     Bind  $Script_GetItem0 .Trigger:WallPressA ~Collider:IceStomp_Interact_coll 1 0
     Bind  $Script_GetItem1 .Trigger:WallPressA ~Collider:FireSmash_Interact_coll 1 0
     Return
@@ -200,8 +202,17 @@
     End
 }
 
-#new:Script $Script_PlayerApproachCombat {
-    Set .StartEncounterFlag .True
+#new:Script $Script_UpperStaircase {
+    Call DisablePlayerInput ( .True )
+    
+    Wait 4`
+    Call SetPlayerAnimation ( .PlayerAnim:ShakingHead )
+    Wait 20`
+    
+    Call SetPlayerSpeed ( *Fixed[4.0] )
+    Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo 0` )
+    
+    Call DisablePlayerInput ( .False )
     Return
     End
 }
