@@ -324,7 +324,7 @@
     Case <= 50`
         ExecWait $Script_Attack_Rex_Jump
     Case <= 100`
-        ExecWait $Script_Attack_Rex_Jump
+        ExecWait $Script_Attack_Rex_Run
     EndSwitch
     Return
     End
@@ -403,6 +403,80 @@
             Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
             Call  SetAnimation  ( .Actor:Self 00000001 00ED0005 )
             Call  JumpToGoal    ( .Actor:Self  16` .False .True .False )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Wait  2`
+    EndSwitch
+    Call  EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 00000000 00000000 00000001 00000020 )
+    Switch  *Var0 
+        CaseOR  ==  .HitResult:Hit % 0
+        CaseOR  ==  .HitResult:QuakeImmune % 2
+            Call  UseBattleCamPreset    ( 00000002 )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0005 )
+            Call  GetGoalPos    ( .Actor:Self *Var0 *Var1 *Var2 )
+            Add   *Var0  40` 
+            Set   *Var1  0` 
+            Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
+            Call  SetGoalPos    ( .Actor:Self *Var0 *Var1 *Var2 )
+            Call  JumpToGoal    ( .Actor:Self  16` .False .True .False )
+            Add   *Var0  30` 
+            Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
+            Call  SetGoalPos    ( .Actor:Self *Var0 *Var1 *Var2 )
+            Call  JumpToGoal    ( .Actor:Self  8` .False .True .False )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Wait  3`
+            Call  YieldTurn ( )
+            Call  SetAnimationRate      ( .Actor:Self 00000001 *Fixed[2.0] )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0003 )
+            Call  SetGoalToHome ( .Actor:Self )
+            Call  SetActorSpeed ( .Actor:Self *Fixed[8.0] )
+            Call  RunToGoal     ( .Actor:Self  0` .False )
+            Call  SetAnimationRate      ( .Actor:Self 00000001 *Fixed[1.0] )
+        EndCaseGroup
+    EndSwitch
+    Call  EnableIdleScript  ( .Actor:Self 00000001 )
+    Call  UseIdleAnimation  ( .Actor:Self .True )
+    Return
+    End
+}
+
+#new:Script $Script_Attack_Rex_Run {
+    Call  UseIdleAnimation  ( .Actor:Self .False )
+    Call  EnableIdleScript  ( .Actor:Self 00000000 )
+    Call  SetTargetActor    ( .Actor:Self .Actor:Player )
+    Call  UseBattleCamPreset    ( 0000003F )
+    Call  BattleCamTargetActor  ( .Actor:Self )
+    % SetBattleCamTargetingModes
+    Call  8024ECF8  ( FFFFFFFF 00000001 00000000 )
+    Call  SetAnimation      ( .Actor:Self 00000001 00ED0003 )
+    
+    % hop at the start
+    Call  SetGoalToHome ( .Actor:Self )
+    Call  AddGoalPos ( .Actor:Self -30` 0` 0` )
+    Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
+    Call  SetAnimation  ( .Actor:Self 00000001 00ED0005 )
+    Call  JumpToGoal    ( .Actor:Self  10` .False .True .False )
+    
+    Call  SetAnimation      ( .Actor:Self 00000001 00ED0000 )
+    Wait  2`
+    
+    % run towards mario
+    Call  SetAnimation      ( .Actor:Self 00000001 00ED0003 )
+    Call  SetGoalToTarget   ( .Actor:Self )
+    Call  AddGoalPos        ( .Actor:Self  50`  0`  0` )
+    Call  SetActorSpeed     ( .Actor:Self *Fixed[7.0] )
+    Call  RunToGoal ( .Actor:Self  0` .False )
+    Call  EnemyTestTarget   ( .Actor:Self *Var0 ~Flags:DamageType:0 00000000 00000001 00000010 )
+    Switch  *Var0 
+        CaseOR  ==  .HitResult:Miss % 6
+        CaseOR  ==  .HitResult:Lucky % 5
+            % this shouldn't happen
+            Return
+        EndCaseGroup
+        Default
+            Call  SetGoalToTarget       ( .Actor:Self )
+            Call  SetActorSpeed     ( .Actor:Self *Fixed[7.0] )
+            Call  AddGoalPos        ( .Actor:Self  6`  0`  0` )
+            Call  RunToGoal ( .Actor:Self  0` .False )
             Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
             Wait  2`
     EndSwitch
