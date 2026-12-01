@@ -32,6 +32,10 @@ raw
 !/image/texture/hos_tex/nye_smb1_bridge.png
 !/image/texture/hos_tex/nye_smb1_chain.png
 !/image/texture/hos_tex/nye_smb1_lava.png
+!/image/texture/hos_tex/nye_wheel_bl.png
+!/image/texture/hos_tex/nye_wheel_br.png
+!/image/texture/hos_tex/nye_wheel_tr.png
+!/image/texture/hos_tex/nye_wheel_tl.png
 !/image/**/kmr_tex.txa
 !/image/**/hos_tex.txa
 !/image/**/isk_tex.txa

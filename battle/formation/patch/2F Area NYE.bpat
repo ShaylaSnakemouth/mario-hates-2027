@@ -39,6 +39,20 @@
 #new:Script $Script_BeforeBattle_nye00
 {
     Exec $Script_SetupTexturePan
+    Exec $Script_RouletteSpin
+    Return
+    End
+}
+
+#new:Script $Script_RouletteSpin
+{
+    Call PlaySound ( 0388 )
+    Set *Var0 0`
+    Loop
+        Sub *Var0 30`
+        Call RotateGroup ( ~Model:nye_bt00:SmallWheelGroup *Var0 0` 0` 1` )
+        Wait 1`
+    EndLoop
     Return
     End
 }

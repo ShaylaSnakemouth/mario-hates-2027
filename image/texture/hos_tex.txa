@@ -1260,4 +1260,53 @@ tex: nye_smb1_lava
 	}
 	filter: no
 	combine: 8
+	
+}
+
+tex: nye_wheel_bl
+{
+	img: nye_wheel_bl.png
+	{
+		format: CI-4
+		hwrap: clamp
+		vwrap: clamp
+	}
+	filter: no
+	combine: 8
+}
+
+tex: nye_wheel_br
+{
+	img: nye_wheel_br.png
+	{
+		format: CI-4
+		hwrap: clamp
+		vwrap: clamp
+	}
+	filter: no
+	combine: 8
+}
+
+tex: nye_wheel_tl
+{
+	img: nye_wheel_tl.png
+	{
+		format: CI-4
+		hwrap: clamp
+		vwrap: clamp
+	}
+	filter: no
+	combine: 8
+}
+
+tex: nye_wheel_tr
+{
+	img: nye_wheel_tr.png
+	{
+		format: CI-4
+		hwrap: clamp
+		vwrap: clamp
+	}
+	filter: no
+	combine: 8
 }
