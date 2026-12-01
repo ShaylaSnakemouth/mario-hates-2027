@@ -13,6 +13,8 @@
 		<Animation name="Still">
 			<Component xyz="0,0,0">
 				<Command val="1000"/>
+				<Command val="5000"/>
+				<Command val="12C"/>
 				<Command val="2"/>
 				<Command val="2000"/>
 			</Component>
@@ -20,8 +22,12 @@
 		<Animation name="Idle">
 			<Component xyz="0,0,0">
 				<Command val="1000"/>
+				<Command val="5000"/>
+				<Command val="12C"/>
 				<Command val="10"/>
 				<Command val="1001"/>
+				<Command val="5000"/>
+				<Command val="12C"/>
 				<Command val="10"/>
 				<Command val="2000"/>
 			</Component>
@@ -29,8 +35,12 @@
 		<Animation name="Idle (Close Mouth)">
 			<Component xyz="0,0,0">
 				<Command val="1002"/>
+				<Command val="5000"/>
+				<Command val="12C"/>
 				<Command val="10"/>
 				<Command val="1003"/>
+				<Command val="5000"/>
+				<Command val="12C"/>
 				<Command val="10"/>
 				<Command val="2000"/>
 			</Component>
@@ -38,8 +48,12 @@
 		<Animation name="Talk / Pre Fight">
 			<Component xyz="0,0,0">
 				<Command val="1000"/>
+				<Command val="5000"/>
+				<Command val="12C"/>
 				<Command val="10"/>
 				<Command val="1003"/>
+				<Command val="5000"/>
+				<Command val="12C"/>
 				<Command val="10"/>
 				<Command val="2000"/>
 			</Component>

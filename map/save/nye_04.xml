@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_04" author="unnamed" textures="hos_tex">
 	<Editor>
-		<Camera pos="573.069458,96.128952,71.687820" pitch="16.480003" yaw="335.040009"/>
+		<Camera pos="463.600952,111.560265,540.166382" pitch="6.000000" yaw="0.000000"/>
 		<Camera pos="265.000000,65536.000000,-50.000000"/>
 		<Camera pos="65536.000000,-32.000000,-50.000000"/>
 		<Camera pos="265.000000,-32.000000,65536.000000"/>
@@ -1063,11 +1063,11 @@
 			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 			<Sprite sprite="80" palette="0" defaultAnimation="2" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 		</Marker>
-		<Marker ver="6" type="NPC" pos="527,18,-48" yaw="0.000000">
+		<Marker ver="6" type="NPC" pos="507,18,-48" yaw="0.000000">
 			<MapObject name="NPC_SMB1_Bowser" id="3"/>
 			<NPC generate="true" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
 			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
-			<Sprite sprite="80" palette="0" defaultAnimation="0" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
+			<Sprite sprite="EE" palette="0" defaultAnimation="1" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="149,19,-50" yaw="0.000000">
 			<MapObject name="Pos_ItemR" id="2"/>
