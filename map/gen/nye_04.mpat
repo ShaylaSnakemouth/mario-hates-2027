@@ -13,6 +13,8 @@
 	~Vec4f:Entry0
 }
 
+#define .NpcID:NPC_SMB1_Bowser 0`
+
 #new:Script $Script_TexturePan_Update
 {
     SetGroup  00000000
@@ -270,6 +272,7 @@
 	Call  SetCamBGColor      ( .Cam:Default 00000000 00000000 00000000 )
 	Call  SetCamEnabled      ( .Cam:Default .True
 	Call  SetCamLeadPlayer   ( .Cam:Default .False )
+	Call  MakeNpcs  ( .False $NpcGroupList_Generated )
 	Exec  $Script_SetupMusic
 	Exec  $Script_SetupTexturePan
 	Exec  $Script_EnterMap
@@ -286,6 +289,29 @@
 	RESERVED
 	CLEAR  V0
 	JPOP   RA
+}
+
+#new:NpcGroupList $NpcGroupList_Generated
+{
+	1` $NpcGroup_Generated 00000000
+	00000000 00000000 00000000
+}
+
+#new:NpcGroup $NpcGroup_Generated
+{
+	.NpcID:NPC_SMB1_Bowser $NpcSettings_NPC_SMB1_Bowser ~Vec3f:NPC_SMB1_Bowser
+	00000000 00000000 00000000 00000000 00000000
+	~NoDrops
+	~Movement:NPC_SMB1_Bowser
+	~AnimationTable:NPC_SMB1_Bowser
+	00000000 00000000 00000000 00000000
+}
+
+#new:NpcSettings $NpcSettings_NPC_SMB1_Bowser
+{
+	00800000 0000s 0000s
+	00000000 00000000 00000000 00000000 00000000 00000000
+	00000000 00000000 0000s 0000s
 }
 
 #new:Script $Script_SetupMusic

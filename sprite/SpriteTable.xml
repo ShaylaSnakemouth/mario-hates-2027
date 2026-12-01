@@ -238,6 +238,7 @@
 		<Sprite id="EB" src="EB - 0" name="Zero"/>
 		<Sprite id="EC" src="EC - 7" name="Seven"/>
 		<Sprite id="ED" src="ED - Rex" name="Rex"/>
+		<Sprite id="EE" src="EE - SMB1 Bowser" name="SMB1 Bowser"/>
 	</NpcSprites>
 	<PlayerSprites>
 		<Sprite id="1" src="01" name="Mario 1"/>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_04" author="unnamed" textures="hos_tex">
 	<Editor>
-		<Camera pos="100.000000,134.560272,540.166382" pitch="6.000000" yaw="0.000000"/>
-		<Camera pos="106.889641,65536.000000,-54.972683"/>
-		<Camera pos="65536.000000,-4.830750,-54.345306"/>
-		<Camera pos="41.428017,14.234652,65536.000000"/>
+		<Camera pos="573.069458,96.128952,71.687820" pitch="16.480003" yaw="335.040009"/>
+		<Camera pos="265.000000,65536.000000,-50.000000"/>
+		<Camera pos="65536.000000,-32.000000,-50.000000"/>
+		<Camera pos="265.000000,-32.000000,65536.000000"/>
 	</Editor>
 	<ModelTree>
 		<Node name="Root" id="14">
@@ -49,12 +49,14 @@
 		</Node>
 	</ZoneTree>
 	<MarkerTree>
-		<Node name="Root" id="3">
+		<Node name="Root" id="5">
 			<Node name="Entrances" id="0">
 				<Node name="Entry0" id="FFFFFFFF"/>
 			</Node>
 			<Node name="Pos_ItemL" id="1"/>
 			<Node name="Pos_ItemR" id="2"/>
+			<Node name="NPC_SMB1_Bowser" id="3"/>
+			<Node name="NPC_PM64_Bowser" id="4"/>
 		</Node>
 	</MarkerTree>
 	<LightSets>
@@ -1053,7 +1055,19 @@
 	</Zones>
 	<Markers>
 		<Marker ver="6" type="Root">
-			<MapObject name="Root" id="3"/>
+			<MapObject name="Root" id="5"/>
+		</Marker>
+		<Marker ver="6" type="NPC" pos="551,18,-48" yaw="0.000000">
+			<MapObject name="NPC_PM64_Bowser" id="4"/>
+			<NPC generate="false" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
+			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
+			<Sprite sprite="80" palette="0" defaultAnimation="2" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
+		</Marker>
+		<Marker ver="6" type="NPC" pos="527,18,-48" yaw="0.000000">
+			<MapObject name="NPC_SMB1_Bowser" id="3"/>
+			<NPC generate="true" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
+			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
+			<Sprite sprite="80" palette="0" defaultAnimation="0" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="149,19,-50" yaw="0.000000">
 			<MapObject name="Pos_ItemR" id="2"/>
