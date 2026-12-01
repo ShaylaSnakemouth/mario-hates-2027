@@ -56,5 +56,12 @@
 			<Component xyz="0,0,0">
 			</Component>
 		</Animation>
+		<Animation name="Jump">
+			<Component xyz="0,0,0">
+				<Command val="1003"/>
+				<Command val="2"/>
+				<Command val="2000"/>
+			</Component>
+		</Animation>
 	</AnimationList>
 </SpriteSheet>

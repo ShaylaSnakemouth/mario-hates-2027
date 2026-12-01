@@ -346,10 +346,7 @@
             Add   *Var2  3` 
             Call  SetGoalPos        ( .Actor:Self *Var0 *Var1 *Var2 )
             Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
-            Thread
-                Wait  6`
-                Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
-            EndThread
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0005 )
             Call  JumpToGoal    ( .Actor:Self  16` .False .True .False )
             Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
             Wait  5`
@@ -364,10 +361,7 @@
             Set   *Var1  0` 
             Call  SetGoalPos        ( .Actor:Self *Var0 *Var1 *Var2 )
             Call  SetActorJumpGravity   ( .Actor:Self *Fixed[2.0] )
-            Thread
-                Wait  8`
-                Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
-            EndThread
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0005 )
             Call  JumpToGoal        ( .Actor:Self  15` .False .True .False )
             Call  SetAnimation      ( .Actor:Self 00000001 00ED0003 )
             Wait  5`
@@ -382,7 +376,7 @@
             Call  SetAnimationRate  ( .Actor:Self 00000001 *Fixed[1.0] )
             Call  SetActorYaw       ( .Actor:Self  0` )
             Wait  5`
-            Call  SetAnimation      ( .Actor:Self 00000001 00ED0000 )
+            Call  SetAnimation      ( .Actor:Self 00000001 00ED0005 )
             Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.6] )
             Call  JumpToGoal        ( .Actor:Self  5` .False .True .False )
             Call  RemoveActorDecoration ( .Actor:Self 00000001 00000000 )
@@ -393,10 +387,7 @@
         Default
             Call  SetGoalToTarget       ( .Actor:Self )
             Call  SetActorJumpGravity   ( .Actor:Self *Fixed[1.2] )
-            Thread
-                Wait  6`
-                Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
-            EndThread
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0005 )
             Call  JumpToGoal    ( .Actor:Self  16` .False .True .False )
             Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
             Wait  2`
@@ -406,7 +397,7 @@
         CaseOR  ==  .HitResult:Hit % 0
         CaseOR  ==  .HitResult:QuakeImmune % 2
             Call  UseBattleCamPreset    ( 00000002 )
-            Call  SetAnimation  ( .Actor:Self 00000001 00ED0000 )
+            Call  SetAnimation  ( .Actor:Self 00000001 00ED0005 )
             Call  GetGoalPos    ( .Actor:Self *Var0 *Var1 *Var2 )
             Add   *Var0  40` 
             Set   *Var1  0` 
@@ -544,7 +535,7 @@
             Return
         Default
     EndSwitch
-    Call  SetAnimation      ( .Actor:Self 00000001 00ED0000 )
+    Call  SetAnimation      ( .Actor:Self 00000001 00ED0001 )
     Call  EnableIdleScript  ( .Actor:Self 00000001 )
     Call  UseIdleAnimation  ( .Actor:Self .True )
     Return
