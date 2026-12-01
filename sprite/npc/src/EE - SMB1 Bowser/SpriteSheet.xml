@@ -32,7 +32,7 @@
 				<Command val="2000"/>
 			</Component>
 		</Animation>
-		<Animation name="Idle (Close Mouth)">
+		<Animation name="Idle Close Mouth">
 			<Component xyz="0,0,0">
 				<Command val="1002"/>
 				<Command val="5000"/>
@@ -45,7 +45,7 @@
 				<Command val="2000"/>
 			</Component>
 		</Animation>
-		<Animation name="Talk / Pre Fight">
+		<Animation name="Talk Pre Fight">
 			<Component xyz="0,0,0">
 				<Command val="1000"/>
 				<Command val="5000"/>
