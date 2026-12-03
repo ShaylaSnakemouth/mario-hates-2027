@@ -1,6 +1,50 @@
+#new:Function $Function_CreateTitleScreenWorker {
+	PUSH RA
+	
+	LI A1, $Function_DrawTitleImage
+	JAL 8012323C % create_worker_frontUI
+	ORI A0, R0, 0
+	
+	POP RA
+	JR RA
+	ORI V0, R0, 2
+}
+
+#new:Function $Function_DrawTitleImage {
+	PUSH RA
+	
+	LI A0, $TitleLogo_ImageData
+	ORI A1, R0, 14
+	ORI A2, R0, 14
+	ORI A3, R0, FF
+	
+	JAL $DrawImageUI_CI8
+	NOP
+	
+	JPOP RA
+}
+
+#new:Data $TitleLogo_ImageData
+{
+	$TitleLogo   % raster
+	$TitleLogo_Pallette   % palette -- ignored if format is not CI
+	224`         % height
+	400`         % width
+}
+
+#new:Data $TitleLogo {
+	~RasterFile:CI-8:titlelogo2.png
+}
+#new:Data $TitleLogo_Pallette {
+	~PaletteFile:CI-8:titlelogo2.png
+}
+
 @ $Script_8024FD70
 {
 	Call  DisablePlayerInput    ( .True )
+	
+	% Call $Function_CreateTitleScreenWorker ( )
+	
 	Exec $Script_DinoFoot_Handler
 	Call EnableModel ( ~Model:Dino_Imprint .False )
 	Thread
