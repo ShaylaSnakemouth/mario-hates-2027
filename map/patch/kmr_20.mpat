@@ -349,38 +349,31 @@
 #new:Function $Function_GivePlayerStartingStats {
     LIO t0, 8010F290
 	
-    ORI t1, r0, 1
-    SB t1, 0000 (t0) % set Boots
-    SB t1, 0001 (t0) % set Hammer
+    SBI 1, 0000 (t0) % set Boots
+    SBI 1, 0001 (t0) % set Hammer
 	
-    ORI t1, r0, A
-    SB t1, 0002 (t0) % set hp
-    SB t1, 0003 (t0) % max hp
-    SB t1, 0004 (t0) % true max hp
+    SBI 10` , 0002 (t0) % set hp
+    SBI 10` , 0003 (t0) % max hp
+    SBI 10` , 0004 (t0) % true max hp
 	
-    ORI t1, r0, A
-    SB t1, 0005 (t0) % set fp
-    SB t1, 0006 (t0) % max fp
-    SB t1, 0007 (t0) % true max fp
+    SBI 10` , 0005 (t0) % set fp
+    SBI 10` , 0006 (t0) % max fp
+    SBI 10` , 0007 (t0) % true max fp
 	
-    ORI t1, r0, 9
-    SB t1, 0008 (t0) % max BP
-    ORI t1, r0, 4
-    SB t1, 0009 (t0) % level
-    ORI t1, r0, 1
-    SB t1, 000A (t0) % Lucky Star
+    SBI 9` , 0008 (t0) % max BP
+    SBI 4` , 0009 (t0) % level
+    SBI 1` , 000A (t0) % Lucky Star
 	
-    % SB t1, 001C (t0) % Goombario Get
-    % SB t1, 001D (t0) % Goombario level
-    % SB t1, 002C (t0) % Bombette Get
-    % SB t1, 002D (t0) % Bombette level
-    % SB t1, 005C (t0) % Bow Get
-    % SB t1, 005D (t0) % Bow level
-    % SB t1, 0012 (t0) % Goombario out
+    % SBI 1, 001C (t0) % Goombario Get
+    % SBI 1, 001D (t0) % Goombario level
+    % SBI 1, 002C (t0) % Bombette Get
+    % SBI 1, 002D (t0) % Bombette level
+    % SBI 1, 005C (t0) % Bow Get
+    % SBI 1, 005D (t0) % Bow level
+    % SBI 1, 0012 (t0) % Goombario out
 	
-    ORI t1, r0, 1
-    SB t1, 0290 (t0) % star power
-    SB t1, 028E (t0) % max star power
+    SBI 1, 0290 (t0) % star power
+    SBI 1, 028E (t0) % max star power
 	
     JR RA
     ORI v0, r0, 2
