@@ -18,7 +18,7 @@
 	ORI A2, R0, 14
 	ORI A3, R0, FF
 	
-	JAL $DrawImageUI_CI8
+	JAL $DrawImageUI_RGBA32
 	NOP
 	
 	JPOP RA
@@ -27,16 +27,9 @@
 #new:Data $TitleLogo_ImageData
 {
 	$TitleLogo   % raster
-	$TitleLogo_Pallette   % palette -- ignored if format is not CI
-	224`         % height
-	400`         % width
-}
-
-#new:Data $TitleLogo {
-	~RasterFile:CI-8:titlelogo2.png
-}
-#new:Data $TitleLogo_Pallette {
-	~PaletteFile:CI-8:titlelogo2.png
+	00000000   % palette -- ignored if format is not CI
+	112`         % height
+	200`         % width
 }
 
 @ $Script_8024FD70

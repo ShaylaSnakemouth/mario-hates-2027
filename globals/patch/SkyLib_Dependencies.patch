@@ -1,0 +1,154 @@
+% Structs and whatnot for use with SkyLib_image. todo: find better patch name ig
+
+#export .TargetFPS_30       00b
+#export .TargetFPS_15       01b
+#export .TargetFPS_10       02b
+#export .TargetFPS_06       04b     % Honestly I don't see either of these coming up but it can't hurt to define them ig
+#export .TargetFPS_05       05b 
+#export .TargetFPS_03       09b
+#export .TargetFPS_00       FFb     % special case which tells the system to skip the entry and leave it be | when did I write this I don't remember implementing that huh
+
+#export .TileFormat_RGBA    00b
+#export .TileFormat_CI      02b
+#export .TileFormat_IA      03b 
+#export .TileFormat_I       04b 
+
+#export .TileDepth_04       00b
+#export .TileDepth_08       01b
+#export .TileDepth_16       02b
+#export .TileDepth_32       03b     % technically exists but not for the current func
+
+#export .SpriteTablePointer 8008EFF0
+
+#define .BufferSize         00050000
+
+#reserve 00050000           $SkyLib_Image_Buffer   % 0004B000 = 307.200 Bytes | 320x240 RGBA-32 Image
+#export                     $SkyLib_Image_Buffer   % adding 00005000 Bytes for paper fnaf because of ui elements (327.680 total)
+
+#export:Data $Image_Buffer_Metadata { % 8 bytes, probably extended to 16 by SR | this needs to be updated on entry delete
+
+/% 0x00 %/ .BufferSize % buffer_space_total
+/% 0x04 %/ .BufferSize % current_free_space    
+}
+
+#export:Data $Active2D { % 32 Bytes / Entry @ 64 Entries -> 2048 bytes total
+
+/% 0x00 %/ 00000000     % anim_header*
+/% 0x04 %/ 0000s        % current_frame
+/% 0x06 %/ 00b          % fps_timer     (0 = 30, 1 = 15, 2 = 10, 3 = 7.5) | can potentially be combined?
+/% 0x07 %/ 00b          % opacity
+/% 0x08 %/ 0000s        % x_pos
+/% 0x0A %/ 0000s        % y_pos
+/% 0x0C %/ 00000000     % sprite_size
+/% 0x10 %/ 00000000     % image_buffer_offset | could be short?
+/% 0x14 %/ 0000s        % clip_x [s16]
+/% 0x16 %/ 0000s        % clip_y [s16]
+/% 0x18 %/ 0000s        % clip_width [u16]
+/% 0x1A %/ 0000s        % clip_height [u16, could be u8]
+/% 0x1C %/ 00b          % LOCK CURRENT FRAME FLAG | UNUSED(is it?) | maybe loopmode settings? or palette shift?
+/% 0x1D %/ 00b          % update_image_in_buffer_flag   | NOTE if you're deranged these three
+/% 0x1E %/ 00b          % buffer_alignment_offset       | could be combined into one byte. 
+/% 0x1F %/ 00b          % anim_ID                       | [0|000|0000] [flag|offset|id]
+
+0 0 0 0 0 0 0 0         % Entry # 1
+0 0 0 0 0 0 0 0         % Entry # 2
+0 0 0 0 0 0 0 0         % Entry # 3
+0 0 0 0 0 0 0 0         % Entry # 4
+0 0 0 0 0 0 0 0         % Entry # 5
+0 0 0 0 0 0 0 0         % Entry # 6
+0 0 0 0 0 0 0 0         % Entry # 7
+
+0 0 0 0 0 0 0 0         % Entry # 8
+0 0 0 0 0 0 0 0         % Entry # 9
+0 0 0 0 0 0 0 0         % Entry # A
+0 0 0 0 0 0 0 0         % Entry # B
+0 0 0 0 0 0 0 0         % Entry # C
+0 0 0 0 0 0 0 0         % Entry # D
+0 0 0 0 0 0 0 0         % Entry # E
+0 0 0 0 0 0 0 0         % Entry # F
+
+%%% 32
+0 0 0 0 0 0 0 0         % Entry # 10
+0 0 0 0 0 0 0 0         % Entry # 11
+0 0 0 0 0 0 0 0         % Entry # 12
+0 0 0 0 0 0 0 0         % Entry # 13
+0 0 0 0 0 0 0 0         % Entry # 14
+0 0 0 0 0 0 0 0         % Entry # 15
+0 0 0 0 0 0 0 0         % Entry # 16
+0 0 0 0 0 0 0 0         % Entry # 17
+
+0 0 0 0 0 0 0 0         % Entry # 18
+0 0 0 0 0 0 0 0         % Entry # 19
+0 0 0 0 0 0 0 0         % Entry # 1A
+0 0 0 0 0 0 0 0         % Entry # 1B
+0 0 0 0 0 0 0 0         % Entry # 1C
+0 0 0 0 0 0 0 0         % Entry # 1D
+0 0 0 0 0 0 0 0         % Entry # 1E
+0 0 0 0 0 0 0 0         % Entry # 1F
+
+%%% 48
+0 0 0 0 0 0 0 0         % Entry # 20
+0 0 0 0 0 0 0 0         % Entry # 21
+0 0 0 0 0 0 0 0         % Entry # 22
+0 0 0 0 0 0 0 0         % Entry # 23
+0 0 0 0 0 0 0 0         % Entry # 24
+0 0 0 0 0 0 0 0         % Entry # 25
+0 0 0 0 0 0 0 0         % Entry # 26
+0 0 0 0 0 0 0 0         % Entry # 27
+
+0 0 0 0 0 0 0 0         % Entry # 28
+0 0 0 0 0 0 0 0         % Entry # 29
+0 0 0 0 0 0 0 0         % Entry # 2A
+0 0 0 0 0 0 0 0         % Entry # 2B
+0 0 0 0 0 0 0 0         % Entry # 2C
+0 0 0 0 0 0 0 0         % Entry # 2D
+0 0 0 0 0 0 0 0         % Entry # 2E
+0 0 0 0 0 0 0 0         % Entry # 2F
+
+%%% 64
+0 0 0 0 0 0 0 0         % Entry # 30
+0 0 0 0 0 0 0 0         % Entry # 31
+0 0 0 0 0 0 0 0         % Entry # 32
+0 0 0 0 0 0 0 0         % Entry # 33
+0 0 0 0 0 0 0 0         % Entry # 34
+0 0 0 0 0 0 0 0         % Entry # 35
+0 0 0 0 0 0 0 0         % Entry # 36
+0 0 0 0 0 0 0 0         % Entry # 37
+
+0 0 0 0 0 0 0 0         % Entry # 38
+0 0 0 0 0 0 0 0         % Entry # 39
+0 0 0 0 0 0 0 0         % Entry # 3A
+0 0 0 0 0 0 0 0         % Entry # 3B
+0 0 0 0 0 0 0 0         % Entry # 3C
+0 0 0 0 0 0 0 0         % Entry # 3D
+0 0 0 0 0 0 0 0         % Entry # 3E
+0 0 0 0 0 0 0 0         % Entry # 3F
+}
+
+% Kinda deprecated tbh
+#export .cfxAttribute_FRAME_OFFSET      0004
+
+#export .cfxAttribute_OPACITY_OFFSET    0007
+
+#export .cfxAttribute_POSITION_OFFSET   0008
+#export .cfxAttribute_POSITION_OFFSET_Y 000A
+
+
+#export .cfxAttribute_CLIP_UL_OFFSET    0014
+#export .cfxAttribute_CLIP_LR_OFFSET    0018
+
+#export .cfxAttribute_SETTING_FRAMELOCK 001C % Should be read as short and set to 0x0101 when locking to assure image in dma buffer gets updated
+#export .cfxAttribute_SETTING_DMAUPDATE 001D
+
+% depr.
+#export .cfxAttribute_SIZE_WORD         0000
+#export .cfxAttribute_SIZE_SHORT        0001
+#export .cfxAttribute_SIZE_BYTE         0002
+
+
+%%% CLIPPING NOTES: Things dont start rendering on screen until x=4, y=0 or 1, h=238, w=316.5
+%%% clipwidths of 16*n+1 tend to be bugged, initial offset of 8 possible
+%%% BUG 16*n-1 or 16*n+1 (8 offset)
+%%% 64*n+1 offsets appear to render the last pixel of a 64x64 chunk straight up on the border
+%%% the 16*n kind shifts the entire last vertical line up by one, placing the top
+%%% pixel on the bottom
