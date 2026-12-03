@@ -1,0 +1,23 @@
+#export:Function $Function_GiveGoombario {
+    LIO t0, 8010F290
+    
+    ORI t1, R0, 1
+    SB t1, 001C (t0) % Goombario Get
+    SB t1, 001D (t0) % Goombario level
+    SB t1, 0012 (t0) % Goombario out
+
+    JR RA
+    ORI v0, r0, 2
+}
+
+#export:Function $Function_RemoveGoombario {
+    LIO t0, 8010F290
+    
+    ORI t1, R0, 0
+    SB t1, 001C (t0) % Goombario Get
+    SB t1, 001D (t0) % Goombario level
+    SB t1, 0012 (t0) % Goombario out
+
+    JR RA
+    ORI v0, r0, 2
+}
