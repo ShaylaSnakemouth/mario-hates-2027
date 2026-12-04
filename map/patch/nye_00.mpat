@@ -143,7 +143,7 @@
     Call DisablePlayerInput ( .True )
     
     Call ShowMessageAtScreenPos ( ~String:nye_00_ice_jump 000000A0 00000028 )
-    Call ShowChoice ( ~String:nye_item_choice )
+    Call ShowChoice ( ~String:nye_badge_choice )
     
     If *Var0 == 1`
         Call CloseMessage ()
@@ -172,7 +172,7 @@
     Call DisablePlayerInput ( .True )
     
     Call ShowMessageAtScreenPos ( ~String:nye_00_flame_smash 000000A0 00000028 )
-    Call ShowChoice ( ~String:nye_item_choice )
+    Call ShowChoice ( ~String:nye_badge_choice )
     
     If *Var0 == 1`
         Call CloseMessage ()

@@ -44,7 +44,7 @@ Uses 2 FP and 1 BP.[BR]
 [Yield][END]
 }
 
-#message:2F:(nye_item_choice)
+#message:2F:(nye_badge_choice)
 {
 [Style Choice pos=95,90 size=150,46]
 [StartChoice]
@@ -58,5 +58,47 @@ Uses 2 FP and 1 BP.[BR]
 [Style Left]
 Hiii[BR]
 [Wait][END]
+}
+
+#message:2F:(nye_02_hp_batch)
+{
+[Style Inspect]
+Take [Color:07]2 Super Shrooms[Color:00]?[BR]
+[Yield][END]
+}
+
+
+#message:2F:(nye_02_fp_batch)
+{
+[Style Inspect]
+Take [Color:07]2 Maple Syrups[Color:00]?[BR]
+[Yield][END]
+}
+
+
+#message:2F:(nye_02_balance_batch)
+{
+[Style Inspect]
+Take [Color:07]1 Honey Super[Color:00] and[BR]
+[Color:07]1 Fire Flower[Color:00]?[BR]
+[Yield][END]
+}
+
+
+#message:2F:(nye_02_fight_batch)
+{
+[Style Inspect]
+Take [Color:07]1 Fire Flower[Color:00] and[BR]
+[Color:07]1 Thunder Rage[Color:00]?[BR]
+[Yield][END]
+}
+
+#message:2F:(nye_item_choice)
+{
+[Style Choice pos=115,90 size=110,46]
+[StartChoice]
+[Option 0]Take[BR]
+[Option 1]Leave it[BR]
+[EndChoice cancel=1][End]
 }
 

@@ -383,6 +383,7 @@
 	% give starting stats
     If *MF_StatsGiven == .False
         Set *GF_Tutorial_SaveBlock .True
+		Set *GF_Tutorial_GotItem .True
         Call $Function_GivePlayerStartingStats (  )
         Set *MF_StatsGiven .True
 		Set *GB_StoryProgress 90

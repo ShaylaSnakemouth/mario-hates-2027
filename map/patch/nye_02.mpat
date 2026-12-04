@@ -12,6 +12,10 @@
     Exec  $Script_SetupColls
 	Exec  $Script_SetupMusic
 	Exec  $Script_EnterMap
+	Exec  $Script_MakeEntities
+	
+	% Testing only
+	Set *GF_Tutorial_GotItem .True
 	Return
 	End
 }
@@ -26,9 +30,49 @@
     End
 }
 
+#new:Script $Script_MakeEntities {
+	Call MakeItemEntity ( .Item:FireFlower ~Vec3d:Pos_Item_1 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:HoneySuper ~Vec3d:Pos_Item_1B .ItemSpawnMode:Decoration 00000000 )
+	
+	Call MakeItemEntity ( .Item:SuperShroom ~Vec3d:Pos_Item_2 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:SuperShroom ~Vec3d:Pos_Item_2B .ItemSpawnMode:Decoration 00000000 )
+	
+	Call MakeItemEntity ( .Item:FireFlower ~Vec3d:Pos_Item_3 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:ThunderRage ~Vec3d:Pos_Item_3B .ItemSpawnMode:Decoration 00000000 )
+	
+	Call MakeItemEntity ( .Item:MapleSyrup ~Vec3d:Pos_Item_4 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:MapleSyrup ~Vec3d:Pos_Item_4B .ItemSpawnMode:Decoration 00000000 )
+	Return
+	End
+}
+
 #new:Script $Script_GetItem_1
 {
+    Call DisablePlayerInput ( .True )
+    
+    Call ShowMessageAtScreenPos ( ~String:nye_02_balance_batch 000000A0 00000028 )
+    Call ShowChoice ( ~String:nye_item_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
+    % Thread
+    %     Wait 4`
+    %     Call RemoveItemEntity ( .ItemEntity:IceStomp )
+    % EndThread
+    
+    Call ShowGotItem   ( .Item:HoneySuper .True 00000000 )
+    Call AddItem ( .Item:HoneySuper *Var0 )
+    Call ShowGotItem   ( .Item:FireFlower .True 00000000 )
+    Call AddItem ( .Item:FireFlower *Var0 )
+    
 	Exec $Script_Trap_Cutscene
+	Wait 1`
+    Call DisablePlayerInput ( .False )
 	Unbind
 	Return
 	End
