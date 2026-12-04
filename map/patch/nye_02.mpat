@@ -31,22 +31,97 @@
 }
 
 #new:Script $Script_MakeEntities {
-	Call MakeItemEntity ( .Item:FireFlower ~Vec3d:Pos_Item_1 .ItemSpawnMode:Decoration 00000000 )
-	Call MakeItemEntity ( .Item:HoneySuper ~Vec3d:Pos_Item_1B .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:SuperShroom ~Vec3d:Pos_Item_1 .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[0] *Var0
+	Call MakeItemEntity ( .Item:SuperShroom ~Vec3d:Pos_Item_1B .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[1] *Var0
 	
-	Call MakeItemEntity ( .Item:SuperShroom ~Vec3d:Pos_Item_2 .ItemSpawnMode:Decoration 00000000 )
-	Call MakeItemEntity ( .Item:SuperShroom ~Vec3d:Pos_Item_2B .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:MapleSyrup ~Vec3d:Pos_Item_2 .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[2] *Var0
+	Call MakeItemEntity ( .Item:MapleSyrup ~Vec3d:Pos_Item_2B .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[3] *Var0
 	
 	Call MakeItemEntity ( .Item:FireFlower ~Vec3d:Pos_Item_3 .ItemSpawnMode:Decoration 00000000 )
-	Call MakeItemEntity ( .Item:ThunderRage ~Vec3d:Pos_Item_3B .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[4] *Var0
+	Call MakeItemEntity ( .Item:HoneySuper ~Vec3d:Pos_Item_3B .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[5] *Var0
 	
-	Call MakeItemEntity ( .Item:MapleSyrup ~Vec3d:Pos_Item_4 .ItemSpawnMode:Decoration 00000000 )
-	Call MakeItemEntity ( .Item:MapleSyrup ~Vec3d:Pos_Item_4B .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:FireFlower ~Vec3d:Pos_Item_4 .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[6] *Var0
+	Call MakeItemEntity ( .Item:ThunderRage ~Vec3d:Pos_Item_4B .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[7] *Var0
+	
 	Return
 	End
 }
 
 #new:Script $Script_GetItem_1
+{
+    Call DisablePlayerInput ( .True )
+    
+    Call ShowMessageAtScreenPos ( ~String:nye_02_hp_batch 000000A0 00000028 )
+    Call ShowChoice ( ~String:nye_item_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
+    Thread
+        Wait 4`
+        Call RemoveItemEntity ( *MapVar[0] )
+        Call RemoveItemEntity ( *MapVar[1] )
+    EndThread
+    
+    Call ShowGotItem   ( .Item:SuperShroom .True 00000000 )
+    Call AddItem ( .Item:SuperShroom *Var0 )
+    Call ShowGotItem   ( .Item:SuperShroom .True 00000000 )
+    Call AddItem ( .Item:SuperShroom *Var0 )
+    
+	Exec $Script_Trap_Cutscene
+	Wait 1`
+    Call DisablePlayerInput ( .False )
+	Unbind
+	Return
+	End
+}
+
+#new:Script $Script_GetItem_2
+{
+    Call DisablePlayerInput ( .True )
+    
+    Call ShowMessageAtScreenPos ( ~String:nye_02_fp_batch 000000A0 00000028 )
+    Call ShowChoice ( ~String:nye_item_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
+    Thread
+        Wait 4`
+        Call RemoveItemEntity ( *MapVar[2] )
+        Call RemoveItemEntity ( *MapVar[3] )
+    EndThread
+    
+    Call ShowGotItem   ( .Item:MapleSyrup .True 00000000 )
+    Call AddItem ( .Item:MapleSyrup *Var0 )
+    Call ShowGotItem   ( .Item:MapleSyrup .True 00000000 )
+    Call AddItem ( .Item:MapleSyrup *Var0 )
+    
+	Exec $Script_Trap_Cutscene
+	Wait 1`
+    Call DisablePlayerInput ( .False )
+	Unbind
+	Return
+	End
+}
+
+#new:Script $Script_GetItem_3
 {
     Call DisablePlayerInput ( .True )
     
@@ -60,15 +135,16 @@
     EndIf
     Call CloseMessage ()
     
-    % Thread
-    %     Wait 4`
-    %     Call RemoveItemEntity ( .ItemEntity:IceStomp )
-    % EndThread
+    Thread
+        Wait 4`
+        Call RemoveItemEntity ( *MapVar[4] )
+        Call RemoveItemEntity ( *MapVar[5] )
+    EndThread
     
-    Call ShowGotItem   ( .Item:HoneySuper .True 00000000 )
-    Call AddItem ( .Item:HoneySuper *Var0 )
     Call ShowGotItem   ( .Item:FireFlower .True 00000000 )
     Call AddItem ( .Item:FireFlower *Var0 )
+    Call ShowGotItem   ( .Item:HoneySuper .True 00000000 )
+    Call AddItem ( .Item:HoneySuper *Var0 )
     
 	Exec $Script_Trap_Cutscene
 	Wait 1`
@@ -78,25 +154,34 @@
 	End
 }
 
-#new:Script $Script_GetItem_2
-{
-	Exec $Script_Trap_Cutscene
-	Unbind
-	Return
-	End
-}
-
-#new:Script $Script_GetItem_3
-{
-	Exec $Script_Trap_Cutscene
-	Unbind
-	Return
-	End
-}
-
 #new:Script $Script_GetItem_4
 {
+    Call DisablePlayerInput ( .True )
+    
+    Call ShowMessageAtScreenPos ( ~String:nye_02_fight_batch 000000A0 00000028 )
+    Call ShowChoice ( ~String:nye_item_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
+    Thread
+        Wait 4`
+        Call RemoveItemEntity ( *MapVar[6] )
+        Call RemoveItemEntity ( *MapVar[7] )
+    EndThread
+    
+    Call ShowGotItem   ( .Item:FireFlower .True 00000000 )
+    Call AddItem ( .Item:FireFlower *Var0 )
+    Call ShowGotItem   ( .Item:ThunderRage .True 00000000 )
+    Call AddItem ( .Item:ThunderRage *Var0 )
+    
 	Exec $Script_Trap_Cutscene
+	Wait 1`
+    Call DisablePlayerInput ( .False )
 	Unbind
 	Return
 	End

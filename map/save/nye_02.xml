@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_02" author="unnamed" textures="isk_tex">
 	<Editor>
-		<Camera pos="346.767548,50.084202,128.194748" pitch="25.599976" yaw="23.998951"/>
-		<Camera pos="336.191406,65536.000000,67.069450"/>
+		<Camera pos="273.075012,92.284454,235.312775" pitch="18.079987" yaw="350.559204"/>
+		<Camera pos="210.244339,65536.000000,50.613312"/>
 		<Camera pos="65536.000000,78.755188,-14.496265"/>
-		<Camera pos="-81.200691,9.858009,65536.000000"/>
+		<Camera pos="194.434830,11.189367,65536.000000"/>
 	</Editor>
 	<ModelTree>
-		<Node name="Root" id="3B">
+		<Node name="Root" id="3D">
 			<Node name="Stage" id="0"/>
 			<Node name="Exit_North" id="1"/>
 			<Node name="Exit_East" id="3">
@@ -71,6 +71,8 @@
 			<Node name="Split Model" id="38"/>
 			<Node name="Split Model" id="39"/>
 			<Node name="Split Model" id="3A"/>
+			<Node name="Split Model" id="3B"/>
+			<Node name="Split Model" id="3C"/>
 		</Node>
 	</ModelTree>
 	<ColliderTree>
@@ -83,15 +85,16 @@
 			<Node name="MeshCollider" id="5"/>
 			<Node name="MeshCollider" id="6"/>
 			<Node name="MeshCollider" id="7"/>
-			<Node name="Item_1_Coll" id="8"/>
-			<Node name="Item_2_Coll" id="9"/>
-			<Node name="Item_3_Coll" id="A"/>
-			<Node name="Item_4_Coll" id="B"/>
+			<Node name="Item_3_Coll" id="8"/>
+			<Node name="Item_4_Coll" id="9"/>
+			<Node name="Item_1_Coll" id="A"/>
+			<Node name="Item_2_Coll" id="B"/>
 		</Node>
 	</ColliderTree>
 	<ZoneTree>
-		<Node name="Root" id="1">
+		<Node name="Root" id="2">
 			<Node name="hallwayZone" id="0"/>
+			<Node name="itemsZone" id="1"/>
 		</Node>
 	</ZoneTree>
 	<MarkerTree>
@@ -99,20 +102,20 @@
 			<Node name="Entrances" id="0">
 				<Node name="Entry0" id="FFFFFFFF"/>
 			</Node>
-			<Node name="Pos_Item_1" id="1"/>
-			<Node name="Pos_Item_2" id="2"/>
-			<Node name="Pos_Item_3" id="3"/>
-			<Node name="Pos_Item_4" id="4"/>
+			<Node name="Pos_Item_3" id="1"/>
+			<Node name="Pos_Item_1" id="2"/>
+			<Node name="Pos_Item_4" id="3"/>
+			<Node name="Pos_Item_2" id="4"/>
 			<Node name="Pos_Dust_FX_1" id="5"/>
 			<Node name="Pos_Dust_FX_2" id="6"/>
 			<Node name="Pos_Dust_FX_3" id="7"/>
 			<Node name="Pos_Dust_FX_4" id="8"/>
 			<Node name="Pos_Mario_Escape_To" id="9"/>
 			<Node name="Pos_MarioWalkTo" id="A"/>
-			<Node name="Pos_Item_1B" id="B"/>
-			<Node name="Pos_Item_3B" id="C"/>
-			<Node name="Pos_Item_2B" id="D"/>
-			<Node name="Pos_Item_4B" id="E"/>
+			<Node name="Pos_Item_3B" id="B"/>
+			<Node name="Pos_Item_4B" id="C"/>
+			<Node name="Pos_Item_1B" id="D"/>
+			<Node name="Pos_Item_2B" id="E"/>
 		</Node>
 	</MarkerTree>
 	<LightSets>
@@ -121,13 +124,55 @@
 	</LightSets>
 	<Models>
 		<Model ver="2" type="ROOT" lightset="0">
-			<MapObject name="Root" id="3B"/>
-			<BoundingBox empty="false" min="-400,-100,-84" max="537,208,76"/>
+			<MapObject name="Root" id="3D"/>
+			<BoundingBox empty="false" min="-400,-100,-84" max="537,208,75"/>
 			<PropertyList>
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="3A"/>
+			<MapObject name="Split Model" id="3C"/>
+			<ShapeMesh ver="3" texture="isk_kabe_htif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="251,0,-51" uv="-382,-38" rgba="71,64,162,255"/>
+							<Vertex xyz="262,0,-75" uv="-766,-38" rgba="71,64,162,255"/>
+							<Vertex xyz="251,5,-51" uv="-382,220" rgba="71,64,162,255"/>
+							<Vertex xyz="251,0,-51" uv="-382,-38" rgba="107,106,211,255"/>
+							<Vertex xyz="251,10,-51" uv="-382,484" rgba="107,106,211,255"/>
+							<Vertex xyz="233,10,-51" uv="382,484" rgba="107,106,211,255"/>
+							<Vertex xyz="233,0,-51" uv="382,-38" rgba="107,106,211,255"/>
+							<Vertex xyz="224,10,-75" uv="766,484" rgba="71,64,162,255"/>
+							<Vertex xyz="224,0,-75" uv="766,-38" rgba="71,64,162,255"/>
+							<Vertex xyz="233,5,-51" uv="382,220" rgba="71,64,162,255"/>
+							<Vertex xyz="233,10,-51" uv="382,484" rgba="71,64,162,255"/>
+							<Vertex xyz="262,10,-75" uv="-766,484" rgba="71,64,162,255"/>
+							<Vertex xyz="251,10,-51" uv="-382,484" rgba="71,64,162,255"/>
+							<Vertex xyz="233,0,-51" uv="382,-38" rgba="71,64,162,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="3,5,6"/>
+							<Triangle ijk="7,8,9"/>
+							<Triangle ijk="7,9,10"/>
+							<Triangle ijk="1,11,12"/>
+							<Triangle ijk="1,12,2"/>
+							<Triangle ijk="8,13,9"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Split Model" id="3B"/>
 			<ShapeMesh ver="3" texture="isk_blocktif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -135,18 +180,22 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="387,15,76" uv="1524,510" rgba="44,41,92,255"/>
-							<Vertex xyz="377,15,51" uv="1434,499" rgba="44,41,92,255"/>
-							<Vertex xyz="362,15,51" uv="1256,499" rgba="44,41,92,255"/>
-							<Vertex xyz="353,15,76" uv="1166,510" rgba="44,41,92,255"/>
-							<Vertex xyz="387,7,76" uv="1806,0" rgba="0,0,0,255"/>
-							<Vertex xyz="387,15,76" uv="1806,512" rgba="0,0,0,255"/>
-							<Vertex xyz="353,15,76" uv="1217,512" rgba="0,0,0,255"/>
-							<Vertex xyz="353,7,76" uv="1217,0" rgba="0,0,0,255"/>
-							<Vertex xyz="387,-1,76" uv="-382,-38" rgba="0,0,0,255"/>
-							<Vertex xyz="387,7,76" uv="-382,484" rgba="0,0,0,255"/>
-							<Vertex xyz="353,7,76" uv="382,484" rgba="0,0,0,255"/>
-							<Vertex xyz="353,-1,76" uv="382,-38" rgba="0,0,0,255"/>
+							<Vertex xyz="262,19,-75" uv="1524,510" rgba="44,41,92,255"/>
+							<Vertex xyz="224,19,-75" uv="1166,510" rgba="44,41,92,255"/>
+							<Vertex xyz="233,19,-51" uv="1256,499" rgba="44,41,92,255"/>
+							<Vertex xyz="251,19,-51" uv="1434,499" rgba="44,41,92,255"/>
+							<Vertex xyz="233,10,-51" uv="1167,0" rgba="71,64,162,255"/>
+							<Vertex xyz="233,19,-51" uv="1167,512" rgba="71,64,162,255"/>
+							<Vertex xyz="224,19,-75" uv="831,512" rgba="71,64,162,255"/>
+							<Vertex xyz="224,10,-75" uv="831,0" rgba="71,64,162,255"/>
+							<Vertex xyz="251,10,-51" uv="1520,0" rgba="107,106,211,255"/>
+							<Vertex xyz="251,19,-51" uv="1520,512" rgba="107,106,211,255"/>
+							<Vertex xyz="233,19,-51" uv="1167,512" rgba="107,106,211,255"/>
+							<Vertex xyz="233,10,-51" uv="1167,0" rgba="107,106,211,255"/>
+							<Vertex xyz="262,10,-75" uv="1813,0" rgba="71,64,162,255"/>
+							<Vertex xyz="262,19,-75" uv="1813,512" rgba="71,64,162,255"/>
+							<Vertex xyz="251,19,-51" uv="1520,512" rgba="71,64,162,255"/>
+							<Vertex xyz="251,10,-51" uv="1520,0" rgba="71,64,162,255"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -155,6 +204,50 @@
 							<Triangle ijk="4,6,7"/>
 							<Triangle ijk="8,9,10"/>
 							<Triangle ijk="8,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="12,14,15"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Split Model" id="3A"/>
+			<ShapeMesh ver="3" texture="isk_kabe_htif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="211,0,-51" uv="-382,-38" rgba="71,64,162,255"/>
+							<Vertex xyz="222,0,-75" uv="-766,-38" rgba="71,64,162,255"/>
+							<Vertex xyz="211,5,-51" uv="-382,220" rgba="71,64,162,255"/>
+							<Vertex xyz="211,0,-51" uv="-382,-38" rgba="107,106,211,255"/>
+							<Vertex xyz="211,10,-51" uv="-382,484" rgba="107,106,211,255"/>
+							<Vertex xyz="193,10,-51" uv="382,484" rgba="107,106,211,255"/>
+							<Vertex xyz="193,0,-51" uv="382,-38" rgba="107,106,211,255"/>
+							<Vertex xyz="184,10,-75" uv="766,484" rgba="71,64,162,255"/>
+							<Vertex xyz="184,0,-75" uv="766,-38" rgba="71,64,162,255"/>
+							<Vertex xyz="193,5,-51" uv="382,220" rgba="71,64,162,255"/>
+							<Vertex xyz="193,10,-51" uv="382,484" rgba="71,64,162,255"/>
+							<Vertex xyz="222,10,-75" uv="-766,484" rgba="71,64,162,255"/>
+							<Vertex xyz="211,10,-51" uv="-382,484" rgba="71,64,162,255"/>
+							<Vertex xyz="193,0,-51" uv="382,-38" rgba="71,64,162,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="3,5,6"/>
+							<Triangle ijk="7,8,9"/>
+							<Triangle ijk="7,9,10"/>
+							<Triangle ijk="1,11,12"/>
+							<Triangle ijk="1,12,2"/>
+							<Triangle ijk="8,13,9"/>
 						</TriangleList>
 					</TriangleBatch>
 				</DisplayList>
@@ -173,26 +266,32 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="346,15,76" uv="1524,510" rgba="44,41,92,255"/>
-							<Vertex xyz="321,15,51" uv="1256,499" rgba="44,41,92,255"/>
-							<Vertex xyz="312,15,76" uv="1166,510" rgba="44,41,92,255"/>
-							<Vertex xyz="336,15,51" uv="1434,499" rgba="44,41,92,255"/>
-							<Vertex xyz="346,-1,76" uv="-382,-38" rgba="0,0,0,255"/>
-							<Vertex xyz="346,7,76" uv="-382,484" rgba="0,0,0,255"/>
-							<Vertex xyz="312,7,76" uv="382,484" rgba="0,0,0,255"/>
-							<Vertex xyz="312,-1,76" uv="382,-38" rgba="0,0,0,255"/>
-							<Vertex xyz="346,7,76" uv="1806,0" rgba="0,0,0,255"/>
-							<Vertex xyz="312,15,76" uv="1217,512" rgba="0,0,0,255"/>
-							<Vertex xyz="312,7,76" uv="1217,0" rgba="0,0,0,255"/>
-							<Vertex xyz="346,15,76" uv="1806,512" rgba="0,0,0,255"/>
+							<Vertex xyz="222,19,-75" uv="1524,510" rgba="44,41,92,255"/>
+							<Vertex xyz="184,19,-75" uv="1166,510" rgba="44,41,92,255"/>
+							<Vertex xyz="193,19,-51" uv="1256,499" rgba="44,41,92,255"/>
+							<Vertex xyz="211,19,-51" uv="1434,499" rgba="44,41,92,255"/>
+							<Vertex xyz="193,10,-51" uv="1167,0" rgba="71,64,162,255"/>
+							<Vertex xyz="193,19,-51" uv="1167,512" rgba="71,64,162,255"/>
+							<Vertex xyz="184,19,-75" uv="831,512" rgba="71,64,162,255"/>
+							<Vertex xyz="184,10,-75" uv="831,0" rgba="71,64,162,255"/>
+							<Vertex xyz="211,10,-51" uv="1520,0" rgba="107,106,211,255"/>
+							<Vertex xyz="211,19,-51" uv="1520,512" rgba="107,106,211,255"/>
+							<Vertex xyz="193,19,-51" uv="1167,512" rgba="107,106,211,255"/>
+							<Vertex xyz="193,10,-51" uv="1167,0" rgba="107,106,211,255"/>
+							<Vertex xyz="222,10,-75" uv="1813,0" rgba="71,64,162,255"/>
+							<Vertex xyz="222,19,-75" uv="1813,512" rgba="71,64,162,255"/>
+							<Vertex xyz="211,19,-51" uv="1520,512" rgba="71,64,162,255"/>
+							<Vertex xyz="211,10,-51" uv="1520,0" rgba="71,64,162,255"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
-							<Triangle ijk="0,3,1"/>
+							<Triangle ijk="0,2,3"/>
 							<Triangle ijk="4,5,6"/>
 							<Triangle ijk="4,6,7"/>
 							<Triangle ijk="8,9,10"/>
-							<Triangle ijk="8,11,9"/>
+							<Triangle ijk="8,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="12,14,15"/>
 						</TriangleList>
 					</TriangleBatch>
 				</DisplayList>
@@ -3459,19 +3558,21 @@
 			<HitObject type="ROOT"/>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_4_Coll" id="B"/>
+			<MapObject name="Item_2_Coll" id="B" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
 					<VertexTable>
-						<Vertex xyz="377,99,51" uv="969,1600"/>
-						<Vertex xyz="387,99,76" uv="544,1600"/>
-						<Vertex xyz="387,-1,76" uv="544,0"/>
-						<Vertex xyz="377,-1,51" uv="969,0"/>
-						<Vertex xyz="362,99,51" uv="1241,1600"/>
-						<Vertex xyz="362,-1,51" uv="1241,0"/>
-						<Vertex xyz="353,99,76" uv="1661,1600"/>
-						<Vertex xyz="353,-1,76" uv="1661,0"/>
+						<Vertex xyz="233,100,-51" uv="410,1600"/>
+						<Vertex xyz="224,100,-75" uv="0,1600"/>
+						<Vertex xyz="224,0,-75"/>
+						<Vertex xyz="233,0,-51" uv="410,0"/>
+						<Vertex xyz="251,100,-51" uv="698,1600"/>
+						<Vertex xyz="251,0,-51" uv="698,0"/>
+						<Vertex xyz="262,100,-75" uv="1120,1600"/>
+						<Vertex xyz="262,0,-75" uv="1120,0"/>
+						<Vertex xyz="224,100,-75" uv="1728,1600"/>
+						<Vertex xyz="224,0,-75" uv="1728,0"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -3480,24 +3581,28 @@
 						<Triangle ijk="3,5,4"/>
 						<Triangle ijk="6,4,5"/>
 						<Triangle ijk="5,7,6"/>
+						<Triangle ijk="8,6,7"/>
+						<Triangle ijk="7,9,8"/>
 					</TriangleList>
 				</TriangleBatch>
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_3_Coll" id="A"/>
+			<MapObject name="Item_1_Coll" id="A" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
 					<VertexTable>
-						<Vertex xyz="336,99,51" uv="969,1600"/>
-						<Vertex xyz="346,99,76" uv="544,1600"/>
-						<Vertex xyz="346,-1,76" uv="544,0"/>
-						<Vertex xyz="336,-1,51" uv="969,0"/>
-						<Vertex xyz="321,99,51" uv="1241,1600"/>
-						<Vertex xyz="321,-1,51" uv="1241,0"/>
-						<Vertex xyz="312,99,76" uv="1661,1600"/>
-						<Vertex xyz="312,-1,76" uv="1661,0"/>
+						<Vertex xyz="193,100,-51" uv="410,1600"/>
+						<Vertex xyz="184,100,-75" uv="0,1600"/>
+						<Vertex xyz="184,0,-75"/>
+						<Vertex xyz="193,0,-51" uv="410,0"/>
+						<Vertex xyz="211,100,-51" uv="698,1600"/>
+						<Vertex xyz="211,0,-51" uv="698,0"/>
+						<Vertex xyz="222,100,-75" uv="1120,1600"/>
+						<Vertex xyz="222,0,-75" uv="1120,0"/>
+						<Vertex xyz="184,100,-75" uv="1728,1600"/>
+						<Vertex xyz="184,0,-75" uv="1728,0"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -3506,12 +3611,14 @@
 						<Triangle ijk="3,5,4"/>
 						<Triangle ijk="6,4,5"/>
 						<Triangle ijk="5,7,6"/>
+						<Triangle ijk="8,6,7"/>
+						<Triangle ijk="7,9,8"/>
 					</TriangleList>
 				</TriangleBatch>
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_2_Coll" id="9"/>
+			<MapObject name="Item_4_Coll" id="9" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3537,7 +3644,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item_1_Coll" id="8"/>
+			<MapObject name="Item_3_Coll" id="8" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3563,7 +3670,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="7"/>
+			<MapObject name="MeshCollider" id="7" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3815,7 +3922,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="6"/>
+			<MapObject name="MeshCollider" id="6" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3843,7 +3950,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="5"/>
+			<MapObject name="MeshCollider" id="5" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -3986,30 +4093,12 @@
 						<Vertex xyz="383,100,-75" uv="-4218,1632" rgba="97,97,254,255"/>
 						<Vertex xyz="383,0,-75" uv="-3382,-16" rgba="44,41,92,255"/>
 						<Vertex xyz="394,0,-75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="343,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="358,100,75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="358,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="308,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="318,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="308,0,75" uv="-3382,-16" rgba="44,41,92,255"/>
 						<Vertex xyz="-195,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="308,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="-195,0,75" uv="-3382,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="308,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="318,100,75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="318,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="383,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
 						<Vertex xyz="394,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="383,0,75" uv="-3382,-16" rgba="44,41,92,255"/>
+						<Vertex xyz="-195,0,75" uv="-3382,-16" rgba="44,41,92,255"/>
 						<Vertex xyz="-195,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="308,100,75" uv="-6286,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="308,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="383,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
 						<Vertex xyz="394,100,75" uv="-6286,1632" rgba="97,97,254,255"/>
 						<Vertex xyz="394,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="343,100,75" uv="-4218,1632" rgba="97,97,254,255"/>
-						<Vertex xyz="358,0,75" uv="-7166,-16" rgba="44,41,92,255"/>
-						<Vertex xyz="343,0,75" uv="-3382,-16" rgba="44,41,92,255"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -4060,18 +4149,12 @@
 						<Triangle ijk="135,136,137"/>
 						<Triangle ijk="138,139,140"/>
 						<Triangle ijk="141,142,143"/>
-						<Triangle ijk="144,145,146"/>
-						<Triangle ijk="147,148,149"/>
-						<Triangle ijk="150,151,152"/>
-						<Triangle ijk="153,154,155"/>
-						<Triangle ijk="156,157,158"/>
-						<Triangle ijk="159,160,161"/>
 					</TriangleList>
 				</TriangleBatch>
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Trapdoor_coll" id="4"/>
+			<MapObject name="Trapdoor_coll" id="4" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4091,7 +4174,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="3"/>
+			<MapObject name="MeshCollider" id="3" hidden="true"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -4149,21 +4232,42 @@
 	</Colliders>
 	<Zones>
 		<Zone ver="0">
-			<MapObject name="Root" id="1"/>
+			<MapObject name="Root" id="2"/>
 			<HitObject type="ROOT"/>
 		</Zone>
 		<Zone ver="0">
-			<MapObject name="hallwayZone" id="0" hidden="true"/>
+			<MapObject name="itemsZone" id="1"/>
+			<HitObject type="HIT"/>
+			<HitMesh ver="0">
+				<TriangleBatch ver="0">
+					<VertexTable>
+						<Vertex xyz="153,0,-200" uv="484,-3582" rgba="110,110,220,255"/>
+						<Vertex xyz="581,0,200" uv="-540,3583" rgba="175,175,241,255"/>
+						<Vertex xyz="581,0,-200" uv="484,3583" rgba="110,110,220,255"/>
+						<Vertex xyz="153,0,-200" uv="484,-3582" rgba="110,110,220,255"/>
+						<Vertex xyz="153,0,200" uv="-540,-3582" rgba="175,175,241,255"/>
+						<Vertex xyz="581,0,200" uv="-540,3583" rgba="175,175,241,255"/>
+					</VertexTable>
+					<TriangleList>
+						<Triangle ijk="0,1,2"/>
+						<Triangle ijk="3,4,5"/>
+					</TriangleList>
+				</TriangleBatch>
+			</HitMesh>
+			<Camera type="TYPE_4" flag="false" boomLength="400.000000" boomPitch="14.000000" viewPitch="-5.000000" posA="300,0,62" posB="300,0,0" posC="10,0,10"/>
+		</Zone>
+		<Zone ver="0">
+			<MapObject name="hallwayZone" id="0"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
 					<VertexTable>
 						<Vertex xyz="-500,0,-200" uv="484,-3582" rgba="110,110,220,255"/>
-						<Vertex xyz="500,0,200" uv="-540,3583" rgba="175,175,241,255"/>
-						<Vertex xyz="500,0,-200" uv="484,3583" rgba="110,110,220,255"/>
+						<Vertex xyz="153,0,200" uv="-540,3583" rgba="175,175,241,255"/>
+						<Vertex xyz="153,0,-200" uv="484,3583" rgba="110,110,220,255"/>
 						<Vertex xyz="-500,0,-200" uv="484,-3582" rgba="110,110,220,255"/>
 						<Vertex xyz="-500,0,200" uv="-540,-3582" rgba="175,175,241,255"/>
-						<Vertex xyz="500,0,200" uv="-540,3583" rgba="175,175,241,255"/>
+						<Vertex xyz="153,0,200" uv="-540,3583" rgba="175,175,241,255"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -4178,53 +4282,53 @@
 		<Marker ver="6" type="Root">
 			<MapObject name="Root" id="F"/>
 		</Marker>
-		<Marker ver="6" type="Position" pos="375,16,71" yaw="0.000000">
-			<MapObject name="Pos_Item_4B" id="E" hidden="true"/>
+		<Marker ver="6" type="Position" pos="245,20,-56" yaw="0.000000">
+			<MapObject name="Pos_Item_2B" id="E"/>
 		</Marker>
-		<Marker ver="6" type="Position" pos="333,16,71" yaw="0.000000">
-			<MapObject name="Pos_Item_2B" id="D" hidden="true"/>
+		<Marker ver="6" type="Position" pos="205,20,-56" yaw="0.000000">
+			<MapObject name="Pos_Item_1B" id="D"/>
 		</Marker>
-		<Marker ver="6" type="Position" pos="373,20,-57" yaw="0.000000">
-			<MapObject name="Pos_Item_3B" id="C" hidden="true"/>
+		<Marker ver="6" type="Position" pos="374,20,-57" yaw="0.000000">
+			<MapObject name="Pos_Item_4B" id="C"/>
 		</Marker>
-		<Marker ver="6" type="Position" pos="335,20,-57" yaw="0.000000">
-			<MapObject name="Pos_Item_1B" id="B" hidden="true"/>
+		<Marker ver="6" type="Position" pos="334,20,-57" yaw="0.000000">
+			<MapObject name="Pos_Item_3B" id="B"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="384,0,0" yaw="90.000000">
-			<MapObject name="Pos_MarioWalkTo" id="A" hidden="true"/>
+			<MapObject name="Pos_MarioWalkTo" id="A"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="-135,0,0" yaw="90.000000">
-			<MapObject name="Pos_Mario_Escape_To" id="9" hidden="true"/>
+			<MapObject name="Pos_Mario_Escape_To" id="9"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="394,0,-40" yaw="90.000000">
-			<MapObject name="Pos_Dust_FX_4" id="8" hidden="true"/>
+			<MapObject name="Pos_Dust_FX_4" id="8"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="394,0,40" yaw="90.000000">
-			<MapObject name="Pos_Dust_FX_3" id="7" hidden="true"/>
+			<MapObject name="Pos_Dust_FX_3" id="7"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="-200,0,-40" yaw="90.000000">
-			<MapObject name="Pos_Dust_FX_2" id="6" hidden="true"/>
+			<MapObject name="Pos_Dust_FX_2" id="6"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="-200,0,40" yaw="90.000000">
-			<MapObject name="Pos_Dust_FX_1" id="5" hidden="true"/>
+			<MapObject name="Pos_Dust_FX_1" id="5"/>
 		</Marker>
-		<Marker ver="6" type="Position" pos="368,16,60" yaw="0.000000">
-			<MapObject name="Pos_Item_4" id="4" hidden="true"/>
+		<Marker ver="6" type="Position" pos="238,20,-69" yaw="0.000000">
+			<MapObject name="Pos_Item_2" id="4"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="365,20,-72" yaw="0.000000">
-			<MapObject name="Pos_Item_3" id="3" hidden="true"/>
+			<MapObject name="Pos_Item_4" id="3"/>
 		</Marker>
-		<Marker ver="6" type="Position" pos="325,16,60" yaw="0.000000">
-			<MapObject name="Pos_Item_2" id="2" hidden="true"/>
+		<Marker ver="6" type="Position" pos="197,20,-69" yaw="0.000000">
+			<MapObject name="Pos_Item_1" id="2"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="323,20,-72" yaw="0.000000">
-			<MapObject name="Pos_Item_1" id="1" hidden="true"/>
+			<MapObject name="Pos_Item_3" id="1"/>
 		</Marker>
 		<Marker ver="6" type="Group">
 			<MapObject name="Entrances" id="0"/>
 		</Marker>
 		<Marker ver="6" type="Entry" pos="-169,0,0" yaw="90.000000">
-			<MapObject name="Entry0" id="FFFFFFFF" hidden="true"/>
+			<MapObject name="Entry0" id="FFFFFFFF"/>
 		</Marker>
 	</Markers>
 	<ScriptData>
