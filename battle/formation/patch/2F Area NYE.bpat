@@ -2,7 +2,7 @@
 #import enemy/0C_Tutankoopa.bpat
 
 #new:FormationTable $FormationTable_NYE {
-    "2027Boss" 1` $Formation_00 $Stage_Nye00 00000000
+    "2027Boss" 4` $Formation_00 $Stage_Nye00 00000000
     "Rex" 2` $Formation_01 $Stage_Nye01 00000000
     "Tutankoopa" 1` $Formation_02 $Stage_Nye02 00000000
     "Bowser" 1` $Formation_03 $Stage_Nye03 00000000
@@ -74,6 +74,7 @@
     Exec $Script_SetupTexturePan
     % Exec $Script_RouletteSpin
     Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .False )
+    Call SetBattleVar ( 3 .False ) % wheel disabled
     Return
     End
 }
@@ -100,9 +101,9 @@
 
 
 #new:Formation $Formation_00 {
-    % $Two  00000000 0000000A 00000000 00000000 00000000 00000000
-    % $Zero 00000001 00000009 00000000 00000000 00000000 00000000
-    % $Two  00000002 00000008 00000000 00000000 00000000 00000000
+    $Two  00000000 0000000A 00000000 00000000 00000000 00000000
+    $Zero 00000001 00000009 00000000 00000000 00000000 00000000
+    $Two  00000002 00000008 00000000 00000000 00000000 00000000
     $Seven 00000003 00000007 00000000 00000000 00000000 00000000
 }
 
@@ -722,12 +723,12 @@
         Call SetBattleVar ( 2 2 )
         ExecWait $Script_Attack_Firework
     Case <= 80`
-        Call SetActorVar ( .Actor:Self 0` 5` )
+        Call SetActorVar ( .Actor:Self 0` 2` )
         ExecWait $Script_Attack_Jump
     Case <= 100`
         Call GetBattleVar ( 1 *Var0 )
         If *Var0 == 1
-            Call SetActorVar ( .Actor:Self 0` 5` )
+            Call SetActorVar ( .Actor:Self 0` 2` )
             ExecWait $Script_Attack_Jump
             Return
         EndIf
@@ -746,7 +747,7 @@
         Call SetBattleVar ( 2 0 )
         ExecWait $Script_Attack_Firework
     Case <= 80`
-        Call SetActorVar ( .Actor:Self 0` 5` )
+        Call SetActorVar ( .Actor:Self 0` 2` )
         ExecWait $Script_Attack_Jump
     Case <= 120`
         ExecWait $Script_Attack_ZeroHeal
@@ -756,23 +757,14 @@
 }
 
 #new:Script $Script_TakeTurn_Seven {
-    Call RandInt ( 120` *Var0 )
-    Set *Var0 120`
-    Switch *Var0
-    Case <= 40`
-        Call SetBattleVar ( 2 5 )
-        ExecWait $Script_Attack_Firework
-    Case <= 80`
-        Call SetActorVar ( .Actor:Self 0` 5` )
-        ExecWait $Script_Attack_Jump
-    Case <= 120`
-        ExecWait $Script_Attack_Wheel
-    EndSwitch
+    ExecWait $Script_Attack_Wheel
     Return
     End
 }
 
 #new:Script $Script_Attack_Firework {
+    Declare *BlurEffect
+    
     Call UseIdleAnimation ( .Actor:Self .False )
     Call EnableIdleScript  ( .Actor:Self 00000000 )
     Call UseBattleCamPreset ( 00000003 )
@@ -798,6 +790,7 @@
     Sub *Var2 85`
     Call PlaySoundAtPlayer ( 161 1 )
     Call PlayEffect ( 00000077 1 FFFFFF4C *Var2 FFFFFE3E 0` 1` FFFFFFFF *Fixed[2.0] )
+    Set *BlurEffect *VarF
     Wait 30`
     Call StopSound ( 161 )
     Add *Var2 85`
@@ -814,7 +807,9 @@
             Call UseIdleAnimation ( .Actor:Self .True )
             Return
     EndSwitch
-    Call EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:Fire 0 0 4 20 )
+    Wait 2`
+    Call RemoveEffect ( *BlurEffect )
+    Call EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:Fire 0 0 3` 20 )
     Call EnableIdleScript  ( .Actor:Self 00000001 )
     Call UseIdleAnimation ( .Actor:Self .True )
     Return
@@ -863,6 +858,7 @@
     Call  UseBattleCamPreset    ( 00000002 )
     Call  MoveBattleCamOver     (  15` )        
     Wait 10`
+    Exec $Script_HideWheel ( )
     Call SetGoalToHome ( .Actor:Self )
     Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
     Call RunToGoal ( .Actor:Self 0` .True )
@@ -889,31 +885,31 @@
     Call  EnemyCreateTargetList ( 00008002 )
     Call InitTargetIterator ()
     Label  0
-    Set   *Flag[00]  .False
-    Call  GetOwnerTarget        ( *Var0 *Var1 )
-    Call  GetOriginalActorType  ( *Var0 *Var1 )
-    If  *Var1  ==  00000047 
-        Call  GetActorVar   ( *Var0 00000008 *Var1 )
-        Set   *Flag[00]  .True 
-    EndIf
-    If  *Flag[00]  ==  .False 
-        Thread
-            Wait  5`
-            Call  PlaySoundAtActor  ( *Var0 0000206D )
-            Call  PlaySoundAtActor  ( *Var0 00000214 )
-            Wait  30`
-            Call  PlaySoundAtActor  ( *Var0 0000025C )
-        EndThread
-        Thread
-            Call  8026BF48  ( 00000001 )
-            Call  HealActor ( *Var0 00000005 .True )
-            Call  8026BF48  ( 00000000 )
-        EndThread
-    EndIf
-    Call  ChooseNextTarget  ( .Iter:Next *Var0 )
-    If  *Var0  !=  FFFFFFFF 
-        Goto  0
-    EndIf
+        Set   *Flag[00]  .False
+        Call  GetOwnerTarget        ( *Var0 *Var1 )
+        Call  GetOriginalActorType  ( *Var0 *Var1 )
+        If  *Var1  ==  00000047 
+            Call  GetActorVar   ( *Var0 00000008 *Var1 )
+            Set   *Flag[00]  .True 
+        EndIf
+        If  *Flag[00]  ==  .False 
+            Thread
+                Wait  5`
+                Call  PlaySoundAtActor  ( *Var0 0000206D )
+                Call  PlaySoundAtActor  ( *Var0 00000214 )
+                Wait  30`
+                Call  PlaySoundAtActor  ( *Var0 0000025C )
+            EndThread
+            Thread
+                Call  8026BF48  ( 00000001 )
+                Call  HealActor ( *Var0 00000005 .True )
+                Call  8026BF48  ( 00000000 )
+            EndThread
+        EndIf
+        Call  ChooseNextTarget  ( .Iter:Next *Var0 )
+        If  *Var0  !=  FFFFFFFF 
+            Goto  0
+        EndIf
     % Call  WaitForBuffDone ( )
     Call  SetAnimation ( .Actor:Self 1 00EB0000 )
     Call  EnableIdleScript      ( .Actor:Self 00000001 )
@@ -963,6 +959,7 @@
     Call AddGoalPos ( .Actor:Self 24` 0` 0` )
     Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
     Call RunToGoal ( .Actor:Self 0` .False )
+    Wait 2`
     Call EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 0 0 3 20 )
     Call GetBattleFlags ( *Var0 )
     If *Var0 & 80000000
@@ -982,6 +979,7 @@
     Call SetGoalToTarget ( .Actor:Self )
     Call AddGoalPos ( .Actor:Self 24` 0` 0` )
     Call RunToGoal ( .Actor:Self 0` .False )
+    Wait 2`
     Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:0 0 0 2 20 )
     Call SetGoalToHome ( .Actor:Self )
     Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
@@ -989,6 +987,369 @@
     Label A
     Call  EnableIdleScript  ( .Actor:Self 00000001 )
     Call UseIdleAnimation ( .Actor:Self .True )
+    Return
+    End
+}
+
+#new:Script $Script_Attack_Wheel
+{
+    Call UseIdleAnimation ( .Actor:Self .False )
+    Call EnableIdleScript  ( .Actor:Self 00000000 )
+    
+    Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .True )
+    
+    Call  SetActorVar   ( .Actor:Self 0` -1` )
+    Thread
+        Call PlaySound ( 0368 )
+        
+        % spin 5 full rotations
+        Set *Var0 0`
+        Loop 36`
+            Sub *Var0 30`
+            Call RotateGroup ( ~Model:nye_bt00:SmallWheelGroup *Var0 0` 0` 1` )
+            Wait 1`
+        EndLoop
+        
+        Call RandInt ( 48` *Var0 )
+        Add *Var0 24`
+        Set *Var2 0`
+        Call MakeLerp ( 30` 0` *Var0 .Easing:Linear )
+        Loop
+            Call  UpdateLerp ( )
+            Sub *Var2 *Var0
+            Call RotateGroup ( ~Model:nye_bt00:SmallWheelGroup *Var2 0` 0` 1` )
+            
+            If  *Var1  ==  00000000
+                BreakLoop
+            EndIf
+            Wait  1`
+        EndLoop
+        
+        Loop
+            If *Var2 >= 0`
+                BreakLoop
+            EndIf
+            Add *Var2 360`
+        EndLoop
+        Set *Var0 *Var2
+        Add *Var0 22`
+        Div *Var0 45`
+        Call SetBattleVar ( 3 .True ) % wheel out
+        Call SetActorVar ( .Actor:Self 0` *Var0 )
+    EndThread
+    
+	Call MakeLerp ( 100` 0` 30` .Easing:QuadraticOut )
+	Loop
+		Call  UpdateLerp ( )
+		Call TranslateGroup ( ~Model:nye_bt00:SmallWheelGroup 0 *Var0 0 )
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+    
+    Loop
+        Call  GetActorVar   ( .Actor:Self 0` *Var0 )
+        Set *Debug[0] *Var0
+        If *Var0 != -1`
+            BreakLoop
+        EndIf
+        Wait 1`
+    EndLoop
+    
+    Switch *Var0
+        Case == 0`
+            ExecWait $Script_Attack_SevenFail
+        CaseOR == 1`
+        CaseOR == 3`
+        CaseOR == 5`
+            ExecWait $Script_Attack_Jump
+        EndCaseGroup
+        CaseOR == 2`
+        CaseOR == 4`
+        CaseOR == 6`
+            ExecWait $Script_Attack_MultiHit
+        EndCaseGroup
+        Case == 7`
+            ExecWait $Script_Attack_CriticalJump
+    EndSwitch
+    Return
+    End
+}
+
+#new:Script $Script_HideWheel {
+    Call GetBattleVar ( 3 *Var0 )
+    If *Var0 == .False
+        Return
+    EndIf
+    
+	Call MakeLerp ( 0` 100` 30` .Easing:QuadraticIn )
+	Loop
+		Call  UpdateLerp ( )
+		Call TranslateGroup ( ~Model:nye_bt00:SmallWheelGroup 0 *Var0 0 )
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+    
+    Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .False )
+    Call SetBattleVar ( 3 .False )
+    Return
+    End
+}
+
+#new:Script $Script_Attack_SevenFail {
+    Call UseIdleAnimation ( .Actor:Self .False )
+    Call EnableIdleScript  ( .Actor:Self 00000000 )
+    Call SetTargetActor ( .Actor:Self .Actor:Player )
+    Call UseBattleCamPreset ( 00000002 )
+    
+    Call GetActorPos ( .Actor:Self *Var0 *Var1 *Var2 )
+    Sub *Var0 20`
+    Add *Var2 5`
+    Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
+    Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
+    Call RunToGoal ( .Actor:Self 0` .True )
+    
+    Call SetTargetActor ( .Actor:Self .Actor:Enemy2 )
+    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+    Call SetTargetActor ( .Actor:Self .Actor:Player )
+    
+    
+    Call SetActorRotationOffset ( .Actor:Self 0` 40` 0` )
+    Call SetAnimation ( .Actor:Self 1 00EC0001 )
+    
+    Thread
+        Call MakeLerp ( 0` 120` 18` .Easing:SinOut )
+        Loop
+            Call  UpdateLerp ( )
+            Call SetActorRotation ( .Actor:Self 0` 0` *Var0 )
+            
+            If  *Var1  ==  00000000
+                BreakLoop
+            EndIf
+            Wait  1`
+        EndLoop
+    EndThread
+    
+    Call GetActorPos ( .Actor:Enemy1 *Var0 *Var1 *Var2 )
+    Add *Var0 15`
+    Add *Var1 30`
+    Add *Var2 5`
+    Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
+    Call SetActorJumpGravity ( .Actor:Self *Fixed[0.5] )
+    Call JumpToGoal ( .Actor:Self 18` .False .False .False )
+    
+    Call SetTargetActor ( .Actor:Self .Actor:Enemy1 )
+    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+    Call SetTargetActor ( .Actor:Self .Actor:Player )
+    
+    Thread
+        Wait 10`
+        Call SetTargetActor ( .Actor:Self .Actor:Enemy0 )
+        Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+        Call SetTargetActor ( .Actor:Self .Actor:Player )
+    EndThread
+    
+    Call GetActorPos ( .Actor:Enemy0 *Var0 *Var1 *Var2 )
+    Sub *Var0 30`
+    Add *Var2 5`
+    Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
+    Call SetActorJumpGravity ( .Actor:Self *Fixed[0.5] )
+    Call JumpToGoal ( .Actor:Self 24` .False .False .False )
+    
+    Call SetActorVar ( .Actor:Self 1` .True ) % Hitting myself, triggers end of script in HandleEvent
+    Call SetTargetActor ( .Actor:Self .Actor:Enemy3 )
+    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+    Return
+    End
+}
+
+#new:Function $Function_DispatchDamageEvent2
+{
+    0:  ADDIU     SP, SP, FFE0
+    4:  SW        S2, 18 (SP)
+    8:  COPY      S2, A0
+    C:  SW        RA, 1C (SP)
+   10:  SW        S1, 14 (SP)
+   14:  SW        S0, 10 (SP)
+   18:  LW        S0, C (S2)
+   1C:  LW        A1, 0 (S0)
+   20:  JAL       ~Func:get_variable
+   24:  ADDIU     S0, S0, 4
+   28:  COPY      A0, V0
+   2C:  LI        V0, FF81
+   30:  BNE       A0, V0, .o3C
+   34:  NOP
+   38:  LW        A0, 148 (S2)
+        .o3C
+   3C:  JAL       ~Func:get_actor
+   40:  NOP
+   44:  LW        A1, 0 (S0)
+   48:  ADDIU     S0, S0, 4
+   4C:  COPY      A0, S2
+   50:  JAL       ~Func:get_variable
+   54:  COPY      S1, V0
+   58:  COPY      A0, S2
+   5C:  LW        A1, 0 (S0)
+   60:  JAL       ~Func:get_variable
+   64:  COPY      S0, V0
+   68:  COPY      A0, S1
+   6C:  COPY      A1, S0
+   70:  JAL       ~Func:dispatch_damage_event_actor_0
+   74:  COPY      A2, V0
+   78:  BLTZL     V0, .o90
+   7C:  CLEAR     V0
+   80:  JAL       ~Func:does_script_exist_by_ref
+   84:  COPY      A0, S2
+   88:  SLTU      V0, R0, V0
+   8C:  SLL       V0, V0, 1
+        .o90
+   90:  LW        RA, 1C (SP)
+   94:  LW        S2, 18 (SP)
+   98:  LW        S1, 14 (SP)
+   9C:  LW        S0, 10 (SP)
+        ADDIU     SP, SP, 20
+   A0:  JR        RA
+        ORI       V0, R0, 2
+}
+
+#new:Script $Script_Attack_MultiHit {
+    % Jumps on Mario, spins midair and jumps on him again
+    Call UseIdleAnimation ( .Actor:Self .False )
+    Call EnableIdleScript  ( .Actor:Self 00000000 )
+    Call SetTargetActor ( .Actor:Self .Actor:Player )
+    Call UseBattleCamPreset ( 00000002 )
+    
+    % WALK INFRONT MARIO
+    Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
+    Add *Var0 30`
+    Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
+    Call RunToGoal ( .Actor:Self 30` .True )
+    Wait 5`
+    Call  EnemyTestTarget   ( .Actor:Self *VarB ~Flags:DamageType:0 00000000 00000002 00000010 )
+    % MISS
+    Switch *VarB
+    CaseOR == .HitResult:Miss
+    CaseOR == .HitResult:Lucky
+        Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
+        Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
+        Call JumpToGoal ( .Actor:Self 15` .False .True .True )
+        Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
+        Sub *Var0 10`
+        Call SetActorJumpGravity ( .Actor:Self *Fixed[0.5] )
+        Call JumpToGoal ( .Actor:Self 5` .False .True .True )
+        Wait 5`
+        ExecWait DoReturnHome
+        Return
+    EndSwitch
+    % HIT
+    Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
+    Call SetGoalToTarget ( .Actor:Self )
+    Call JumpToGoal ( .Actor:Self 15` .False .True .True )
+    Wait 2`
+    Call  GetActorVar   ( .Actor:Self 0` *Var0 )
+    Div *Var0 2
+    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:0 0 0 *Var0 20 )
+    Call SetActorRotationOffset ( .Actor:Self 0` 40` 0` )
+    % Call SetAnimation ( .Actor:Self 1 00EC0202 )
+    Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
+    Thread
+        Set *VarA 0`
+        Loop 30`
+            Add *VarA 12`
+            Call SetActorRotation ( .Actor:Self 0` 0` *VarA )
+            Wait 1`
+        EndLoop
+    EndThread
+    Call AddGoalPos ( .Actor:Self 0` -20` 0` )
+    Call JumpToGoal ( .Actor:Self 30` .False .True .True )
+    Wait 2`
+    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:Jump 0 0 *Var0 20 )
+    Wait 1`
+    % Call SetAnimation ( .Actor:Self 1 00EC0200 )
+    Call SetActorRotationOffset ( .Actor:Self 0` 0` 0` )
+    
+    % RETURN HOME
+    Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
+    Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
+    Add *Var0 30`
+    Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
+    Call JumpToGoal ( .Actor:Self 15` .False .True .True )
+    Wait 5`
+    Exec $Script_HideWheel ( )
+    Call SetGoalToHome ( .Actor:Self )
+    Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
+    Call RunToGoal ( .Actor:Self 0` .True )
+    Call  EnableIdleScript  ( .Actor:Self 00000001 )
+    Call UseIdleAnimation ( .Actor:Self .True )
+    Return
+    End
+}
+
+#new:Script $Script_Attack_CriticalJump {
+    % Jumps on Mario, lands on the ground again and jumps on him again
+    Call  UseBattleCamPreset    ( 00000003 )
+    Call  MoveBattleCamOver (  20` )
+    Call SetTargetActor ( .Actor:Self .Actor:Player )
+    Call SetGoalToTarget ( .Actor:Self )
+    Call GetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
+    Add *Var1 50`
+    Set *Var2 0`
+    Wait 20`
+    Call UseBattleCamPreset ( 00000002 )
+    Call SetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
+    Call  SetActorSpeed     ( .Actor:Self *Fixed[4.0] )
+    Call SetActorSounds ( .Actor:Self .ActorSound:Jump 0 0 )
+    Call RunToGoal ( .Actor:Self 0` .False )
+    Call EnemyTestTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 0 5 10 )
+    Switch *Var0
+    CaseOR == .HitResult:Miss
+    CaseOR == .HitResult:Lucky
+        If  *VarA  ==  .HitResult:Lucky % 5
+            Call  EnemyTestTarget   ( .Actor:Self *Var0 ~Flags:DamageType:TriggerLucky 00000000 00000000 00000000 )
+        EndIf
+        ExecWait DoReturnHome
+        Return
+    EndSwitch
+    Call SetGoalToTarget ( .Actor:Self )
+    Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
+    Call JumpToGoal ( .Actor:Self 15` .False .False .True )
+    Wait 2`
+    Call GetActorVar ( .Actor:Self 0` *Var0 )
+    Call EnemyDamageTarget ( .Actor:Self *Var4 ~Flags:DamageType:0 0 0 *Var0 20 )
+    
+    Switch *Var4
+    CaseOR == .HitResult:Hit
+    CaseOR == .HitResult:QuakeImmune
+        Call SetActorJumpGravity ( .Actor:Self *Fixed[1.8] )
+        Call SetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
+        Call JumpToGoal ( .Actor:Self 10` .False .False .False )
+        
+        % second attack
+        Wait 20`
+        Call SetGoalToTarget ( .Actor:Self )
+        Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
+        Call JumpToGoal ( .Actor:Self 15` .False .False .True )
+        Wait 2`
+        Call GetActorVar ( .Actor:Self 0` *Var0 )
+        Call EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 0 0 *Var0 20 )
+        
+        Call SetActorJumpGravity ( .Actor:Self *Fixed[1.8] )
+        Call SetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
+        Call JumpToGoal ( .Actor:Self 10` .False .False .False )
+    EndSwitch
+    
+    Call  UseBattleCamPreset    ( 00000002 )
+    Call  MoveBattleCamOver     (  15` )        
+    Wait 10`
+    Exec $Script_HideWheel ( )
+    Call SetGoalToHome ( .Actor:Self )
+    Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
+    Call RunToGoal ( .Actor:Self 0` .True )
     Return
     End
 }
@@ -1149,229 +1510,45 @@
         SetConst  *Var0  00000001
         SetConst  *Var1  00EC0001 
         ExecWait  DoNormalHit 
+        
+        Call GetActorVar ( .Actor:Self 1` *Var0)
+        If *Var0 == .True
+            ExecWait $Script_SevenFail_Finish
+        EndIf
     EndCaseGroup
     EndSwitch 
     Return
     End
 }
 
-#new:Script $Script_Attack_Wheel
-{
-    Call UseIdleAnimation ( .Actor:Self .False )
-    Call EnableIdleScript  ( .Actor:Self 00000000 )
-    
-    Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .True )
-    
-    Call  SetActorVar   ( .Actor:Self 0` -1` )
+#new:Script $Script_SevenFail_Finish {
+    Wait 30`
     Thread
-        Call PlaySound ( 0368 )
-        
-        % spin 5 full rotations
-        Set *Var0 0`
-        Loop 36`
-            Sub *Var0 30`
-            Call RotateGroup ( ~Model:nye_bt00:SmallWheelGroup *Var0 0` 0` 1` )
-            Wait 1`
-        EndLoop
-        
-        Call RandInt ( 48` *Var0 )
-        Add *Var0 24`
-        Set *Var2 0`
-        Call MakeLerp ( 30` 0` *Var0 .Easing:Linear )
-        Loop
-            Call  UpdateLerp ( )
-            Sub *Var2 *Var0
-            Call RotateGroup ( ~Model:nye_bt00:SmallWheelGroup *Var2 0` 0` 1` )
-            
-            If  *Var1  ==  00000000
-                BreakLoop
-            EndIf
-            Wait  1`
-        EndLoop
-        
-        Loop
-            If *Var2 >= 0`
-                BreakLoop
-            EndIf
-            Add *Var2 360`
-        EndLoop
-        Set *Var0 *Var2
-        Add *Var0 22`
-        Div *Var0 45`
-        Call  SetActorVar   ( .Actor:Self 0` *Var0 )
-    EndThread
-    
-	Call MakeLerp ( 100` 0` 30` .Easing:QuadraticOut )
-	Loop
-		Call  UpdateLerp ( )
-		Call TranslateGroup ( ~Model:nye_bt00:SmallWheelGroup 0 *Var0 0 )
-		
-		If  *Var1  ==  00000000
-			BreakLoop
-		EndIf
-		Wait  1`
-	EndLoop
-    
-    Loop
-        Call  GetActorVar   ( .Actor:Self 0` *Var0 )
-        Set *Debug[0] *Var0
-        If *Var0 != -1`
-            BreakLoop
-        EndIf
-        Wait 1`
-    EndLoop
-    
-    Switch *Var0
-        Case == 0`
-            % ExecWait $Script_Attack_Jump
-        CaseOR == 1`
-        CaseOR == 3`
-        CaseOR == 5`
-            ExecWait $Script_Attack_Jump
-        EndCaseGroup
-        CaseOR == 2`
-        CaseOR == 4`
-        CaseOR == 6`
-            ExecWait $Script_Attack_MultiHit
-        EndCaseGroup
-        Case == 7`
-            ExecWait $Script_Attack_CriticalJump
-    EndSwitch
-    Return
-    End
-}
-
-#new:Script $Script_Attack_MultiHit {
-    % Jumps on Mario, spins midair and jumps on him again
-    Call UseIdleAnimation ( .Actor:Self .False )
-    Call EnableIdleScript  ( .Actor:Self 00000000 )
-    Call SetTargetActor ( .Actor:Self .Actor:Player )
-    Call UseBattleCamPreset ( 00000002 )
-    
-    % WALK INFRONT MARIO
-    Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
-    Add *Var0 30`
-    Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
-    Call RunToGoal ( .Actor:Self 30` .True )
-    Wait 5`
-    Call  EnemyTestTarget   ( .Actor:Self *VarB ~Flags:DamageType:0 00000000 00000002 00000010 )
-    % MISS
-    Switch *VarB
-    CaseOR == .HitResult:Miss
-    CaseOR == .HitResult:Lucky
-        Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
-        Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
-        Call JumpToGoal ( .Actor:Self 15` .False .True .True )
-        Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
-        Sub *Var0 10`
-        Call SetActorJumpGravity ( .Actor:Self *Fixed[0.5] )
-        Call JumpToGoal ( .Actor:Self 5` .False .True .True )
-        Wait 5`
-        ExecWait DoReturnHome
-        Return
-    EndSwitch
-    % HIT
-    Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
-    Call SetGoalToTarget ( .Actor:Self )
-    Call JumpToGoal ( .Actor:Self 15` .False .True .True )
-    Wait 2`
-    Call  GetActorVar   ( .Actor:Self 0` *Var0 )
-    Div *Var0 2
-    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:0 0 0 *Var0 20 )
-    Call SetActorRotationOffset ( .Actor:Self 0` 40` 0` )
-    % Call SetAnimation ( .Actor:Self 1 00EC0202 )
-    Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
-    Thread
-        Set *VarA 0`
-        Loop 30`
-            Add *VarA 12`
+        Set *VarA 120`
+        Loop 20`
+            Sub *VarA 6`
             Call SetActorRotation ( .Actor:Self 0` 0` *VarA )
             Wait 1`
         EndLoop
     EndThread
-    Call AddGoalPos ( .Actor:Self 0` -20` 0` )
-    Call JumpToGoal ( .Actor:Self 30` .False .True .True )
-    Wait 2`
-    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:Jump 0 0 *Var0 20 )
-    Wait 1`
-    % Call SetAnimation ( .Actor:Self 1 00EC0200 )
-    Call SetActorRotationOffset ( .Actor:Self 0` 0` 0` )
-    
-    % RETURN HOME
-    Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
-    Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
     Add *Var0 30`
+    Set *Var1 -20`
+    Add *Var2 5`
     Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
-    Call JumpToGoal ( .Actor:Self 15` .False .True .True )
-    Wait 5`
-    Call SetGoalToHome ( .Actor:Self )
-    Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
-    Call RunToGoal ( .Actor:Self 0` .True )
-    Call  EnableIdleScript  ( .Actor:Self 00000001 )
-    Call UseIdleAnimation ( .Actor:Self .True )
-    Return
-    End
-}
+    Call SetActorJumpGravity ( .Actor:Self *Fixed[0.4] )
+    Call JumpToGoal ( .Actor:Self 20` .False .False .False )
+    
+    Call SetActorPos ( .Actor:Self *Var0 0` *Var2 )
+    Call SetActorRotationOffset ( .Actor:Self 0` 0` 0` )
+    Call SetAnimation ( .Actor:Self 1 00EC0000 )
 
-#new:Script $Script_Attack_CriticalJump {
-    % Jumps on Mario, lands on the ground again and jumps on him again
-    Call  UseBattleCamPreset    ( 00000003 )
-    Call  MoveBattleCamOver (  20` )
-    Call SetTargetActor ( .Actor:Self .Actor:Player )
-    Call SetGoalToTarget ( .Actor:Self )
-    Call GetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
-    Add *Var1 50`
-    Set *Var2 0`
-    Wait 20`
-    Call UseBattleCamPreset ( 00000002 )
-    Call SetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
-    Call  SetActorSpeed     ( .Actor:Self *Fixed[4.0] )
-    Call SetActorSounds ( .Actor:Self .ActorSound:Jump 0 0 )
-    Call RunToGoal ( .Actor:Self 0` .False )
-    Call EnemyTestTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 0 5 10 )
-    Switch *Var0
-    CaseOR == .HitResult:Miss
-    CaseOR == .HitResult:Lucky
-        If  *VarA  ==  .HitResult:Lucky % 5
-            Call  EnemyTestTarget   ( .Actor:Self *Var0 ~Flags:DamageType:TriggerLucky 00000000 00000000 00000000 )
-        EndIf
-        ExecWait DoReturnHome
-        Return
-    EndSwitch
-    Call SetGoalToTarget ( .Actor:Self )
-    Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
-    Call JumpToGoal ( .Actor:Self 15` .False .False .True )
-    Wait 2`
-    Call GetActorVar ( .Actor:Self 0` *Var0 )
-    Call EnemyDamageTarget ( .Actor:Self *Var4 ~Flags:DamageType:0 0 0 *Var0 20 )
-    
-    Switch *Var4
-    CaseOR == .HitResult:Hit
-    CaseOR == .HitResult:QuakeImmune
-        Call SetActorJumpGravity ( .Actor:Self *Fixed[1.8] )
-        Call SetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
-        Call JumpToGoal ( .Actor:Self 10` .False .False .False )
-        
-        % second attack
-        Wait 20`
-        Call SetGoalToTarget ( .Actor:Self )
-        Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
-        Call JumpToGoal ( .Actor:Self 15` .False .False .True )
-        Wait 2`
-        Call GetActorVar ( .Actor:Self 0` *Var0 )
-        Call EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 0 0 *Var0 20 )
-        
-        Call SetActorJumpGravity ( .Actor:Self *Fixed[1.8] )
-        Call SetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
-        Call JumpToGoal ( .Actor:Self 10` .False .False .False )
-    EndSwitch
-    
-    Call  UseBattleCamPreset    ( 00000002 )
-    Call  MoveBattleCamOver     (  15` )        
-    Wait 10`
+    Wait 5`
+    Exec $Script_HideWheel ( )
     Call SetGoalToHome ( .Actor:Self )
-    Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
+    Call SetActorSpeed ( .Actor:Self *Fixed[6.0] )
     Call RunToGoal ( .Actor:Self 0` .True )
+    Call EnableIdleScript  ( .Actor:Self 00000001 )
+    Call UseIdleAnimation ( .Actor:Self .True )
     Return
     End
 }
