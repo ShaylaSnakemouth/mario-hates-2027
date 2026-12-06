@@ -1,12 +1,16 @@
+#import enemy/23_Bowser1.bpat
+
 #new:FormationTable $FormationTable_NYE {
     "2027Boss" 1` $Formation_00 $Stage_Nye00 00000000
     "Rex" 2` $Formation_01 $Stage_Nye01 00000000
+    "Bowser" 1` $Formation_02 $Stage_Nye02 00000000
     00000000 00000000 00000000 00000000 00000000
 }
 
 #new:StageTable $StageTable_NYE {
     "nye_00" $Stage_Nye00
     "nye_01" $Stage_Nye01
+    "nye_02" $Stage_Nye02
     00000000 00000000
 }
 
@@ -30,6 +34,19 @@
     $Script_BeforeBattle_nye01 % BeforeBattle
     00000000 % AfterBattle
     "iwa_bg" % background
+    00000000 % foreground modellist
+    00000000
+    00000000 % Special Formations
+    00000000
+}
+
+#new:Stage $Stage_Nye02 {
+    "kmr_tex" %texture archive
+    "nye_bt02_shape" %shape file
+    "nye_bt02_hit" %hit file
+    00000000 % BeforeBattle
+    00000000 % AfterBattle
+    00000000 % background
     00000000 % foreground modellist
     00000000
     00000000 % Special Formations
@@ -76,6 +93,10 @@
 #new:Formation $Formation_01 {
     $Rex  00000001 0000000A 00000000 00000000 00000000 00000000
     $Rex  00000002 00000009 00000000 00000000 00000000 00000000
+}
+
+#new:Formation $Formation_02 {
+    $23_Bowser1  00000001 0000000A 00000000 00000000 00000000 00000000
 }
 
 #new:Actor $Rex {
