@@ -1271,7 +1271,7 @@ tex: nye_wheel_bl
 		hwrap: clamp
 		vwrap: clamp
 	}
-	filter: no
+	filter: yes
 	combine: 8
 }
 
@@ -1283,7 +1283,7 @@ tex: nye_wheel_br
 		hwrap: clamp
 		vwrap: clamp
 	}
-	filter: no
+	filter: yes
 	combine: 8
 }
 
@@ -1295,7 +1295,7 @@ tex: nye_wheel_tl
 		hwrap: clamp
 		vwrap: clamp
 	}
-	filter: no
+	filter: yes
 	combine: 8
 }
 
@@ -1307,6 +1307,6 @@ tex: nye_wheel_tr
 		hwrap: clamp
 		vwrap: clamp
 	}
-	filter: no
+	filter: yes
 	combine: 8
 }

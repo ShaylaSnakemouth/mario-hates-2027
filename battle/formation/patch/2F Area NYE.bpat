@@ -1,6 +1,6 @@
 #new:FormationTable $FormationTable_NYE {
-    "2027Boss" 00000004 $Formation_00 $Stage_Nye00 00000000
-    "Rex" 00000002 $Formation_01 $Stage_Nye01 00000000
+    "2027Boss" 1` $Formation_00 $Stage_Nye00 00000000
+    "Rex" 2` $Formation_01 $Stage_Nye01 00000000
     00000000 00000000 00000000 00000000 00000000
 }
 
@@ -39,7 +39,8 @@
 #new:Script $Script_BeforeBattle_nye00
 {
     Exec $Script_SetupTexturePan
-    Exec $Script_RouletteSpin
+    % Exec $Script_RouletteSpin
+    Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .False )
     Return
     End
 }
@@ -66,9 +67,9 @@
 
 
 #new:Formation $Formation_00 {
-    $Two  00000000 0000000A 00000000 00000000 00000000 00000000
-    $Zero 00000001 00000009 00000000 00000000 00000000 00000000
-    $Two  00000002 00000008 00000000 00000000 00000000 00000000
+    % $Two  00000000 0000000A 00000000 00000000 00000000 00000000
+    % $Zero 00000001 00000009 00000000 00000000 00000000 00000000
+    % $Two  00000002 00000008 00000000 00000000 00000000 00000000
     $Seven 00000003 00000007 00000000 00000000 00000000 00000000
 }
 
@@ -712,7 +713,7 @@
 
 #new:Script $Script_TakeTurn_Seven {
     Call RandInt ( 120` *Var0 )
-    % Set *Var0 100`
+    Set *Var0 120`
     Switch *Var0
     Case <= 40`
         Call SetBattleVar ( 2 5 )
@@ -720,7 +721,7 @@
     Case <= 80`
         ExecWait $Script_Attack_Jump
     Case <= 120`
-        ExecWait $Script_Attack_MultiHit
+        ExecWait $Script_Attack_Wheel
     EndSwitch
     Return
     End
@@ -1105,13 +1106,84 @@
     End
 }
 
-#new:Script $Script_Attack_MultiHit
+#new:Script $Script_Attack_Wheel
 {
     Call UseIdleAnimation ( .Actor:Self .False )
     Call EnableIdleScript  ( .Actor:Self 00000000 )
-    Call SetAnimation ( .Actor:Self 1 00EC0200 )
+    
+    Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .True )
+    
+    Call  SetActorVar   ( .Actor:Self 0` -1` )
+    Thread
+        Call PlaySound ( 0368 )
+        
+        % spin 5 full rotations
+        Set *Var0 0`
+        Loop 36`
+            Sub *Var0 30`
+            Call RotateGroup ( ~Model:nye_bt00:SmallWheelGroup *Var0 0` 0` 1` )
+            Wait 1`
+        EndLoop
+        
+        Call RandInt ( 48` *Var0 )
+        Add *Var0 24`
+        Set *Var2 0`
+        Call MakeLerp ( 30` 0` *Var0 .Easing:Linear )
+        Loop
+            Call  UpdateLerp ( )
+            Sub *Var2 *Var0
+            Call RotateGroup ( ~Model:nye_bt00:SmallWheelGroup *Var2 0` 0` 1` )
+            
+            If  *Var1  ==  00000000
+                BreakLoop
+            EndIf
+            Wait  1`
+        EndLoop
+        
+        Loop
+            If *Var2 >= 0`
+                BreakLoop
+            EndIf
+            Add *Var2 360`
+        EndLoop
+        Set *Var0 *Var2
+        Add *Var0 22`
+        Div *Var0 45`
+        Call  SetActorVar   ( .Actor:Self 0` *Var0 )
+    EndThread
+    
+	Call MakeLerp ( 100` 0` 30` .Easing:QuadraticOut )
+	Loop
+		Call  UpdateLerp ( )
+		Call TranslateGroup ( ~Model:nye_bt00:SmallWheelGroup 0 *Var0 0 )
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+    
+    Loop
+        Call  GetActorVar   ( .Actor:Self 0` *Var0 )
+        % Set *Debug[0] *Var0
+        If *Var0 != -1`
+            BreakLoop
+        EndIf
+        Wait 1`
+    EndLoop
+    
+    ExecWait $Script_Attack_MultiHit
+    
+    Return
+    End
+}
+
+#new:Script $Script_Attack_MultiHit {
+    Call UseIdleAnimation ( .Actor:Self .False )
+    Call EnableIdleScript  ( .Actor:Self 00000000 )
     Call SetTargetActor ( .Actor:Self .Actor:Player )
     Call UseBattleCamPreset ( 00000002 )
+    
     % WALK INFRONT MARIO
     Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
     Add *Var0 30`
@@ -1138,48 +1210,27 @@
     Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
     Call SetGoalToTarget ( .Actor:Self )
     Call JumpToGoal ( .Actor:Self 15` .False .True .True )
-    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:0 0 0 1 20 )
+    Wait 2`
+    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:0 0 0 7` 20 )
     Call SetActorRotationOffset ( .Actor:Self 0` 40` 0` )
-    Call SetAnimation ( .Actor:Self 1 00EC0202 )
-    Set *VarE 10
-    Set *VarF 0`
-    Loop 4`
-        Add *VarF 1`
-        If *VarF == 4`
-            Set *VarE 20
-        EndIf
-        Call RandInt (89` *Var0 )
-        Switch *Var0
-            Case <= 14`
-                Set *Var1 15` %Jump Duration
-                Set *Var2 24` %Spin Strength
-                Set *Var3 1` %Attack Damage
-                Call SetActorJumpGravity ( .Actor:Self *Fixed[2.0] )
-            Case <= 58`
-                Set *Var1 30` %Jump Duration
-                Set *Var2 12` %Spin Strength
-                Set *Var3 2` %Attack Damage
-                Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
-            Case <= 89`
-                Set *Var1 45` %Jump Duration
-                Set *Var2 8` %Spin Strength
-                Set *Var3 2` %Attack Damage
-                Call SetActorJumpGravity ( .Actor:Self *Fixed[0.5] )
-            EndSwitch
-        Thread
-            Set *VarA 0`
-            Loop *Var1
-                Add *VarA *Var2
-                Call SetActorRotation ( .Actor:Self 0` 0` *VarA )
-                Wait 1`
-            EndLoop
-        EndThread
-        Call JumpToGoal ( .Actor:Self *Var1 .False .True .True )
-        Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:Jump 0 0 *Var3 *VarE )
-        Wait 1`
-    EndLoop
-    Call SetAnimation ( .Actor:Self 1 00EC0200 )
+    % Call SetAnimation ( .Actor:Self 1 00EC0202 )
+    Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
+    Thread
+        Set *VarA 0`
+        Loop 30`
+            Add *VarA 12`
+            Call SetActorRotation ( .Actor:Self 0` 0` *VarA )
+            Wait 1`
+        EndLoop
+    EndThread
+    Call AddGoalPos ( .Actor:Self 0` -20` 0` )
+    Call JumpToGoal ( .Actor:Self 30` .False .True .True )
+    Wait 2`
+    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:Jump 0 0 7` 20 )
+    Wait 1`
+    % Call SetAnimation ( .Actor:Self 1 00EC0200 )
     Call SetActorRotationOffset ( .Actor:Self 0` 0` 0` )
+    
     % RETURN HOME
     Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
     Call GetActorPos ( .Actor:Player *Var0 *Var1 *Var2 )
