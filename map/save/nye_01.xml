@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_01" author="unnamed" textures="hos_tex">
 	<Editor>
-		<Camera pos="92.393318,425.108093,-25.928398" pitch="33.400002" yaw="359.358643"/>
+		<Camera pos="70.000000,473.538177,77.703308" pitch="10.000000" yaw="0.000000"/>
 		<Camera pos="73.584061,65536.000000,-345.002594"/>
-		<Camera pos="65536.000000,259.987640,-501.975677"/>
+		<Camera pos="65536.000000,174.316284,-501.975677"/>
 		<Camera pos="-2.177383,-277.990540,65536.000000"/>
 	</Editor>
 	<ModelTree>
@@ -69,7 +69,7 @@
 		</Node>
 	</ZoneTree>
 	<MarkerTree>
-		<Node name="Root" id="13">
+		<Node name="Root" id="14">
 			<Node name="Entrances" id="0">
 				<Node name="Entry0" id="FFFFFFFF"/>
 			</Node>
@@ -91,6 +91,7 @@
 			<Node name="AttackFXBlock4" id="10"/>
 			<Node name="AttackFXBlock5" id="11"/>
 			<Node name="AttackFXBlock6" id="12"/>
+			<Node name="CameraPanZoom" id="13"/>
 		</Node>
 	</MarkerTree>
 	<LightSets>
@@ -6248,72 +6249,76 @@
 	</Zones>
 	<Markers>
 		<Marker ver="6" type="Root">
-			<MapObject name="Root" id="13"/>
+			<MapObject name="Root" id="14"/>
+		</Marker>
+		<Marker ver="6" type="CamTarget" pos="70,328,-607" yaw="-135.000000">
+			<MapObject name="CameraPanZoom" id="13"/>
+			<CamTarget sampleZone="true" generatePan="true" panSpeed="1.000000" overrideLength="700.000000" overrideAngles="12.000000,-2.000000"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="-85,-538,-588" yaw="90.000000">
-			<MapObject name="AttackFXBlock6" id="12" hidden="true"/>
+			<MapObject name="AttackFXBlock6" id="12"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="-39,-538,-477" yaw="45.000000">
-			<MapObject name="AttackFXBlock5" id="11" hidden="true"/>
+			<MapObject name="AttackFXBlock5" id="11"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="70,-538,-436" yaw="0.000000">
-			<MapObject name="AttackFXBlock4" id="10" hidden="true"/>
+			<MapObject name="AttackFXBlock4" id="10"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="179,-538,-477" yaw="-45.000000">
-			<MapObject name="AttackFXBlock3" id="F" hidden="true"/>
+			<MapObject name="AttackFXBlock3" id="F"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="225,-538,-588" yaw="-90.000000">
-			<MapObject name="AttackFXBlock2" id="E" hidden="true"/>
+			<MapObject name="AttackFXBlock2" id="E"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="179,-538,-699" yaw="-135.000000">
-			<MapObject name="AttackFXBlock1" id="D" hidden="true"/>
+			<MapObject name="AttackFXBlock1" id="D"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="70,200,-1103" yaw="0.000000">
-			<MapObject name="ShootingStarMarker" id="C" hidden="true"/>
+			<MapObject name="ShootingStarMarker" id="C"/>
 		</Marker>
 		<Marker ver="6" type="CamTarget" pos="70,243,-588" yaw="-135.000000">
-			<MapObject name="CameraPan" id="B" hidden="true"/>
+			<MapObject name="CameraPan" id="B"/>
 			<CamTarget sampleZone="true" generatePan="true" panSpeed="1.000000" overrideLength="700.000000" overrideAngles="12.000000,-2.000000"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="120,160,-688" yaw="-45.000000">
-			<MapObject name="Two2Pos" id="A" hidden="true"/>
+			<MapObject name="Two2Pos" id="A"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="195,160,-638" yaw="-45.000000">
-			<MapObject name="FivePos" id="9" hidden="true"/>
+			<MapObject name="FivePos" id="9"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="-55,160,-638" yaw="-135.000000">
-			<MapObject name="Two1Pos" id="8" hidden="true"/>
+			<MapObject name="Two1Pos" id="8"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="20,160,-688" yaw="-135.000000">
-			<MapObject name="ZeroPos" id="7" hidden="true"/>
+			<MapObject name="ZeroPos" id="7"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="70,160,-588" yaw="-135.000000">
-			<MapObject name="MarioPos" id="6" hidden="true"/>
+			<MapObject name="MarioPos" id="6"/>
 		</Marker>
 		<Marker ver="6" type="Entity" pos="-40,-538,-700" yaw="-225.000000">
-			<MapObject name="SaveBlock" id="5" hidden="true"/>
+			<MapObject name="SaveBlock" id="5"/>
 			<Entity type="802E9A18"/>
 		</Marker>
 		<Marker ver="6" type="NPC" pos="302,200,-824" yaw="-90.000000">
-			<MapObject name="One" id="4" hidden="true"/>
+			<MapObject name="One" id="4"/>
 			<NPC generate="false" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
 			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 			<Sprite sprite="EC" palette="0" defaultAnimation="0" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 		</Marker>
 		<Marker ver="6" type="NPC" pos="159,200,-903" yaw="-90.000000">
-			<MapObject name="Ten" id="3" hidden="true"/>
+			<MapObject name="Ten" id="3"/>
 			<NPC generate="false" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
 			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 			<Sprite sprite="EA" palette="0" defaultAnimation="0" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 		</Marker>
 		<Marker ver="6" type="NPC" pos="-19,200,-903" yaw="-90.000000">
-			<MapObject name="Hundred" id="2" hidden="true"/>
+			<MapObject name="Hundred" id="2"/>
 			<NPC generate="false" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
 			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 			<Sprite sprite="EB" palette="0" defaultAnimation="0" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 		</Marker>
 		<Marker ver="6" type="NPC" pos="-162,200,-824" yaw="-90.000000">
-			<MapObject name="Thousand" id="1" hidden="true"/>
+			<MapObject name="Thousand" id="1"/>
 			<NPC generate="false" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
 			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 			<Sprite sprite="EA" palette="0" defaultAnimation="0" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
@@ -6322,7 +6327,7 @@
 			<MapObject name="Entrances" id="0"/>
 		</Marker>
 		<Marker ver="6" type="Entry" pos="70,-570,-588" yaw="180.000000">
-			<MapObject name="Entry0" id="FFFFFFFF" hidden="true"/>
+			<MapObject name="Entry0" id="FFFFFFFF"/>
 		</Marker>
 	</Markers>
 	<ScriptData>
