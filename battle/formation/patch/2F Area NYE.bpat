@@ -1,9 +1,11 @@
 #import enemy/23_Bowser1.bpat
+#import enemy/0C_Tutankoopa.bpat
 
 #new:FormationTable $FormationTable_NYE {
     "2027Boss" 1` $Formation_00 $Stage_Nye00 00000000
     "Rex" 2` $Formation_01 $Stage_Nye01 00000000
-    "Bowser" 1` $Formation_02 $Stage_Nye02 00000000
+    "Tutankoopa" 1` $Formation_02 $Stage_Nye02 00000000
+    "Bowser" 1` $Formation_03 $Stage_Nye03 00000000
     00000000 00000000 00000000 00000000 00000000
 }
 
@@ -11,6 +13,7 @@
     "nye_00" $Stage_Nye00
     "nye_01" $Stage_Nye01
     "nye_02" $Stage_Nye02
+    "nye_03" $Stage_Nye03
     00000000 00000000
 }
 
@@ -44,6 +47,19 @@
     "kmr_tex" %texture archive
     "nye_bt02_shape" %shape file
     "nye_bt02_hit" %hit file
+    00000000 % BeforeBattle
+    00000000 % AfterBattle
+    00000000 % background
+    00000000 % foreground modellist
+    00000000
+    00000000 % Special Formations
+    00000000
+}
+
+#new:Stage $Stage_Nye03 {
+    "kmr_tex" %texture archive
+    "nye_bt03_shape" %shape file
+    "nye_bt03_hit" %hit file
     00000000 % BeforeBattle
     00000000 % AfterBattle
     00000000 % background
@@ -96,6 +112,10 @@
 }
 
 #new:Formation $Formation_02 {
+    $0C_Tutankoopa  00000001 0000000A 00000000 00000000 00000000 00000000
+}
+
+#new:Formation $Formation_03 {
     $23_Bowser1  00000001 0000000A 00000000 00000000 00000000 00000000
 }
 

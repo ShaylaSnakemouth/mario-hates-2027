@@ -576,7 +576,8 @@
 		<Map name="nye_04" nickname="1985 - Castle #1"/>
 		<Stage name="nye_bt00" nickname="2027 Stage"/>
 		<Stage name="nye_bt01" nickname="40M BC Stage"/>
-		<Stage name="nye_bt02" nickname="Retro Bowser Stage"/>
+		<Stage name="nye_bt02" nickname="Tutankoopa Stage"/>
+		<Stage name="nye_bt03" nickname="Bowser Stage"/>
 	</Area>
 	<Resource name="mac_tex" compressed="false"/>
 	<Resource name="tik_tex" compressed="false"/>
