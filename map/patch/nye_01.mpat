@@ -31,8 +31,8 @@
 #new:Script $Script_SetupModels
 {
     Exec $Script_SpinnyThing
-    Exec $Script_Pillar_Handler
-    Exec $Script_Pillar_1_Move
+    % Exec $Script_Pillar_Handler
+    % Exec $Script_Pillar_1_Move
     % Exec $Script_Pillar_2_Move
     % Exec $Script_Pillar_3_Move
     % Exec $Script_Pillar_4_Move
@@ -196,13 +196,35 @@
     Set *MapFlag[00] .True
     Call SetMusicTrack ( 0 .Song:ForeverForestWarning 0 8 )
 
-    %
-    % TO DO: NEW STRING
-    %
-    % Call SpeakToPlayer ( 1 00EA0000 00EA0000 5 002F001F )
-
-    Call PlayerMoveTo ( ~Vec2D:MarioPos 110` )
     ExecWait $Script_PanCamera_CameraPan
+    Wait 30`
+    ExecWait $Script_PanCamera_CameraPanZoom
+    Wait 30`
+    Call SpeakToPlayer ( 1 00EA0000 00EA0000 5 ~String:nye_01_two_talks )
+    Call SpeakToPlayer ( 2 00EA0000 00EA0000 5 ~String:nye_01_zero_responds )
+    Call SpeakToPlayer ( 4 00EA0000 00EA0000 5 ~String:nye_01_seven_responds )
+    Call SpeakToPlayer ( 4 00EA0000 00EA0000 5 ~String:nye_01_seven_responds_2 )
+    Call SetPlayerAnimation ( 00010004 )
+    Thread
+        Wait 15`
+        Call PlayerMoveTo ( ~Vec2D:MarioPos 50` )
+        Call SetPlayerAnimation ( 00010002 )
+    EndThread
+    ExecWait $Script_PanCamera_CameraPan
+    Wait 70`
+    Call SetPlayerAnimation ( 00040028 )
+    Call SpeakToPlayer ( 1 00EA0000 00EA0000 5 ~String:nye_01_two_greets_mario )
+    Wait 10`
+    Call PlayerFaceNpc ( 1 0 )
+    Call SetPlayerAnimation ( 00080007 )
+    Wait 60`
+    Call SpeakToPlayer ( 1 00EA0000 00EA0000 5 ~String:nye_01_two_greets_mario_2 )
+    Call SpeakToPlayer ( 2 00EA0000 00EA0000 5 ~String:nye_01_zero_greets_mario )
+    Wait 10`
+    Call SetPlayerAnimation ( 00040028 )
+    Wait 50`
+    Call SpeakToPlayer ( 2 00EA0000 00EA0000 5 ~String:nye_01_zero_greets_mario_2 )
+    Call SpeakToPlayer ( 2 00EA0000 00EA0000 5 ~String:nye_01_zero_greets_mario_3 )
     Wait 30`
     Thread
         Call NpcJump1 ( 1 ~Vec3D:Two1Pos 30` )

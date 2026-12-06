@@ -102,3 +102,68 @@ Take [Color:07]1 Fire Flower[Color:00] and[BR]
 [EndChoice cancel=1][End]
 }
 
+
+#message:2F:(nye_01_two_talks)
+{
+[Style Right]
+You ever wonder,[Pause 10] like,[Pause 10] what our[BR]
+deal is?[Wait][End]
+}
+
+#message:2F:(nye_01_zero_responds)
+{
+[Style Right]
+Yeah I mean it's pretty weird.[BR]
+[Wait][Next]
+We have like, control over when[BR]
+the new year starts?[BR]
+[Wait][Next]
+What does that imply about,[BR]
+y'know, time?[Wait][End]
+}
+
+#message:2F:(nye_01_seven_responds)
+{
+[Style Right]
+I'm just happy to be here again,[BR]
+it's been ten years for me![Wait][End]
+}
+
+#message:2F:(nye_01_seven_responds_2)
+{
+[Style Right]
+Hey wait, who's that guy?[Wait][End]
+}
+
+#message:2F:(nye_01_two_greets_mario)
+{
+[Style Right]
+You again? [Pause 10]What is it this time?[Wait][End]
+}
+
+#message:2F:(nye_01_two_greets_mario_2)
+{
+[Style Right]
+You've been celebrating New[BR]
+Year's Eve in different time[BR]
+periods?[Wait][End]
+}
+
+#message:2F:(nye_01_zero_greets_mario)
+{
+[Style Right]
+Oh, yeah, I did do that.[Wait][End]
+}
+
+#message:2F:(nye_01_zero_greets_mario_2)
+{
+[Style Right]
+What?[Pause 10] I thought it'd be funny.[Wait][End]
+}
+
+#message:2F:(nye_01_zero_greets_mario_3)
+{
+[Style Right]
+Fair enough, let's fight I guess.[Wait][End]
+}
+
