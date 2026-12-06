@@ -9,10 +9,12 @@ cache
 # original game data
 src
 raw
+
 /audio/**/*.*
 !/audio/**/Songs.xml
 !/audio/**/SoundEffects.xml
 !/audio/override/*
+
 /image/**/*.*
 !/image/**/*.xml
 !/image/texture/kmr_tex/iwa_iwa_walltif.png
@@ -39,12 +41,14 @@ raw
 !/image/**/kmr_tex.txa
 !/image/**/hos_tex.txa
 !/image/**/isk_tex.txa
+
 /strings/**/*.png
 /strings/**/*.xml
 /battle/formation/import/*
 
-mod.cfg
-# modified game data (for multimedia which doesn't use src/patch directories)
-# (put overrides here, e.g. `!/sprite/npc/src/80` if you've changed bowser)
-!/map/build/**bt**
+!/map/build
+/map/build/*
+!/map/build/*bt*
 map/build/index.bin
+
+mod.cfg
