@@ -35,9 +35,7 @@
 		WaitSeconds 10
 		Call ShowMessageAtScreenPos ( ~String:kmr_30_credits 000000A0 00000028 )
 	EndThread
-    Loop
-        Wait 1
-    EndLoop
+	Return
 	Wait  30`
 	Call  PlayEffect    ( ~FX:Firework:Rocket1 00000099 00000172 FFFFFEA2 FFFFFFFF 00000004 FFFFFFFF *Fixed[1.6] 00000046 00000000 00000000 00000000 00000000 )
 	Call  $Function_80240310    ( *VarF )
@@ -155,11 +153,11 @@
    70:  Call  SetCamLeadPlayer  ( .Cam:Default .False )
 %    84:  Call  MakeNpcs  ( .False $NpcGroupList_802408FC )
    98:  Call  EnableStatusMenu  ( .False )
-%    A8:  Thread
-%    B0:  	Call  FadeOutMusic  ( 00000000 00001388 )
-%    C4:  	Wait  390`
+   A8:  Thread
+   B0:  	Call  FadeOutMusic  ( 00000000 00001388 )
+   C4:  	Wait  390`
 %    D0:  	Call  SetMusicTrack ( 00000000 .Song:TheEnd 00000000 00000008 )
-%    EC:  EndThread
+   EC:  EndThread
    F4:  Exec  $Script_80240C10
   100:  Return
   108:  End

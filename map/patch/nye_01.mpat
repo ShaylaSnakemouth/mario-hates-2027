@@ -184,6 +184,7 @@
     Call PlayEffect ( 19 1 *Var0 *Var1 *Var2 )
     Call SetNpcPos (4 0 -1000` 0)
 
+    Call  FadeOutMusic  ( 00000000 500` )
     WaitSeconds 5
     Call GotoMap ( "kmr_30" 0)
     Return
