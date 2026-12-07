@@ -382,6 +382,8 @@
         Call $Function_GivePlayerStartingStats (  )
         Set *MF_StatsGiven .True
 		Set *GB_StoryProgress 90
+		Call AddBadge ( .Item:GroupFocus *Var0 )
+		Call $Function_EquipBadge ( .Item:GroupFocus )
 		Call  GetEntryID    ( *Var0 )
         Call GotoMap ( "kmr_20" *Var0 )
         Return

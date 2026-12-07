@@ -199,7 +199,7 @@
 #new:Actor $Zero {
 [Index]        D5b 
 [Level]        32`b 
-[MaxHP]        30`b 
+[MaxHP]        25`b 
 [Coins]         1`b 
 [Flags]       00000000 
 [StatusTable] $StatusTable_Zero
