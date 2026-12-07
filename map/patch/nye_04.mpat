@@ -190,11 +190,15 @@
     Call SetPlayerSpeed ( *Fixed[4.0] )
     Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo2 0` )
     
-	Call SetPlayerJumpscale    ( *Fixed[1.0] )
-	Call PlayerJump        ( ~Vec3D:Pos_Mario_JumpTo3  18` )
-    
-    Call DisablePlayerInput ( .False )
+    Call SpeakToPlayer ( .NpcID:NPC_PM64_Bowser 00800006 00800002 00000000 ~String:nye_04_bowser )
+    Call $Function_GiveGoombario (  )
+    Call StartBossBattle ( .Song:SpecialBattle )
     Return
     End
+}
+
+@ $NpcGroupList_Generated {
+	2` $NpcGroup_Generated 2F030000
+	00000000 00000000 00000000
 }
 
