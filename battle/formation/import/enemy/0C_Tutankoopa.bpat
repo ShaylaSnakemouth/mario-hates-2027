@@ -4,7 +4,7 @@
 #new:Actor $0C_Tutankoopa {
 % stats
 [Index]        A1b 
-[Level]        55`b 
+[Level]        104`b 
 [MaxHP]        30`b 
 [Coins]         0`b 
 [Flags]       00000000 
@@ -1378,6 +1378,7 @@
 
 #new:DefenseTable $DefenseTable_8021BA1C_0C {
 .Element:Normal 00000000
+.Element:Fire -2`
 .Element:End
 }
 
@@ -1425,9 +1426,9 @@
    3C:  Call  BindNextTurn  ( .Actor:Self $Script_NextTurn_8021F9C4_0C )
 %    50:  Call  HPBarToHome   ( .Actor:Self )
 %    60:  Call  ForceHomePos  ( .Actor:Self  97`  70`  15` )
-   7C:  Call  SetPartPos    ( .Actor:Self 00000003  120`  0`  3` )
-   9C:  Call  SetPartPos    ( .Actor:Self 00000004  130`  0`  -7` )
-   BC:  Call  SetPartPos    ( .Actor:Self 00000005  110`  0`  -7` )
+   7C:  Call  SetPartPos    ( .Actor:Self 00000003  110`  0`  23` )
+   9C:  Call  SetPartPos    ( .Actor:Self 00000004  120`  0`  33` )
+   BC:  Call  SetPartPos    ( .Actor:Self 00000005  100`  0`  13` )
    DC:  Call  SetActorVar   ( .Actor:Self 00000008 00000000 )
    F4:  Call  SetActorVar   ( .Actor:Self 00000000 00000000 )
   10C:  Call  SetActorVar   ( .Actor:Self 00000001 00000000 )
@@ -1676,7 +1677,32 @@
    14:  Call  EnableIdleScript  ( .Actor:Self 00000000 )
       Call GetActorVar ( .Actor:Self 00000009 *Var0 )
       If *Var0 == 0
+            Call  UseBattleCamPreset    ( 0000000D )
+            Call  BattleCamTargetActor  ( .Actor:Self )          
+            Wait  20`                                            
+            Call  SetAnimation  ( .Actor:Self 00000001 00680003 )
+            Call  ActorSpeak    ( 000D00E6 .Actor:Self 00000001 00680003 00680003 ) % Bleah heh heh heh... Come, Chomp! Come! Bite this  ...
+            Call  UseBattleCamPreset    ( 00000002 )
+            Call  MoveBattleCamOver (  30` )
+            Wait 10`
+            Call  PlaySoundAtActor  ( .Actor:Self .Sound:TutankoopaMagic )
+            Call  SetAnimation      ( .Actor:Self 00000001 00680008 )
+            Call  GetActorPos       ( .Actor:Self *Var0 *Var1 *Var2 )
+            Add   *Var1  00000014 
+            Call  PlayEffect        ( ~FX:Hieroglyphics *Var0 *Var1 *Var2 *Fixed[1.0] 0000002D 00000000 00000000 00000000 00000000 00000000 00000000 00000000 )
+            Wait  45`
+            Call PlaySound ( 02DD )
+                                                            % start X/Y/Z, end X/Y/Z, duration
+            Call  PlayEffect        ( ~FX:ShapeSpell:Projectile 5` 25` 20` 10` 25` 20` 20` 00000000 00000000 00000000 00000000 00000000 )
+            Wait 15`
+            Call PlaySound ( 019E )
             Call  SummonEnemy   ( $StoneChomp_1 00000000 )
+
+            Call PlaySound ( 02DD )
+                                                            % start X/Y/Z, end X/Y/Z, duration
+            Call  PlayEffect        ( ~FX:ShapeSpell:Projectile 45` 25` 20` 45` 25` 20` 20` 00000000 00000000 00000000 00000000 00000000 )
+            Wait 15`
+            Call PlaySound ( 019E )
             Call  SummonEnemy   ( $StoneChomp_2 00000000 )
             Call SetActorVar ( .Actor:Self 00000009 1 )
       EndIf
@@ -1751,9 +1777,9 @@
    9C:  EndSwitch
    A4:  Sub   *Var0  00000001 
    B4:  Call  SetActorVar   ( .Actor:Self 00000002 *Var0 )
-   CC:  Call  UseBattleCamPreset    ( 0000000F )
-   DC:  Call  SetBattleCamZoom      (  320` )
-   EC:  Call  SetBattleCamOffsetZ   (  0` )
+   CC:  Call  UseBattleCamPreset    ( 00000002 )
+%    DC:  Call  SetBattleCamZoom      (  320` )
+%    EC:  Call  SetBattleCamOffsetZ   (  0` )
    FC:  Call  8024EB84      ( FFFFFF81 *Var9 )
   110:  Call  SetAnimation  ( .Actor:Self 00000001 00680002 )
   128:  Call  GetPartOffset ( .Actor:Self *Var9 *Var0 *Var1 *Var2 )
@@ -2095,17 +2121,17 @@
 
 #new:SpecialFormation $SpecialFormation_8021E9AC_0C
 {
-$0B_StoneChomp 1 00000064 00000000 00000000 00000000 00000000 
+      $0B_StoneChomp 1 00000064 00000000 00000000 00000000 00000000 
 }
 
 #new:SpecialFormation $StoneChomp_1
 {
-      $0B_StoneChomp 1 0000000C 00000000 00000000 00000000 00000000 
+      $0B_StoneChomp 0 0000000C 00000000 00000000 00000000 00000000 
 }
 
 #new:SpecialFormation $StoneChomp_2
 {
-      $0B_StoneChomp 3 0000000A 00000000 00000000 00000000 00000000 
+      $0B_StoneChomp 1 0000000B 00000000 00000000 00000000 00000000 
 }
 
 #new:Script $Script_8021E9C8_0C {

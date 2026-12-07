@@ -1,0 +1,8 @@
+#string:0D:0E6
+{
+	[Style Right]
+	Bleah [Pause 3]heh [Pause 3]heh [Pause 3]heh[Pause 3]...[BR]
+	[Wait][Next]
+	[Pause 5][PrintRising]Come, Chomps! Come![BR]
+	[Pause 10]Bite this intruder![Wait][End]
+}
