@@ -43,7 +43,7 @@
 	This is a two, one of the numbers[BR]
 	making up the year 2027.[BR]
 	[Wait][Next]
-	It has 22 HP, and 1 DEF.[BR]
+	It has 22 HP, and 0 DEF.[BR]
 	[Wait][Next]
 	It has a special attack[BR]
 	which attacks both you and[BR]
@@ -57,7 +57,7 @@
 	numbers making up the year[BR]
 	2027.[BR]
 	[Wait][Next]
-	It has 30 HP, and 1 DEF.[BR]
+	It has 25 HP, and 0 DEF.[BR]
 	[Wait][Next]
 	It has a special attack[BR]
 	which heals all enemies.[Wait][End]
@@ -70,11 +70,11 @@
 	numbers making up the year[BR]
 	2027.[BR]
 	[Wait][Next]
-	It has 30 HP, and 1 DEF.[BR]
+	It has 25 HP, and 0 DEF.[BR]
 	[Wait][Next]
 	It has a special attack which[BR]
-	hits you five times at different[BR]
-	speeds.[Wait][End]
+	deals damage based on the[BR]
+	outcome of a Wheel of Fortune![Wait][End]
 }
 
 #message:1C:099

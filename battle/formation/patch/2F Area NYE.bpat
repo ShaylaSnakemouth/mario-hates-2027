@@ -312,16 +312,19 @@
 
 #new:DefenseTable $DefenseTable_Two {
     .Element:Normal 00000000
+    .Element:Ice -1`
     .Element:End
 }
 
 #new:DefenseTable $DefenseTable_Zero {
     .Element:Normal 00000000
+    .Element:Fire -1`
     .Element:End
 }
 
 #new:DefenseTable $DefenseTable_Seven {
     .Element:Normal 00000000
+    .Element:Fire -1`
     .Element:End
 }
 
@@ -926,7 +929,7 @@
             EndThread
             Thread
                 Call  8026BF48  ( 00000001 )
-                Call  HealActor ( *Var0 00000005 .True )
+                Call  HealActor ( *Var0 00000004 .True )
                 Call  8026BF48  ( 00000000 )
             EndThread
         EndIf
