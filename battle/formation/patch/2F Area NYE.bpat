@@ -1083,8 +1083,10 @@
     EndLoop
     
     Switch *Var0
-        Case == 0`
+        CaseOR == 0`
+        CaseOR == 8`
             ExecWait $Script_Attack_SevenFail
+        EndCaseGroup
         CaseOR == 1`
         CaseOR == 3`
         CaseOR == 5`
