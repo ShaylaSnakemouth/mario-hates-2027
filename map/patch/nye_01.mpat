@@ -159,7 +159,32 @@
 }
 
 #new:Script $Script_Defeat_2022 {
-    Call GotoMap ( "mac_01" 0 )
+    Wait 40`
+    Call PlaySoundAtNpc ( 1 2076 0)
+    Call GetNpcPos (1 *Var0 *Var1 *Var2 )
+    Call PlayEffect ( 19 1 *Var0 *Var1 *Var2 )
+    Call SetNpcPos (1 0 -1000` 0)
+
+    Wait 10`
+    Call PlaySoundAtNpc ( 2 2076 0)
+    Call GetNpcPos (2 *Var0 *Var1 *Var2 )
+    Call PlayEffect ( 19 1 *Var0 *Var1 *Var2 )
+    Call SetNpcPos (2 0 -1000` 0)
+
+    Wait 10`
+    Call PlaySoundAtNpc ( 3 2076 0)
+    Call GetNpcPos (3 *Var0 *Var1 *Var2 )
+    Call PlayEffect ( 19 1 *Var0 *Var1 *Var2 )
+    Call SetNpcPos (3 0 -1000` 0)
+
+    Wait 10`
+    Call PlaySoundAtNpc ( 4 2076 0)
+    Call GetNpcPos (4 *Var0 *Var1 *Var2 )
+    Call PlayEffect ( 19 1 *Var0 *Var1 *Var2 )
+    Call SetNpcPos (4 0 -1000` 0)
+
+    WaitSeconds 5
+    Call GotoMap ( "kmr_30" 0)
     Return
     End
 }
@@ -240,11 +265,6 @@
     EndThread
     Wait 10`
     Call ResetCam ( .Cam:Default *Fixed[3.0] )
-
-    %
-    % TO DO: NEW STRING
-    %
-    % Call SpeakToPlayer ( 1 00EA0000 00EA0000 5 002F0020 )
 
     Call StartBossBattle ( .Song:NormalBattle )
     Call DisablePlayerInput ( .False )
