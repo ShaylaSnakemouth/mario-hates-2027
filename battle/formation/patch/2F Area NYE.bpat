@@ -98,7 +98,7 @@
     Exec $Script_SetupTexturePan_bt_00
     % Exec $Script_RouletteSpin
     Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .False )
-    Call SetGroupEnabled ( ~Model:nye_bt00:Wheel_Arrow_Group .False )
+    % Call SetGroupEnabled ( ~Model:nye_bt00:Wheel_Arrow_Group .False )
     Call SetBattleVar ( 3 .False ) % wheel disabled
     Return
     End
@@ -1025,7 +1025,7 @@
     Call EnableIdleScript  ( .Actor:Self 00000000 )
     
     Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .True )
-    Call SetGroupEnabled ( ~Model:nye_bt00:Wheel_Arrow_Group .True )
+    % Call SetGroupEnabled ( ~Model:nye_bt00:Wheel_Arrow_Group .True )
     
     Call  SetActorVar   ( .Actor:Self 0` -1` )
     Thread
@@ -1072,7 +1072,7 @@
 	Loop
 		Call  UpdateLerp ( )
 		Call TranslateGroup ( ~Model:nye_bt00:SmallWheelGroup 0 *Var0 0 )
-		Call TranslateGroup ( ~Model:nye_bt00:Wheel_Arrow_Group 0 *Var0 0 )
+		% Call TranslateGroup ( ~Model:nye_bt00:Wheel_Arrow_Group 0 *Var0 0 )
 		
 		If  *Var1  ==  00000000
 			BreakLoop
@@ -1121,7 +1121,7 @@
 	Loop
 		Call  UpdateLerp ( )
 		Call TranslateGroup ( ~Model:nye_bt00:SmallWheelGroup 0 *Var0 0 )
-		Call TranslateGroup ( ~Model:nye_bt00:Wheel_Arrow_Group 0 *Var0 0 )
+		% Call TranslateGroup ( ~Model:nye_bt00:Wheel_Arrow_Group 0 *Var0 0 )
         
         Call GetBattleVar ( 4 *Var2 ) % wheel rotation
         Call RotateGroup ( ~Model:nye_bt00:SmallWheelGroup *Var2 0` 0` 1` )
@@ -1133,7 +1133,7 @@
 	EndLoop
     
     Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .False )
-    Call SetGroupEnabled ( ~Model:nye_bt00:Wheel_Arrow_Group .False )
+    % Call SetGroupEnabled ( ~Model:nye_bt00:Wheel_Arrow_Group .False )
     Call SetBattleVar ( 3 .False )
     Return
     End
