@@ -5,7 +5,9 @@
 @Hook 0016676C
 {
     % if we want to play a custom sound effect on cancel, that would go here
-
+    LI A0, 211A
+    JAL ~Func:sfx_play_sound
+    RESERVED
     J 802468E8 % at the point where cancel (by menu option) is normally handled, jump to offset EA8 instead
     NOP
 }

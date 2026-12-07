@@ -3745,7 +3745,7 @@
 		<OneShot wav="MAR0_0E_HammerStrike2" volume="7B" lockPitch="true" lockReverb="true"/>
 	</Sound>
 	<Sound id="211A" name="HammerStrike3">
-		<OneShot wav="MAR0_0F_HammerStrike3" volume="7B" lockPitch="true" lockReverb="true"/>
+		<OneShot wav="MAR0_0F_HammerStrike3" volume="7F" lockPitch="true" lockReverb="true"/>
 	</Sound>
 	<Sound id="211B" name="HammerQuake1">
 		<OneShot wav="MAR2_00_HammerQuake1" volume="67" lockPitch="true" lockReverb="true"/>
