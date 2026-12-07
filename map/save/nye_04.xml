@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_04" author="unnamed" textures="hos_tex">
 	<Editor>
-		<Camera pos="143.220856,85.037315,104.404037" pitch="8.880023" yaw="332.480988"/>
+		<Camera pos="240.182114,142.677261,308.723846" pitch="17.680019" yaw="358.721222"/>
 		<Camera pos="61.751400,65536.000000,-17.891554"/>
 		<Camera pos="65536.000000,-32.000000,-50.000000"/>
 		<Camera pos="93.521965,52.594040,65536.000000"/>

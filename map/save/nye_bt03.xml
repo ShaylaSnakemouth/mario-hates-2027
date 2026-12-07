@@ -1,29 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Map name="nye_bt03" author="unnamed" background="hos_bg" textures="hos_tex">
+<Map name="nye_bt03" author="unnamed" stage="true" textures="hos_tex">
 	<Editor>
-		<Camera pos="-35.594879,116.468567,453.957397" pitch="9.000000" yaw="0.000000"/>
-		<Camera pos="326.285645,65536.000000,170.578842"/>
+		<Camera pos="-53.948666,172.840225,276.912292" pitch="42.399998" yaw="0.319973"/>
+		<Camera pos="-56.445652,65536.000000,8.726581"/>
 		<Camera pos="65536.000000,50.000000,3.000000"/>
-		<Camera pos="81.554642,-45.397270,65536.000000"/>
+		<Camera pos="-108.709091,-47.698017,65536.000000"/>
 	</Editor>
 	<ModelTree>
-		<Node name="Root" id="D">
+		<Node name="Root" id="C">
 			<Node name="CurtainGroup" id="1">
 				<Node name="Lava_FG" id="0"/>
 			</Node>
-			<Node name="BowserArena" id="A">
+			<Node name="BowserArena" id="7">
 				<Node name="CubeModel" id="2"/>
 				<Node name="Split Model" id="3"/>
-				<Node name="CubeModel" id="4"/>
-				<Node name="Split Model" id="5"/>
-				<Node name="Bridge" id="8">
-					<Node name="BridgeTop" id="6"/>
-					<Node name="BridgeSide" id="7"/>
+				<Node name="Bridge" id="6">
+					<Node name="BridgeTop" id="4"/>
+					<Node name="BridgeSide" id="5"/>
 				</Node>
-				<Node name="BackWall" id="9"/>
 			</Node>
-			<Node name="AngelIsland" id="B"/>
-			<Node name="Lava_BG" id="C"/>
+			<Node name="AngelIsland" id="8"/>
+			<Node name="Lava_BG" id="9"/>
+			<Node name="CubeModel" id="A"/>
+			<Node name="Split Model" id="B"/>
 		</Node>
 	</ModelTree>
 	<ColliderTree>
@@ -66,181 +65,13 @@
 	</LightSets>
 	<Models>
 		<Model ver="2" type="ROOT" lightset="1">
-			<MapObject name="Root" id="D" dumped="true" fileOffset="2784"/>
-			<BoundingBox empty="false" min="-400,-300,-100" max="600,400,110"/>
+			<MapObject name="Root" id="C" dumped="true" fileOffset="2784"/>
+			<BoundingBox empty="false" min="-335,-202,-63" max="334,13,110"/>
 			<PropertyList>
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Lava_BG" id="C"/>
-			<ShapeMesh ver="3" texture="nye_smb1_lava">
-				<DisplayList>
-					<F3DEX2 cmd="E7000000,0"/>
-					<F3DEX2 cmd="D9FDFFFF,0"/>
-					<F3DEX2 cmd="D9FFFFFF,200400"/>
-					<TriangleBatch ver="0">
-						<VertexTable>
-							<Vertex xyz="351,-58,-63" uv="4176,506" rgba="191,191,191,255"/>
-							<Vertex xyz="-171,-58,-63" uv="-4176,506" rgba="191,191,191,255"/>
-							<Vertex xyz="-171,-85,-63" uv="-4176,74" rgba="191,191,191,255"/>
-							<Vertex xyz="-171,-85,-63" uv="-4176,74" rgba="191,191,191,255"/>
-							<Vertex xyz="351,-85,-63" uv="4176,74" rgba="191,191,191,255"/>
-							<Vertex xyz="351,-58,-63" uv="4176,506" rgba="191,191,191,255"/>
-							<Vertex xyz="-171,-112,-63" uv="-4176,-671" rgba="191,191,191,255"/>
-							<Vertex xyz="351,-112,-63" uv="4176,-671" rgba="191,191,191,255"/>
-							<Vertex xyz="351,-85,-63" uv="4176,-239" rgba="191,191,191,255"/>
-							<Vertex xyz="351,-85,-63" uv="4176,-239" rgba="191,191,191,255"/>
-							<Vertex xyz="-171,-85,-63" uv="-4176,-239" rgba="191,191,191,255"/>
-							<Vertex xyz="-171,-112,-63" uv="-4176,-671" rgba="191,191,191,255"/>
-						</VertexTable>
-						<TriangleList>
-							<Triangle ijk="0,1,2"/>
-							<Triangle ijk="3,4,5"/>
-							<Triangle ijk="6,7,8"/>
-							<Triangle ijk="9,10,11"/>
-						</TriangleList>
-					</TriangleBatch>
-				</DisplayList>
-			</ShapeMesh>
-			<PropertyList>
-				<Property v="5C,0,D"/>
-				<Property v="5F,0,0"/>
-			</PropertyList>
-		</Model>
-		<Model ver="2" type="GROUP" lightset="0">
-			<MapObject name="AngelIsland" id="B"/>
-			<BoundingBox empty="true" min="489,-49,-94" max="1014,11,106"/>
-			<PropertyList>
-				<Property v="60,0,0"/>
-				<Property v="60,0,1"/>
-			</PropertyList>
-		</Model>
-		<Model ver="2" type="GROUP" lightset="0">
-			<MapObject name="BowserArena" id="A"/>
-			<BoundingBox empty="false" min="-400,-300,-100" max="600,400,51"/>
-			<PropertyList>
-				<Property v="60,0,0"/>
-				<Property v="60,0,1"/>
-			</PropertyList>
-		</Model>
-		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="BackWall" id="9"/>
-			<ShapeMesh ver="3" texture="">
-				<DisplayList>
-					<F3DEX2 cmd="E7000000,0"/>
-					<F3DEX2 cmd="D9FDFFFF,0"/>
-					<F3DEX2 cmd="D9FFFFFF,200400"/>
-					<TriangleBatch ver="0">
-						<VertexTable>
-							<Vertex xyz="600,400,-100" uv="6400,1024" rgba="0,0,0,255"/>
-							<Vertex xyz="-400,400,-100" uv="0,1024" rgba="0,0,0,255"/>
-							<Vertex xyz="-400,-300,-100" rgba="0,0,0,255"/>
-							<Vertex xyz="600,-300,-100" uv="6400,0" rgba="0,0,0,255"/>
-						</VertexTable>
-						<TriangleList>
-							<Triangle ijk="0,1,2"/>
-							<Triangle ijk="2,3,0"/>
-						</TriangleList>
-					</TriangleBatch>
-				</DisplayList>
-			</ShapeMesh>
-			<PropertyList>
-				<Property v="5C,0,1"/>
-				<Property v="5F,0,0"/>
-			</PropertyList>
-		</Model>
-		<Model ver="2" type="GROUP" lightset="0">
-			<MapObject name="Bridge" id="8"/>
-			<BoundingBox empty="false" min="0,-28,-35" max="200,-2,35"/>
-			<PropertyList>
-				<Property v="60,0,0"/>
-				<Property v="60,0,1"/>
-			</PropertyList>
-		</Model>
-		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="BridgeSide" id="7"/>
-			<ShapeMesh ver="3" texture="nye_smb1_bridge">
-				<DisplayList>
-					<F3DEX2 cmd="E7000000,0"/>
-					<F3DEX2 cmd="D9FDFFFF,0"/>
-					<F3DEX2 cmd="D9FFFFFF,200400"/>
-					<TriangleBatch ver="0">
-						<VertexTable>
-							<Vertex xyz="0,-2,35" uv="1508,469"/>
-							<Vertex xyz="0,-2,-35" uv="1508,469"/>
-							<Vertex xyz="0,-28,-35" uv="1508,53"/>
-							<Vertex xyz="0,-28,35" uv="1508,53"/>
-							<Vertex xyz="200,-2,35" uv="-1492,469"/>
-							<Vertex xyz="200,-28,35" uv="-1492,53"/>
-							<Vertex xyz="200,-2,-35" uv="-1492,469"/>
-							<Vertex xyz="200,-28,-35" uv="-1492,53"/>
-							<Vertex xyz="0,-2,-35" uv="1508,469"/>
-							<Vertex xyz="0,-28,-35" uv="1508,53"/>
-						</VertexTable>
-						<TriangleList>
-							<Triangle ijk="0,1,2"/>
-							<Triangle ijk="2,3,0"/>
-							<Triangle ijk="4,0,3"/>
-							<Triangle ijk="3,5,4"/>
-							<Triangle ijk="6,4,5"/>
-							<Triangle ijk="5,7,6"/>
-							<Triangle ijk="8,6,7"/>
-							<Triangle ijk="7,9,8"/>
-						</TriangleList>
-					</TriangleBatch>
-				</DisplayList>
-			</ShapeMesh>
-			<PropertyList>
-				<Property v="5C,0,1"/>
-				<Property v="5F,0,0"/>
-			</PropertyList>
-		</Model>
-		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="BridgeTop" id="6"/>
-			<ShapeMesh ver="3" texture="nye_smb1_bridge">
-				<DisplayList>
-					<F3DEX2 cmd="E7000000,0"/>
-					<F3DEX2 cmd="D9FDFFFF,0"/>
-					<F3DEX2 cmd="D9FFFFFF,200400"/>
-					<TriangleBatch ver="0">
-						<VertexTable>
-							<Vertex xyz="132,-2,35" uv="-455,-32"/>
-							<Vertex xyz="200,-2,35" uv="-1417,-32"/>
-							<Vertex xyz="200,-2,-35" uv="-1417,512"/>
-							<Vertex xyz="132,-2,35" uv="-455,-32"/>
-							<Vertex xyz="200,-2,-35" uv="-1417,512"/>
-							<Vertex xyz="132,-2,-35" uv="-455,512"/>
-							<Vertex xyz="69,-2,35" uv="471,-32"/>
-							<Vertex xyz="132,-2,35" uv="-455,-32"/>
-							<Vertex xyz="132,-2,-35" uv="-455,512"/>
-							<Vertex xyz="69,-2,35" uv="471,-32"/>
-							<Vertex xyz="132,-2,-35" uv="-455,512"/>
-							<Vertex xyz="69,-2,-35" uv="471,512"/>
-							<Vertex xyz="0,-2,-35" uv="1487,512"/>
-							<Vertex xyz="0,-2,35" uv="1487,-32"/>
-							<Vertex xyz="69,-2,35" uv="471,-32"/>
-							<Vertex xyz="0,-2,-35" uv="1487,512"/>
-							<Vertex xyz="69,-2,35" uv="471,-32"/>
-							<Vertex xyz="69,-2,-35" uv="471,512"/>
-						</VertexTable>
-						<TriangleList>
-							<Triangle ijk="0,1,2"/>
-							<Triangle ijk="3,4,5"/>
-							<Triangle ijk="6,7,8"/>
-							<Triangle ijk="9,10,11"/>
-							<Triangle ijk="12,13,14"/>
-							<Triangle ijk="15,16,17"/>
-						</TriangleList>
-					</TriangleBatch>
-				</DisplayList>
-			</ShapeMesh>
-			<PropertyList>
-				<Property v="5C,0,1"/>
-				<Property v="5F,0,0"/>
-			</PropertyList>
-		</Model>
-		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="5"/>
+			<MapObject name="Split Model" id="B"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -248,12 +79,12 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="400,-1,-51" uv="987,2080"/>
-							<Vertex xyz="200,-1,51" uv="-1058,-2080"/>
-							<Vertex xyz="400,-1,51" uv="-1058,2080"/>
-							<Vertex xyz="200,-1,-51" uv="987,-2080"/>
-							<Vertex xyz="200,-1,51" uv="-1058,-2080"/>
-							<Vertex xyz="400,-1,-51" uv="987,2080"/>
+							<Vertex xyz="-335,-2,-51" uv="987,2080"/>
+							<Vertex xyz="-335,-2,51" uv="0,2080"/>
+							<Vertex xyz="-135,-2,51" uv="0,-2080"/>
+							<Vertex xyz="-135,-2,-51" uv="987,-2080"/>
+							<Vertex xyz="-335,-2,-51" uv="987,2080"/>
+							<Vertex xyz="-135,-2,51" uv="0,-2080"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -268,7 +99,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="4"/>
+			<MapObject name="CubeModel" id="A"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -276,36 +107,36 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="200,-201,-51" uv="-6144,1536"/>
-							<Vertex xyz="200,-201,51" uv="-2048,1536"/>
-							<Vertex xyz="200,-1,-51" uv="-6144,5632"/>
-							<Vertex xyz="200,-1,-51" uv="-6144,5632"/>
-							<Vertex xyz="200,-201,51" uv="-2048,1536"/>
-							<Vertex xyz="200,-1,51" uv="-2048,5632"/>
-							<Vertex xyz="200,-201,51" uv="-2048,1536"/>
-							<Vertex xyz="400,-201,51" uv="2048,1536"/>
-							<Vertex xyz="200,-1,51" uv="-2048,5632"/>
-							<Vertex xyz="200,-1,51" uv="-2048,5632"/>
-							<Vertex xyz="400,-201,51" uv="2048,1536"/>
-							<Vertex xyz="400,-1,51" uv="2048,5632"/>
-							<Vertex xyz="400,-201,51" uv="2048,1536"/>
-							<Vertex xyz="400,-201,-51" uv="6144,1536"/>
-							<Vertex xyz="400,-1,51" uv="2048,5632"/>
-							<Vertex xyz="400,-1,51" uv="2048,5632"/>
-							<Vertex xyz="400,-201,-51" uv="6144,1536"/>
-							<Vertex xyz="400,-1,-51" uv="6144,5632"/>
-							<Vertex xyz="400,-201,-51" uv="6144,1536"/>
-							<Vertex xyz="200,-201,-51" uv="10240,1536"/>
-							<Vertex xyz="400,-1,-51" uv="6144,5632"/>
-							<Vertex xyz="400,-1,-51" uv="6144,5632"/>
-							<Vertex xyz="200,-201,-51" uv="10240,1536"/>
-							<Vertex xyz="200,-1,-51" uv="10240,5632"/>
-							<Vertex xyz="200,-201,-51" uv="2048,-6656"/>
-							<Vertex xyz="400,-201,-51" uv="6144,-6656"/>
-							<Vertex xyz="200,-201,51" uv="2048,-2560"/>
-							<Vertex xyz="200,-201,51" uv="2048,-2560"/>
-							<Vertex xyz="400,-201,-51" uv="6144,-6656"/>
-							<Vertex xyz="400,-201,51" uv="6144,-2560"/>
+							<Vertex xyz="-135,-202,-51" uv="-3328,1536"/>
+							<Vertex xyz="-135,-2,-51" uv="-3328,5632"/>
+							<Vertex xyz="-135,-202,51" uv="-2048,1536"/>
+							<Vertex xyz="-135,-2,-51" uv="-3328,5632"/>
+							<Vertex xyz="-135,-2,51" uv="-2048,5632"/>
+							<Vertex xyz="-135,-202,51" uv="-2048,1536"/>
+							<Vertex xyz="-135,-202,51" uv="-2048,1536"/>
+							<Vertex xyz="-135,-2,51" uv="-2048,5632"/>
+							<Vertex xyz="-335,-202,51" uv="2048,1536"/>
+							<Vertex xyz="-135,-2,51" uv="-2048,5632"/>
+							<Vertex xyz="-335,-2,51" uv="2048,5632"/>
+							<Vertex xyz="-335,-202,51" uv="2048,1536"/>
+							<Vertex xyz="-335,-202,51" uv="2048,1536"/>
+							<Vertex xyz="-335,-2,51" uv="2048,5632"/>
+							<Vertex xyz="-335,-202,-51" uv="6144,1536"/>
+							<Vertex xyz="-335,-2,51" uv="2048,5632"/>
+							<Vertex xyz="-335,-2,-51" uv="6144,5632"/>
+							<Vertex xyz="-335,-202,-51" uv="6144,1536"/>
+							<Vertex xyz="-335,-202,-51" uv="6144,1536"/>
+							<Vertex xyz="-335,-2,-51" uv="6144,5632"/>
+							<Vertex xyz="-135,-202,-51" uv="10240,1536"/>
+							<Vertex xyz="-335,-2,-51" uv="6144,5632"/>
+							<Vertex xyz="-135,-2,-51" uv="10240,5632"/>
+							<Vertex xyz="-135,-202,-51" uv="10240,1536"/>
+							<Vertex xyz="-135,-202,-51" uv="2048,-6656"/>
+							<Vertex xyz="-135,-202,51" uv="2048,-2560"/>
+							<Vertex xyz="-335,-202,-51" uv="6144,-6656"/>
+							<Vertex xyz="-135,-202,51" uv="2048,-2560"/>
+							<Vertex xyz="-335,-202,51" uv="6144,-2560"/>
+							<Vertex xyz="-335,-202,-51" uv="6144,-6656"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -328,6 +159,120 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Lava_BG" id="9"/>
+			<ShapeMesh ver="3" texture="nye_smb1_lava">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="277,-58,-63" uv="4176,506" rgba="191,191,191,255"/>
+							<Vertex xyz="-245,-58,-63" uv="-4176,506" rgba="191,191,191,255"/>
+							<Vertex xyz="-245,-85,-63" uv="-4176,74" rgba="191,191,191,255"/>
+							<Vertex xyz="-245,-85,-63" uv="-4176,74" rgba="191,191,191,255"/>
+							<Vertex xyz="277,-85,-63" uv="4176,74" rgba="191,191,191,255"/>
+							<Vertex xyz="277,-58,-63" uv="4176,506" rgba="191,191,191,255"/>
+							<Vertex xyz="-245,-112,-63" uv="-4176,-671" rgba="191,191,191,255"/>
+							<Vertex xyz="277,-112,-63" uv="4176,-671" rgba="191,191,191,255"/>
+							<Vertex xyz="277,-85,-63" uv="4176,-239" rgba="191,191,191,255"/>
+							<Vertex xyz="277,-85,-63" uv="4176,-239" rgba="191,191,191,255"/>
+							<Vertex xyz="-245,-85,-63" uv="-4176,-239" rgba="191,191,191,255"/>
+							<Vertex xyz="-245,-112,-63" uv="-4176,-671" rgba="191,191,191,255"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,D"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="GROUP" lightset="0">
+			<MapObject name="AngelIsland" id="8"/>
+			<BoundingBox empty="true" min="489,-49,-94" max="1014,11,106"/>
+			<PropertyList>
+				<Property v="60,0,0"/>
+				<Property v="60,0,1"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="GROUP" lightset="0">
+			<MapObject name="BowserArena" id="7"/>
+			<BoundingBox empty="false" min="-135,-187,-51" max="334,13,51"/>
+			<PropertyList>
+				<Property v="60,0,0"/>
+				<Property v="60,0,1"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="GROUP" lightset="0">
+			<MapObject name="Bridge" id="6"/>
+			<BoundingBox empty="false" min="-135,-28,-35" max="134,-2,35"/>
+			<PropertyList>
+				<Property v="60,0,0"/>
+				<Property v="60,0,1"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="BridgeSide" id="5"/>
+			<ShapeMesh ver="3" texture="nye_smb1_bridge">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="134,-2,35" uv="-4985,469"/>
+							<Vertex xyz="-135,-2,35" uv="-1152,469"/>
+							<Vertex xyz="-135,-28,35" uv="-1152,53"/>
+							<Vertex xyz="134,-28,35" uv="-4985,53"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="2,3,0"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="BridgeTop" id="4"/>
+			<ShapeMesh ver="3" texture="nye_smb1_bridge">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="-135,-2,-35" uv="-1152,460"/>
+							<Vertex xyz="-135,-2,35" uv="-1152,379"/>
+							<Vertex xyz="134,-2,35" uv="-4985,379"/>
+							<Vertex xyz="-135,-2,-35" uv="-1152,460"/>
+							<Vertex xyz="134,-2,35" uv="-4985,379"/>
+							<Vertex xyz="134,-2,-35" uv="-4985,460"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
 			<MapObject name="Split Model" id="3"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
@@ -336,14 +281,16 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="0,-1,-51" uv="987,2080"/>
-							<Vertex xyz="-200,-1,51" uv="-1058,-2080"/>
-							<Vertex xyz="0,-1,51" uv="-1058,2080"/>
-							<Vertex xyz="-200,-1,-51" uv="987,-2080"/>
+							<Vertex xyz="334,13,-51" uv="987,2080"/>
+							<Vertex xyz="134,13,51" uv="0,-2080"/>
+							<Vertex xyz="334,13,51" uv="0,2080"/>
+							<Vertex xyz="134,13,-51" uv="987,-2080"/>
+							<Vertex xyz="134,13,51" uv="0,-2080"/>
+							<Vertex xyz="334,13,-51" uv="987,2080"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
-							<Triangle ijk="3,1,0"/>
+							<Triangle ijk="3,4,5"/>
 						</TriangleList>
 					</TriangleBatch>
 				</DisplayList>
@@ -362,32 +309,48 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="-200,-201,-51" uv="-6144,1536"/>
-							<Vertex xyz="-200,-201,51" uv="-2048,1536"/>
-							<Vertex xyz="-200,-1,-51" uv="-6144,5632"/>
-							<Vertex xyz="-200,-1,51" uv="-2048,5632"/>
-							<Vertex xyz="0,-201,51" uv="2048,1536"/>
-							<Vertex xyz="0,-1,51" uv="2048,5632"/>
-							<Vertex xyz="0,-201,-51" uv="6144,1536"/>
-							<Vertex xyz="0,-1,-51" uv="6144,5632"/>
-							<Vertex xyz="-200,-201,-51" uv="10240,1536"/>
-							<Vertex xyz="-200,-1,-51" uv="10240,5632"/>
-							<Vertex xyz="-200,-201,-51" uv="2048,-6656"/>
-							<Vertex xyz="0,-201,-51" uv="6144,-6656"/>
-							<Vertex xyz="-200,-201,51" uv="2048,-2560"/>
-							<Vertex xyz="0,-201,51" uv="6144,-2560"/>
+							<Vertex xyz="134,-187,-51" uv="-3328,1536"/>
+							<Vertex xyz="134,-187,51" uv="-2048,1536"/>
+							<Vertex xyz="134,13,-51" uv="-3328,5632"/>
+							<Vertex xyz="134,13,-51" uv="-3328,5632"/>
+							<Vertex xyz="134,-187,51" uv="-2048,1536"/>
+							<Vertex xyz="134,13,51" uv="-2048,5632"/>
+							<Vertex xyz="134,-187,51" uv="-2048,1536"/>
+							<Vertex xyz="334,-187,51" uv="2048,1536"/>
+							<Vertex xyz="134,13,51" uv="-2048,5632"/>
+							<Vertex xyz="134,13,51" uv="-2048,5632"/>
+							<Vertex xyz="334,-187,51" uv="2048,1536"/>
+							<Vertex xyz="334,13,51" uv="2048,5632"/>
+							<Vertex xyz="334,-187,51" uv="2048,1536"/>
+							<Vertex xyz="334,-187,-51" uv="6144,1536"/>
+							<Vertex xyz="334,13,51" uv="2048,5632"/>
+							<Vertex xyz="334,13,51" uv="2048,5632"/>
+							<Vertex xyz="334,-187,-51" uv="6144,1536"/>
+							<Vertex xyz="334,13,-51" uv="6144,5632"/>
+							<Vertex xyz="334,-187,-51" uv="6144,1536"/>
+							<Vertex xyz="134,-187,-51" uv="10240,1536"/>
+							<Vertex xyz="334,13,-51" uv="6144,5632"/>
+							<Vertex xyz="334,13,-51" uv="6144,5632"/>
+							<Vertex xyz="134,-187,-51" uv="10240,1536"/>
+							<Vertex xyz="134,13,-51" uv="10240,5632"/>
+							<Vertex xyz="134,-187,-51" uv="2048,-6656"/>
+							<Vertex xyz="334,-187,-51" uv="6144,-6656"/>
+							<Vertex xyz="134,-187,51" uv="2048,-2560"/>
+							<Vertex xyz="134,-187,51" uv="2048,-2560"/>
+							<Vertex xyz="334,-187,-51" uv="6144,-6656"/>
+							<Vertex xyz="334,-187,51" uv="6144,-2560"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
-							<Triangle ijk="2,1,3"/>
-							<Triangle ijk="1,4,3"/>
 							<Triangle ijk="3,4,5"/>
-							<Triangle ijk="4,6,5"/>
-							<Triangle ijk="5,6,7"/>
-							<Triangle ijk="6,8,7"/>
-							<Triangle ijk="7,8,9"/>
-							<Triangle ijk="10,11,12"/>
-							<Triangle ijk="12,11,13"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,16,17"/>
+							<Triangle ijk="18,19,20"/>
+							<Triangle ijk="21,22,23"/>
+							<Triangle ijk="24,25,26"/>
+							<Triangle ijk="27,28,29"/>
 						</TriangleList>
 					</TriangleBatch>
 				</DisplayList>
@@ -399,7 +362,7 @@
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
 			<MapObject name="CurtainGroup" id="1"/>
-			<BoundingBox empty="false" min="-171,-60,110" max="351,-6,110"/>
+			<BoundingBox empty="false" min="-245,-60,110" max="277,-6,110"/>
 			<PropertyList>
 				<Property v="60,0,0"/>
 				<Property v="60,0,1"/>
@@ -414,18 +377,18 @@
 					<F3DEX2 cmd="D9FFFFFF,200400"/>
 					<TriangleBatch ver="0">
 						<VertexTable>
-							<Vertex xyz="351,-6,110" uv="-4176,506"/>
-							<Vertex xyz="-171,-6,110" uv="4176,506"/>
-							<Vertex xyz="-171,-33,110" uv="4176,74"/>
-							<Vertex xyz="-171,-33,110" uv="4176,74"/>
-							<Vertex xyz="351,-33,110" uv="-4176,74"/>
-							<Vertex xyz="351,-6,110" uv="-4176,506"/>
-							<Vertex xyz="351,-33,110" uv="-4176,-239"/>
-							<Vertex xyz="-171,-33,110" uv="4176,-239"/>
-							<Vertex xyz="-171,-60,110" uv="4176,-671"/>
-							<Vertex xyz="-171,-60,110" uv="4176,-671"/>
-							<Vertex xyz="351,-60,110" uv="-4176,-671"/>
-							<Vertex xyz="351,-33,110" uv="-4176,-239"/>
+							<Vertex xyz="277,-6,110" uv="-4176,506"/>
+							<Vertex xyz="-245,-6,110" uv="4176,506"/>
+							<Vertex xyz="-245,-33,110" uv="4176,74"/>
+							<Vertex xyz="-245,-33,110" uv="4176,74"/>
+							<Vertex xyz="277,-33,110" uv="-4176,74"/>
+							<Vertex xyz="277,-6,110" uv="-4176,506"/>
+							<Vertex xyz="277,-33,110" uv="-4176,-239"/>
+							<Vertex xyz="-245,-33,110" uv="4176,-239"/>
+							<Vertex xyz="-245,-60,110" uv="4176,-671"/>
+							<Vertex xyz="-245,-60,110" uv="4176,-671"/>
+							<Vertex xyz="277,-60,110" uv="-4176,-671"/>
+							<Vertex xyz="277,-33,110" uv="-4176,-239"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -452,7 +415,7 @@
 			<HitObject type="GROUP"/>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="yuka" id="0" dumped="true" fileOffset="58"/>
+			<MapObject name="yuka" id="0" hidden="true" dumped="true" fileOffset="58"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
