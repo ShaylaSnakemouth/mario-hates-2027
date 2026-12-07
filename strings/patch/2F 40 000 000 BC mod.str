@@ -188,20 +188,17 @@ Uses 3 BP.[BR]
 #message:2F:(nye_04_quake_hammer)
 {
 [Style Inspect]
-Take and equip [Color:07]Quake Hammer[Color:00]?[BR]
-Slightly damages all enemies on[BR]
+Take and equip [Color:07]Power Quake[Color:00]?[BR]
+Greatly damages all enemies on[BR]
 the ground or ceiling.[BR]
-Uses 2 FP and 1 BP.[BR]
+Uses 4 FP and 2 BP.[BR]
 [Yield][END]
 }
 
-#message:2F:(nye_04_power_bounce)
+#message:2F:(nye_04_life_shroom)
 {
 [Style Inspect]
-Take and equip [Color:07]Power Bounce[Color:00]?[BR]
-Jumps on one enemy continuously [BR]
-until you miss an action command.[BR]
-Uses 3 FP and 2 BP.[BR]
+Take [Color:07]1 Life Shroom[Color:00]?[BR]
 [Yield][END]
 }
 

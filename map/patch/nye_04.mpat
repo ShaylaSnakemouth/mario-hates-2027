@@ -20,10 +20,10 @@
 	Call MakeItemEntity ( .Item:DamageDodgeA ~Vec3d:Pos_Item1 .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[1] *Var0
 	
-	Call MakeItemEntity ( .Item:QuakeHammer ~Vec3d:Pos_Item2 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:PowerQuake ~Vec3d:Pos_Item2 .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[2] *Var0
 	
-	Call MakeItemEntity ( .Item:PowerBounce ~Vec3d:Pos_Item3 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:LifeShroom ~Vec3d:Pos_Item3 .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[3] *Var0
 	Return
 	End
@@ -104,9 +104,9 @@
         Call RemoveItemEntity ( *MapVar[2] )
     EndThread
     
-    Call ShowGotItem   ( .Item:QuakeHammer .True 00000000 )
-    Call AddBadge ( .Item:QuakeHammer *Var0 )
-    Call $Function_EquipBadge ( .Item:QuakeHammer )
+    Call ShowGotItem   ( .Item:PowerQuake .True 00000000 )
+    Call AddBadge ( .Item:PowerQuake *Var0 )
+    Call $Function_EquipBadge ( .Item:PowerQuake )
     
     Add *MapVar[0] 1`
     If *MapVar[0] >= 2`
@@ -123,7 +123,7 @@
 {
     Call DisablePlayerInput ( .True )
     
-    Call ShowMessageAtScreenPos ( ~String:nye_04_power_bounce 000000A0 00000028 )
+    Call ShowMessageAtScreenPos ( ~String:nye_04_life_shroom 000000A0 00000028 )
     Call ShowChoice ( ~String:nye_badge_choice )
     
     If *Var0 == 1`
@@ -138,9 +138,8 @@
         Call RemoveItemEntity ( *MapVar[3] )
     EndThread
     
-    Call ShowGotItem   ( .Item:PowerBounce .True 00000000 )
-    Call AddBadge ( .Item:PowerBounce *Var0 )
-    Call $Function_EquipBadge ( .Item:PowerBounce )
+    Call ShowGotItem   ( .Item:LifeShroom .True 00000000 )
+    Call AddItem ( .Item:LifeShroom *Var0 )
     
     Add *MapVar[0] 1`
     If *MapVar[0] >= 2`
