@@ -40,6 +40,7 @@
 }
 
 @ $Script_EnterMap {
+    Call DisablePlayerInput ( .True )
     Wait 30`
     Call SetPlayerSpeed ( *Fixed[4.0] )
     Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo1 0` )
@@ -47,6 +48,7 @@
 	% Call SetPlayerAnimation ( 0001002B )
 	Call SetPlayerJumpscale    ( *Fixed[0.8] )
 	Call PlayerJump        ( ~Vec3D:Pos_Mario_JumpTo1  30` )
+    Call DisablePlayerInput ( .False )
 	Return
 	End
 }
@@ -232,14 +234,16 @@
     Wait 10`
     Call SetNpcJumpscale ( .NpcID:NPC_PM64_Bowser *Fixed[1.0] )
     Call NpcJump0 ( .NpcID:NPC_PM64_Bowser ~Vec3D:NPC_SMB1_Bowser 30` )
+    Thread
+        Call SetNpcJumpscale ( .NpcID:NPC_SMB1_Bowser *Fixed[0.75] )
+        Call NpcJump0 ( .NpcID:NPC_SMB1_Bowser ~Vec3D:Pos_SMB1_Bowser_JumpTo 30` )
+    EndThread
     Call ShakeCam ( .Cam:Default 1` 15` *Fixed[1.0] )
-    Call SetNpcJumpscale ( .NpcID:NPC_SMB1_Bowser *Fixed[0.75] )
-    Call NpcJump0 ( .NpcID:NPC_SMB1_Bowser ~Vec3D:Pos_SMB1_Bowser_JumpTo 30` )
 
     
     Call SpeakToPlayer ( .NpcID:NPC_PM64_Bowser 00800006 00800002 00000000 ~String:nye_04_bowser )
     Call $Function_GiveGoombario (  )
-    Call StartBossBattle ( .Song:FinalBowserBattle )
+    Call StartBossBattle ( .Song:BowserBattle )
     
 	Return
 	End
