@@ -137,7 +137,7 @@
 }
 
 #new:Formation $Formation_02 {
-    $0C_Tutankoopa  00000001 0000000A 00000000 00000000 00000000 00000000
+    $0C_Tutankoopa  00000002 0000000B 00000000 00000000 00000000 00000000
 }
 
 #new:Formation $Formation_03 {
