@@ -36,12 +36,12 @@
 	Call MakeItemEntity ( .Item:SuperShroom ~Vec3d:Pos_Item_1B .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[1] *Var0
 	
-	Call MakeItemEntity ( .Item:MapleSyrup ~Vec3d:Pos_Item_2 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:CocoPop ~Vec3d:Pos_Item_2 .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[2] *Var0
-	Call MakeItemEntity ( .Item:MapleSyrup ~Vec3d:Pos_Item_2B .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:BoiledEgg ~Vec3d:Pos_Item_2B .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[3] *Var0
 	
-	Call MakeItemEntity ( .Item:FireFlower ~Vec3d:Pos_Item_3 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:EggMissile ~Vec3d:Pos_Item_3 .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[4] *Var0
 	Call MakeItemEntity ( .Item:HoneySuper ~Vec3d:Pos_Item_3B .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[5] *Var0
@@ -108,10 +108,10 @@
         Call RemoveItemEntity ( *MapVar[3] )
     EndThread
     
-    Call ShowGotItem   ( .Item:MapleSyrup .True 00000000 )
-    Call AddItem ( .Item:MapleSyrup *Var0 )
-    Call ShowGotItem   ( .Item:MapleSyrup .True 00000000 )
-    Call AddItem ( .Item:MapleSyrup *Var0 )
+    Call ShowGotItem   ( .Item:BoiledEgg .True 00000000 )
+    Call AddItem ( .Item:BoiledEgg *Var0 )
+    Call ShowGotItem   ( .Item:CocoPop .True 00000000 )
+    Call AddItem ( .Item:CocoPop *Var0 )
     
 	Exec $Script_Trap_Cutscene
 	Wait 1`
@@ -141,8 +141,8 @@
         Call RemoveItemEntity ( *MapVar[5] )
     EndThread
     
-    Call ShowGotItem   ( .Item:FireFlower .True 00000000 )
-    Call AddItem ( .Item:FireFlower *Var0 )
+    Call ShowGotItem   ( .Item:EggMissile .True 00000000 )
+    Call AddItem ( .Item:EggMissile *Var0 )
     Call ShowGotItem   ( .Item:HoneySuper .True 00000000 )
     Call AddItem ( .Item:HoneySuper *Var0 )
     

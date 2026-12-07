@@ -158,6 +158,7 @@
     Call SpeakToPlayer ( .Npc:Self 0068000B 00680001 00000000 ~String:nye_03_tutankoopa )
     
     Wait 15`
+    Call $Function_GiveGoombario (  )
     Call StartBossBattle ( .Song:SpecialBattle )
     Call DisablePlayerInput ( .False )
 	Return
@@ -227,5 +228,35 @@
     EndThread
     Return
     End
+}
+
+@ $Script_NpcDefeat_NPC_Tutankoopa {
+    Call $Function_RemoveGoombario (  )
+    Exec $Script_EndCutscene
+	Return
+	End
+}
+
+#new:Script $Script_EndCutscene {
+    Call DisablePlayerInput ( .True )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call GotoMapSpecial ( "nye_04" 0` 7` ) % Slow fade to white
+    Return
+    End
+}
+
+@ $NpcGroupList_Generated {
+	1` $NpcGroup_Generated 2F020000
+	00000000 00000000 00000000
 }
 

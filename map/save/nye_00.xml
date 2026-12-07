@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_00" author="unnamed" background="kmr_bg" textures="kmr_tex">
 	<Editor>
-		<Camera pos="513.758057,45.474197,-88.839157" pitch="26.560036" yaw="40.479961"/>
-		<Camera pos="597.931396,65536.000000,-148.171036"/>
+		<Camera pos="314.129272,427.495911,-266.881927" pitch="42.880032" yaw="118.560036"/>
+		<Camera pos="597.931396,65536.000000,-125.437019"/>
 		<Camera pos="65536.000000,0.920635,-151.947830"/>
-		<Camera pos="-302.456787,-22.630522,65536.000000"/>
+		<Camera pos="702.658447,467.797180,65536.000000"/>
 	</Editor>
 	<ModelTree>
 		<Node name="Root" id="32">
@@ -94,7 +94,7 @@
 		</Node>
 	</ZoneTree>
 	<MarkerTree>
-		<Node name="Root" id="D">
+		<Node name="Root" id="11">
 			<Node name="Entrances" id="0">
 				<Node name="Entry0" id="FFFFFFFF"/>
 			</Node>
@@ -110,6 +110,10 @@
 			<Node name="Pos_Rex_0_WalkTo_1" id="A"/>
 			<Node name="Pos_Rex_1_WalkTo_2" id="B"/>
 			<Node name="Pos_Mario_WalkTo" id="C"/>
+			<Node name="Pos_Firework1" id="D"/>
+			<Node name="Pos_Firework2" id="E"/>
+			<Node name="Pos_Firework3" id="F"/>
+			<Node name="Pos_Firework4" id="10"/>
 		</Node>
 	</MarkerTree>
 	<LightSets>
@@ -1936,7 +1940,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0" panUnit="0">
-			<MapObject name="Waterfall" id="16"/>
+			<MapObject name="Waterfall" id="16" hidden="true"/>
 			<ShapeMesh ver="3" texture="hos_naminami3tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -4337,7 +4341,19 @@
 	</Zones>
 	<Markers>
 		<Marker ver="6" type="Root">
-			<MapObject name="Root" id="D"/>
+			<MapObject name="Root" id="11"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="838,465,-583" yaw="0.000000">
+			<MapObject name="Pos_Firework4" id="10"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="706,421,-583" yaw="0.000000">
+			<MapObject name="Pos_Firework3" id="F"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="542,510,-583" yaw="0.000000">
+			<MapObject name="Pos_Firework2" id="E"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="434,394,-583" yaw="0.000000">
+			<MapObject name="Pos_Firework1" id="D"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="582,-11,-154" yaw="0.000000">
 			<MapObject name="Pos_Mario_WalkTo" id="C"/>
