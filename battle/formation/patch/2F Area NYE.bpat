@@ -1143,10 +1143,12 @@
     Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
     Call RunToGoal ( .Actor:Self 0` .True )
     
-    Call SetTargetActor ( .Actor:Self .Actor:Enemy2 )
-    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+    Call ActorExists ( .Actor:Enemy2 *Var9 )
+    If *Var9 == .True
+        Call SetTargetActor ( .Actor:Self .Actor:Enemy2 )
+        Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+    EndIf    
     Call SetTargetActor ( .Actor:Self .Actor:Player )
-    
     
     Call SetActorRotationOffset ( .Actor:Self 0` 40` 0` )
     Call SetAnimation ( .Actor:Self 1 00EC0001 )
@@ -1164,26 +1166,37 @@
         EndLoop
     EndThread
     
-    Call GetActorPos ( .Actor:Enemy1 *Var0 *Var1 *Var2 )
-    Add *Var0 15`
-    Add *Var1 30`
-    Add *Var2 5`
-    Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
-    Call SetActorJumpGravity ( .Actor:Self *Fixed[0.5] )
-    Call JumpToGoal ( .Actor:Self 18` .False .False .False )
+    Call ActorExists ( .Actor:Enemy1 *Var9 )
+    If *Var9 == .True
+        Call GetActorPos ( .Actor:Enemy1 *Var0 *Var1 *Var2 )
+        Add *Var0 15`
+        Add *Var1 30`
+        Add *Var2 5`
+        Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
+        Call SetActorJumpGravity ( .Actor:Self *Fixed[0.5] )
+        Call JumpToGoal ( .Actor:Self 18` .False .False .False )
     
-    Call SetTargetActor ( .Actor:Self .Actor:Enemy1 )
-    Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+        Call SetTargetActor ( .Actor:Self .Actor:Enemy1 )
+        Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+    EndIf
     Call SetTargetActor ( .Actor:Self .Actor:Player )
-    
+
     Thread
         Wait 10`
-        Call SetTargetActor ( .Actor:Self .Actor:Enemy0 )
-        Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+        Call ActorExists ( .Actor:Enemy0 *Var9 )
+        If *Var9 == .True
+            Call SetTargetActor ( .Actor:Self .Actor:Enemy0 )
+            Call EnemyDamageTarget ( .Actor:Self *VarB ~Flags:DamageType:IgnoreDefense 0 0 4` 20 )
+        EndIf
         Call SetTargetActor ( .Actor:Self .Actor:Player )
     EndThread
     
-    Call GetActorPos ( .Actor:Enemy0 *Var0 *Var1 *Var2 )
+    Call ActorExists ( .Actor:Enemy0 *Var9 )
+    If *Var9 == .True
+        Call GetActorPos ( .Actor:Enemy0 *Var0 *Var1 *Var2 )
+    Else
+        Call GetActorPos ( .Actor:Enemy3 *Var0 *Var1 *Var2 )
+    EndIf
     Sub *Var0 30`
     Add *Var2 5`
     Call SetGoalPos ( .Actor:Self *Var0 *Var1 *Var2 )
