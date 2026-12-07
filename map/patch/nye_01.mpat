@@ -17,6 +17,7 @@
 @ $Script_MakeEntities
 {
 	Call  MakeEntity    ( .Entity:SavePoint ~Vec4d:SaveBlock 80000000 )
+	Call  MakeEntity    ( .Entity:HealingBlock ~Vec4d:HeartBlock 80000000 )
     Call  MakeEntity        ( .Entity:HiddenRedBlock ~Vec4d:AttackFXBlock1 .Item:AttackFXA 80000000 )
     Call  MakeEntity        ( .Entity:HiddenRedBlock ~Vec4d:AttackFXBlock2 .Item:AttackFXB 80000000 )
     Call  MakeEntity        ( .Entity:HiddenRedBlock ~Vec4d:AttackFXBlock3 .Item:AttackFXC 80000000 )

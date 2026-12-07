@@ -159,7 +159,7 @@
     
     Wait 15`
     Call $Function_GiveGoombario (  )
-    Call StartBossBattle ( .Song:SpecialBattle )
+    Call StartBossBattle ( .Song:TutankoopaBattle )
     Call DisablePlayerInput ( .False )
 	Return
 	End

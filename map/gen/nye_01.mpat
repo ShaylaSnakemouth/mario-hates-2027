@@ -750,6 +750,7 @@
 #new:Script $Script_MakeEntities
 {
 	Call  MakeEntity    ( .Entity:SavePoint ~Vec4d:SaveBlock 80000000 )
+	Call  MakeEntity    ( .Entity:HealingBlock ~Vec4d:HeartBlock 80000000 )
 	Return
 	End
 }
