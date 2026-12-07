@@ -1364,6 +1364,7 @@
 
 #new:DefenseTable $DefenseTable_80221504_23 {
 .Element:Normal 00000000
+.Element:Ice -1`
 .Element:End
 }
 
