@@ -1,0 +1,199 @@
+@ $Script_Main {
+	Set   *GB_WorldLocation  .Location:GoombaRoad
+	Call  SetCamPerspective  ( .Cam:Default 00000003 00000019 00000010 00001000 )
+	Call  SetCamBGColor      ( .Cam:Default 00000000 00000000 00000000 )
+	Call  SetCamEnabled      ( .Cam:Default .True
+	Call  SetCamLeadPlayer   ( .Cam:Default .False )
+	Call  MakeNpcs  ( .False $NpcGroupList_Generated )
+	Exec  $Script_SetupMusic
+	Exec  $Script_SetupTexturePan
+	Exec  $Script_EnterMap
+    Exec  $Script_MakeEntities
+    Exec  $Script_SetupColls
+    
+    Set *MapVar[0] 0`
+	Return
+	End
+}
+
+#new:Script $Script_MakeEntities {
+	Call MakeItemEntity ( .Item:DamageDodgeA ~Vec3d:Pos_Item1 .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[1] *Var0
+	
+	Call MakeItemEntity ( .Item:QuakeHammer ~Vec3d:Pos_Item2 .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[2] *Var0
+	
+	Call MakeItemEntity ( .Item:PowerBounce ~Vec3d:Pos_Item3 .ItemSpawnMode:Decoration 00000000 )
+	Set *MapVar[3] *Var0
+	Return
+	End
+}
+
+#new:Script $Script_SetupColls
+{
+    % Bind $Script_GetItem_1 .Trigger:WallPressA ~Collider:Item0Coll 1 0
+    Bind $Script_GetItem_1 .Trigger:WallPressA ~Collider:Item1Coll 1 0
+    Bind $Script_GetItem_2 .Trigger:WallPressA ~Collider:Item2Coll 1 0
+    Bind $Script_GetItem_3 .Trigger:WallPressA ~Collider:Item3Coll 1 0
+    Return
+    End
+}
+
+@ $Script_EnterMap {
+    Call SetPlayerSpeed ( *Fixed[4.0] )
+    Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo1 0` )
+    
+	% Call SetPlayerAnimation ( 0001002B )
+	Call SetPlayerJumpscale    ( *Fixed[0.8] )
+	Call PlayerJump        ( ~Vec3D:Pos_Mario_JumpTo1  30` )
+	Return
+	End
+}
+
+#new:Script $Script_GetItem_1
+{
+    Call DisablePlayerInput ( .True )
+    
+    Call ShowMessageAtScreenPos ( ~String:nye_04_damage_dodge 000000A0 00000028 )
+    Call ShowChoice ( ~String:nye_badge_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
+    Thread
+        Wait 4`
+        Call RemoveItemEntity ( *MapVar[1] )
+    EndThread
+    
+    Call ShowGotItem   ( .Item:DamageDodgeA .True 00000000 )
+    Call AddBadge ( .Item:DamageDodgeA *Var0 )
+    Call $Function_EquipBadge ( .Item:DamageDodgeA )
+    
+    Add *MapVar[0] 1`
+    If *MapVar[0] >= 2`
+        ExecWait $Script_Mario_JumpToBowser
+    EndIf
+    
+    Call DisablePlayerInput ( .False )
+	Unbind
+	Return
+	End
+}
+
+#new:Script $Script_GetItem_2
+{
+    Call DisablePlayerInput ( .True )
+    
+    Call ShowMessageAtScreenPos ( ~String:nye_04_quake_hammer 000000A0 00000028 )
+    Call ShowChoice ( ~String:nye_badge_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
+    Thread
+        Wait 4`
+        Call RemoveItemEntity ( *MapVar[2] )
+    EndThread
+    
+    Call ShowGotItem   ( .Item:QuakeHammer .True 00000000 )
+    Call AddBadge ( .Item:QuakeHammer *Var0 )
+    Call $Function_EquipBadge ( .Item:QuakeHammer )
+    
+    Add *MapVar[0] 1`
+    If *MapVar[0] >= 2`
+        ExecWait $Script_Mario_JumpToBowser
+    EndIf
+    
+    Call DisablePlayerInput ( .False )
+	Unbind
+	Return
+	End
+}
+
+#new:Script $Script_GetItem_3
+{
+    Call DisablePlayerInput ( .True )
+    
+    Call ShowMessageAtScreenPos ( ~String:nye_04_power_bounce 000000A0 00000028 )
+    Call ShowChoice ( ~String:nye_badge_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
+    Thread
+        Wait 4`
+        Call RemoveItemEntity ( *MapVar[3] )
+    EndThread
+    
+    Call ShowGotItem   ( .Item:PowerBounce .True 00000000 )
+    Call AddBadge ( .Item:PowerBounce *Var0 )
+    Call $Function_EquipBadge ( .Item:PowerBounce )
+    
+    Add *MapVar[0] 1`
+    If *MapVar[0] >= 2`
+        ExecWait $Script_Mario_JumpToBowser
+    EndIf
+    
+    Call DisablePlayerInput ( .False )
+	Unbind
+	Return
+	End
+}
+
+@ $Script_NpcInteract_NPC_Muskular {
+    Call DisablePlayerInput ( .True )
+    
+    Call  SpeakToPlayer     ( .NpcID:NPC_Muskular 00150002 00150001 00000000 ~String:nye_04_chill_out )
+    Call ShowChoice ( ~String:nye_item_choice )
+    
+    If *Var0 == 1`
+        Call CloseMessage ()
+        Call DisablePlayerInput ( .False )
+        Return
+    EndIf
+    Call CloseMessage ()
+    
+    Call ShowMessageAtScreenPos ( ~String:nye_04_chill_out_2 000000A0 00000028 )
+    
+    Add *MapVar[0] 1`
+    If *MapVar[0] >= 2`
+        ExecWait $Script_Mario_JumpToBowser
+    EndIf
+    
+    Call DisablePlayerInput ( .False )
+	Return
+	End
+}
+
+#new:Script $Script_Mario_JumpToBowser {
+    Call DisablePlayerInput ( .True )
+
+    Call SetPlayerSpeed ( *Fixed[4.0] )
+    Call PlayerMoveTo ( ~Vec2D:Pos_Mario_JumpTo1 0` )
+    
+	Call SetPlayerJumpscale    ( *Fixed[1.0] )
+	Call PlayerJump        ( ~Vec3D:Pos_Mario_JumpTo2  25` )
+    
+    Call SetPlayerSpeed ( *Fixed[4.0] )
+    Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo2 0` )
+    
+	Call SetPlayerJumpscale    ( *Fixed[1.0] )
+	Call PlayerJump        ( ~Vec3D:Pos_Mario_JumpTo3  18` )
+    
+    Call DisablePlayerInput ( .False )
+    Return
+    End
+}
+

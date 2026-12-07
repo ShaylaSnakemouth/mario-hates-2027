@@ -13,7 +13,8 @@
 	~Vec4f:Entry0
 }
 
-#define .NpcID:NPC_SMB1_Bowser 0`
+#define .NpcID:NPC_PM64_Bowser 0`
+#define .NpcID:NPC_Muskular 1`
 
 #new:Script $Script_TexturePan_Update
 {
@@ -293,25 +294,46 @@
 
 #new:NpcGroupList $NpcGroupList_Generated
 {
-	1` $NpcGroup_Generated 00000000
+	2` $NpcGroup_Generated 00000000
 	00000000 00000000 00000000
 }
 
 #new:NpcGroup $NpcGroup_Generated
 {
-	.NpcID:NPC_SMB1_Bowser $NpcSettings_NPC_SMB1_Bowser ~Vec3f:NPC_SMB1_Bowser
-	00000000 00000000 00000000 00000000 00000000
+	.NpcID:NPC_PM64_Bowser $NpcSettings_NPC_PM64_Bowser ~Vec3f:NPC_PM64_Bowser
+	00000000 00000000 00000000 00000000 000000B4
 	~NoDrops
-	~Movement:NPC_SMB1_Bowser
-	~AnimationTable:NPC_SMB1_Bowser
+	~Movement:NPC_PM64_Bowser
+	~AnimationTable:NPC_PM64_Bowser
+	00000000 00000000 00000000 00000000
+
+	.NpcID:NPC_Muskular $NpcSettings_NPC_Muskular ~Vec3f:NPC_Muskular
+	00000F01 $Script_NpcSetup_NPC_Muskular 00000000 00000000 00000000
+	~NoDrops
+	~Movement:NPC_Muskular
+	~AnimationTable:NPC_Muskular
 	00000000 00000000 00000000 00000000
 }
 
-#new:NpcSettings $NpcSettings_NPC_SMB1_Bowser
+#new:NpcSettings $NpcSettings_NPC_PM64_Bowser
 {
-	00800000 0000s 0000s
+	00800002 0000s 0000s
 	00000000 00000000 00000000 00000000 00000000 00000000
 	00000000 00000000 0000s 0000s
+}
+
+#new:NpcSettings $NpcSettings_NPC_Muskular
+{
+	00150001 0028s 0014s
+	00000000 00000000 00000000 00000000 00000000 00000000
+	00000000 00000000 0000s 0000s
+}
+
+#new:Script $Script_NpcSetup_NPC_Muskular
+{
+	Call  BindNpcInteract   ( .Npc:Self $Script_NpcInteract_NPC_Muskular )
+	Return
+	End
 }
 
 #new:Script $Script_SetupMusic
@@ -353,6 +375,12 @@
 }
 
 #new:Script $Script_CreateExitTriggers
+{
+	Return
+	End
+}
+
+#new:Script $Script_NpcInteract_NPC_Muskular
 {
 	Return
 	End
