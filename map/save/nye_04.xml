@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_04" author="unnamed" textures="hos_tex">
 	<Editor>
-		<Camera pos="309.000000,112.468567,534.666626" pitch="9.000000" yaw="0.000000"/>
-		<Camera pos="150.914658,65536.000000,-48.858551"/>
+		<Camera pos="-98.727356,101.341690,226.119049" pitch="32.520000" yaw="356.639893"/>
+		<Camera pos="-0.168931,65536.000000,-49.194782"/>
 		<Camera pos="65536.000000,-32.000000,-50.000000"/>
-		<Camera pos="111.890976,-10.933806,65536.000000"/>
+		<Camera pos="-182.505066,32.023174,65536.000000"/>
 	</Editor>
 	<ModelTree>
 		<Node name="Root" id="16">
@@ -54,7 +54,7 @@
 		</Node>
 	</ZoneTree>
 	<MarkerTree>
-		<Node name="Root" id="F">
+		<Node name="Root" id="10">
 			<Node name="Entrances" id="0">
 				<Node name="Entry0" id="FFFFFFFF"/>
 			</Node>
@@ -72,6 +72,7 @@
 			<Node name="Pos_Mario_JumpTo3" id="C"/>
 			<Node name="Pos_SMB1_Bowser_JumpTo" id="D"/>
 			<Node name="CamPan_Battle" id="E"/>
+			<Node name="Pos_CutsceneStart" id="F"/>
 		</Node>
 	</MarkerTree>
 	<LightSets>
@@ -86,7 +87,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="15"/>
+			<MapObject name="Split Model" id="15" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -148,7 +149,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="14"/>
+			<MapObject name="Split Model" id="14" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -198,7 +199,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="13"/>
+			<MapObject name="CubeModel" id="13" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -272,7 +273,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="12"/>
+			<MapObject name="CubeModel" id="12" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -328,7 +329,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="11"/>
+			<MapObject name="CubeModel" id="11" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -348,7 +349,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="10"/>
+			<MapObject name="CubeModel" id="10" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_bridge">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -380,7 +381,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0" panUnit="0">
-			<MapObject name="Lava_BG" id="F"/>
+			<MapObject name="Lava_BG" id="F" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_lava">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -430,7 +431,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="E"/>
+			<MapObject name="Split Model" id="E" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_lava">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -480,7 +481,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0" panUnit="0">
-			<MapObject name="Lava_FG" id="D"/>
+			<MapObject name="Lava_FG" id="D" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_lava">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -536,7 +537,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="C"/>
+			<MapObject name="Split Model" id="C" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_lava">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -592,7 +593,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="B"/>
+			<MapObject name="CubeModel" id="B" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -702,7 +703,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="A"/>
+			<MapObject name="CubeModel" id="A" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -722,7 +723,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="9"/>
+			<MapObject name="CubeModel" id="9" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_brick">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -802,7 +803,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="8"/>
+			<MapObject name="CubeModel" id="8" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_bridge">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -834,7 +835,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="CubeModel" id="7"/>
+			<MapObject name="CubeModel" id="7" hidden="true"/>
 			<ShapeMesh ver="3" texture="">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -854,7 +855,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="6"/>
+			<MapObject name="Split Model" id="6" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_axe">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -880,7 +881,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="Split Model" id="5"/>
+			<MapObject name="Split Model" id="5" hidden="true"/>
 			<ShapeMesh ver="3" texture="nye_smb1_chain">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -958,7 +959,7 @@
 			<HitObject type="ROOT"/>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item2Coll" id="B" hidden="true"/>
+			<MapObject name="Item2Coll" id="B"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -976,7 +977,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Split Collider" id="A" hidden="true"/>
+			<MapObject name="Split Collider" id="A"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -994,7 +995,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item1Coll" id="9" hidden="true"/>
+			<MapObject name="Item1Coll" id="9"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -1012,7 +1013,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item3Coll" id="8" hidden="true"/>
+			<MapObject name="Item3Coll" id="8"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -1030,7 +1031,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="Item0Coll" id="7" hidden="true"/>
+			<MapObject name="Item0Coll" id="7"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -1048,7 +1049,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="ItemFloorColl" id="6" hidden="true"/>
+			<MapObject name="ItemFloorColl" id="6"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -1076,7 +1077,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="HullCollider" id="5" hidden="true"/>
+			<MapObject name="HullCollider" id="5"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -1142,7 +1143,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="4" hidden="true"/>
+			<MapObject name="MeshCollider" id="4"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -1162,7 +1163,7 @@
 			</HitMesh>
 		</Collider>
 		<Collider ver="0" flags="0" surface="0">
-			<MapObject name="MeshCollider" id="3" hidden="true"/>
+			<MapObject name="MeshCollider" id="3"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -1197,6 +1198,12 @@
 						<Vertex xyz="440,18,-73" uv="-2571,-2070" rgba="191,191,191,255"/>
 						<Vertex xyz="440,18,-26" uv="-2571,-2065" rgba="191,191,191,255"/>
 						<Vertex xyz="581,18,-73" uv="489,-2070" rgba="191,191,191,255"/>
+						<Vertex xyz="-51,-4,-73" uv="-2571,-2070" rgba="191,191,191,255"/>
+						<Vertex xyz="-192,-4,-73" uv="489,-2070" rgba="191,191,191,255"/>
+						<Vertex xyz="-51,-4,-26" uv="-2571,-2065" rgba="191,191,191,255"/>
+						<Vertex xyz="-192,-4,-73" uv="489,-2070" rgba="191,191,191,255"/>
+						<Vertex xyz="-192,-4,-26" uv="489,-2065" rgba="191,191,191,255"/>
+						<Vertex xyz="-51,-4,-26" uv="-2571,-2065" rgba="191,191,191,255"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
@@ -1209,6 +1216,8 @@
 						<Triangle ijk="21,22,23"/>
 						<Triangle ijk="24,25,26"/>
 						<Triangle ijk="27,28,29"/>
+						<Triangle ijk="30,31,32"/>
+						<Triangle ijk="33,34,35"/>
 					</TriangleList>
 				</TriangleBatch>
 			</HitMesh>
@@ -1232,7 +1241,7 @@
 			<HitObject type="ROOT"/>
 		</Zone>
 		<Zone ver="0">
-			<MapObject name="mainZone" id="0" hidden="true"/>
+			<MapObject name="mainZone" id="0"/>
 			<HitObject type="HIT"/>
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
@@ -1254,7 +1263,10 @@
 	</Zones>
 	<Markers>
 		<Marker ver="6" type="Root">
-			<MapObject name="Root" id="F"/>
+			<MapObject name="Root" id="10"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="-153,41,-50" yaw="-90.000000">
+			<MapObject name="Pos_CutsceneStart" id="F"/>
 		</Marker>
 		<Marker ver="6" type="CamTarget" pos="309,-4,-60" yaw="0.000000">
 			<MapObject name="CamPan_Battle" id="E"/>
@@ -1311,7 +1323,7 @@
 		<Marker ver="6" type="Group">
 			<MapObject name="Entrances" id="0"/>
 		</Marker>
-		<Marker ver="6" type="Entry" pos="-153,41,-50" yaw="-90.000000">
+		<Marker ver="6" type="Entry" pos="-153,-4,-50" yaw="-90.000000">
 			<MapObject name="Entry0" id="FFFFFFFF"/>
 		</Marker>
 	</Markers>

@@ -41,6 +41,8 @@
 
 @ $Script_EnterMap {
     Call DisablePlayerInput ( .True )
+    Call DisablePlayerPhysics ( .True )
+    Call SetPlayerPos ( ~Vec3D:Pos_CutsceneStart )
     Wait 30`
     Call SetPlayerSpeed ( *Fixed[4.0] )
     Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo1 0` )
@@ -63,7 +65,7 @@
     
 	% Call SetPlayerAnimation ( 0001002B )
 	Call SetPlayerJumpscale    ( *Fixed[0.8] )
-	Call PlayerJump1        ( ~Vec3D:Pos_Mario_JumpTo1  30` )
+	Call PlayerJump        ( ~Vec3D:Pos_Mario_JumpTo1  30` )
     
     Wait 30`
 	Call MakeLerp ( FF 0 30` .Easing:Linear )
@@ -77,6 +79,7 @@
 		Wait  1`
 	EndLoop
 	Call $ToggleLogo ( )
+    Call DisablePlayerPhysics ( .False )
     Call DisablePlayerInput ( .False )
     
 	Return
