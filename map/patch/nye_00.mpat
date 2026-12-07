@@ -295,8 +295,7 @@
     Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
     Wait  40`
     
-    Call ResetCam ( .Cam:Default *Fixed[1.0] )
-    Wait 30`
+    % Call ResetCam ( .Cam:Default *Fixed[1.0] )
     Call GotoMapSpecial ( "nye_02" 0` 7` ) % Slow fade to white
     Return
     End

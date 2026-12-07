@@ -484,6 +484,7 @@
 #new:DefenseTable $DefenseTable_8022154C_0B {
 .Element:Normal 00000001
 .Element:Ice -1`
+.Element:Fire 00000063
 .Element:End
 }
 

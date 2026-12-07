@@ -1731,14 +1731,14 @@
 %   18C:  		Case  ==  00000000 
   198:  			Call  GetActorVar   ( .Actor:Self 00000002 *Var0 ) %IF NO MORE BUZZIES, JUMP
   1B0:  			If  *Var0  ==  00000000 
-  1C0:  				ExecWait  $Script_8021D04C_0C % TO BE REPLACED BY JUMP ATTACK
+  1C0:  				ExecWait  $Script_Tutankoopa_Jump % TO BE REPLACED BY JUMP ATTACK
   1CC:  				Call  SetActorVar   ( .Actor:Self 00000000 00000001 )
   1E4:  			Else
                               Call RandInt ( 99` *Var0 )
                               If *Var0 > 49
   210:  				      ExecWait  $Script_8021D04C_0C 
                               Else
-  210:  				      ExecWait  $Script_8021D04C_0C % TO BE REPLACED BY JUMP ATTACK 
+  210:  				      ExecWait  $Script_Tutankoopa_Jump % TO BE REPLACED BY JUMP ATTACK 
                               EndIf
   268:  			EndIf
 %   270:  		Default
@@ -2439,3 +2439,56 @@
 0.200000d
 }
 
+#new:Script $Script_Tutankoopa_Jump
+{
+      Call  UseBattleCamPreset    ( 00000003 )
+      Call  MoveBattleCamOver (  20` )
+      Call SetTargetActor ( .Actor:Self .Actor:Player )
+      Call SetGoalToTarget ( .Actor:Self )
+      Call GetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
+      Add *Var1 50`
+      Set *Var2 0`
+      Wait 20`
+      Call UseBattleCamPreset ( 00000002 )
+      Call SetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
+      Call  SetActorSpeed     ( .Actor:Self *Fixed[4.0] )
+      Call SetActorSounds ( .Actor:Self .ActorSound:Jump 0 0 )
+      Call  SetAnimation  ( .Actor:Self 00000001 00680002 )
+      Call RunToGoal ( .Actor:Self 0` .False )
+      Call  SetAnimation  ( .Actor:Self 00000001 00680001 )
+      Call EnemyTestTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 0 5 10 )
+      Switch *Var0
+      CaseOR == .HitResult:Miss
+      CaseOR == .HitResult:Lucky
+            If  *VarA  ==  .HitResult:Lucky % 5
+                  Call  EnemyTestTarget   ( .Actor:Self *Var0 ~Flags:DamageType:TriggerLucky 00000000 00000000 00000000 )
+            EndIf
+            ExecWait DoReturnHome
+            Return
+      EndSwitch
+      Call SetGoalToTarget ( .Actor:Self )
+      Call SetActorJumpGravity ( .Actor:Self *Fixed[1.0] )
+      Call  SetAnimation  ( .Actor:Self 00000001 00680002 )
+      Call JumpToGoal ( .Actor:Self 15` .False .False .True )
+      Call  SetAnimation  ( .Actor:Self 00000001 00680001 )
+      Wait 2`
+      Call EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 0 0 2` 20 )
+      
+      Switch *Var0
+      CaseOR == .HitResult:Hit
+      CaseOR == .HitResult:QuakeImmune
+            Call SetActorJumpGravity ( .Actor:Self *Fixed[1.8] )
+            Call SetGoalPos ( .Actor:Self *Var1 *Var2 *Var3 )
+            Call JumpToGoal ( .Actor:Self 10` .False .False .False )
+      EndSwitch
+      
+      Call  UseBattleCamPreset    ( 00000002 )
+      Call  MoveBattleCamOver     (  15` )        
+      Wait 10`
+      Call SetGoalToHome ( .Actor:Self )
+      Call SetActorSpeed ( .Actor:Self *Fixed[3.0] )
+      Call  SetAnimation  ( .Actor:Self 00000001 00680002 )
+      Call RunToGoal ( .Actor:Self 0` .True )
+      Return
+      End
+}

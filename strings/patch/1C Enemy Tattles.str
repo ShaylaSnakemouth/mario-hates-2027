@@ -49,3 +49,39 @@
 	It shrinks every time you[BR]
 	jump on it![Wait][End]
 }
+
+#message:1C:01C
+{
+	[Style Right]
+	This is Tutankoopa.[BR]
+	[Wait][Next]
+	This guy has to be some kind of[BR]
+	ancient pharaoh![Pause:10][BR]
+	I wonder how long he has been[BR]
+	down here for...[BR]
+	[Wait][Next]
+	Max HP: 30, Attack Power: 2,[BR]
+	Defense Power: 0[BR]
+	[Wait][Next]
+	He attacks by throwing shells[BR]
+	from his pile or jumping on us.[BR]
+	[Wait][Next]
+	[Pause 5]Based on our surroundings,[BR]
+	he probably also summons chomps.[BR]
+	[Wait][End]
+}
+
+#message:1C:01E
+{
+	[Style Right]
+	This is a Stone Chomp.
+	[Pause 10]He's made of stone. Duh![BR]
+	[Wait][Next]
+	Max HP: 4, Attack Power: 2,[BR]
+	Defense Power: 1[BR]
+	[Wait][Next]
+	His jaws can supposedly crush[BR]
+	a Coconut.[BR]
+	[Pause 10]I don't know about you, but I[BR]
+	don't want to become a snack.[Wait][End]
+}
