@@ -190,9 +190,7 @@
     Call SetPlayerSpeed ( *Fixed[4.0] )
     Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo2 0` )
     
-    Call SpeakToPlayer ( .NpcID:NPC_PM64_Bowser 00800006 00800002 00000000 ~String:nye_04_bowser )
-    Call $Function_GiveGoombario (  )
-    Call StartBossBattle ( .Song:SpecialBattle )
+    Set *MapVar[1] .True
     Return
     End
 }
@@ -200,5 +198,45 @@
 @ $NpcGroupList_Generated {
 	2` $NpcGroup_Generated 2F030000
 	00000000 00000000 00000000
+}
+
+@ $Script_NpcIdle_NPC_PM64_Bowser {
+    Loop
+        If *MapVar[1] == .True
+            BreakLoop
+        EndIf
+        Wait 1`
+    EndLoop
+    
+    Call SpeakToPlayer ( .NpcID:NPC_PM64_Bowser 00800006 00800002 00000000 ~String:nye_04_bowser )
+    Call $Function_GiveGoombario (  )
+    Call StartBossBattle ( .Song:SpecialBattle )
+    
+	Return
+	End
+}
+
+@ $Script_NpcDefeat_NPC_PM64_Bowser {
+    Exec $Script_EndCutscene
+	Return
+	End
+}
+
+#new:Script $Script_EndCutscene {
+    Call DisablePlayerInput ( .True )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
+    Wait 30`
+    Call GotoMapSpecial ( "nye_01" 0` 7` ) % Slow fade to white
+    Return
+    End
 }
 
