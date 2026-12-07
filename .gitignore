@@ -41,6 +41,7 @@ raw
 !/image/**/kmr_tex.txa
 !/image/**/hos_tex.txa
 !/image/**/isk_tex.txa
+!/image/assets/ui/pause/map.png
 
 /strings/**/*.png
 /strings/**/*.xml

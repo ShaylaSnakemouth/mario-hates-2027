@@ -5,7 +5,7 @@
 	<Location id="1B" parent="19" posX="143" posY="186" update="97" path="-3,-7;-7,-4;-8,-2"/>
 	<Location id="02" parent="01" posX="100" posY="146" update="61" path=""/>
 	<Location id="1E" parent="1F" posX="36" posY="163" update="8D" path=""/>
-	<Location id="1F" parent="01" posX="74" posY="166" update="95" path="-8,3;-7,0;-8,-1;-7,-2"/>
+	<Location id="1F" parent="01" posX="175" posY="120" update="95" path="-109,49;-7,0;-8,-1;-7,-2"/>
 	<Location id="20" parent="01" posX="148" posY="153" update="B5" path="-9,0;-6,1;-7,0;-8,-1;-1,-8"/>
 	<Location id="21" parent="20" posX="154" posY="172" update="A4" path="1,-6;-3,-6"/>
 	<Location id="07" parent="20" posX="205" posY="168" update="B5" path="-7,-1;-7,-3;-7,-3;-7,-3;-7,-1;-7,-2;-7,0"/>
