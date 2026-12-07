@@ -1,37 +1,3 @@
-#new:Function $Function_CreateTitleScreenWorker {
-	PUSH RA
-	
-	LI A1, $Function_DrawTitleImage
-	JAL 8012323C % create_worker_frontUI
-	ORI A0, R0, 0
-	
-	POP RA
-	JR RA
-	ORI V0, R0, 2
-}
-
-#new:Function $Function_DrawTitleImage {
-	PUSH RA
-	
-	LI A0, $TitleLogo_ImageData
-	ORI A1, R0, 14
-	ORI A2, R0, 14
-	ORI A3, R0, FF
-	
-	JAL $DrawImageUI_RGBA32
-	NOP
-	
-	JPOP RA
-}
-
-#new:Data $TitleLogo_ImageData
-{
-	$TitleLogo   % raster
-	00000000   % palette -- ignored if format is not CI
-	112`         % height
-	200`         % width
-}
-
 @ $Script_8024FD70
 {
 	Call  DisablePlayerInput    ( .True )
@@ -168,8 +134,37 @@
 	EndThread
 	Exec $Script_DinoFootRotate
 	ExecWait $Script_DinoFootMove
-
-	Wait 85`
+	
+	Call $SetTitleOpacity ( 0 )
+	Call $ToggleLogo ( )
+	Thread
+        Call MakeLerp ( 0 FF 30` .Easing:Linear )
+        Loop
+            Call  UpdateLerp ( )
+			Call $SetTitleOpacity ( *Var0 )
+            
+            If  *Var1  ==  00000000
+                BreakLoop
+            EndIf
+            Wait  1`
+        EndLoop
+	EndThread
+	Wait 120`
+	Thread
+        Call MakeLerp ( FF 0 30` .Easing:Linear )
+        Loop
+            Call  UpdateLerp ( )
+			Call $SetTitleOpacity ( *Var0 )
+            
+            If  *Var1  ==  00000000
+                BreakLoop
+            EndIf
+            Wait  1`
+        EndLoop
+		Call $ToggleLogo ( )
+	EndThread
+	
+	Wait 40`
 
 	Call DisablePlayerPhysics ( .False )
 	Call ResetCam ( .Cam:Default *Fixed[2.0] )

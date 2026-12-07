@@ -40,6 +40,7 @@
 }
 
 @ $Script_EnterMap {
+    Wait 30`
     Call SetPlayerSpeed ( *Fixed[4.0] )
     Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo1 0` )
     

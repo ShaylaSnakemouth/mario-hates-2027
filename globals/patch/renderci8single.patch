@@ -1,0 +1,95 @@
+% trash patch clobbered together by one sb137. Use at your own risk or something idk
+
+#new:Data $logo_40mbc {
+    ~RasterFile:CI-8:title_40MillionBC.png
+}
+#new:Data $logo_pal_40mbc {
+    ~PaletteFile:CI-8:title_40MillionBC.png
+}
+
+#new:Data $logo_ptr {
+    $logo_40mbc
+    $logo_pal_40mbc
+}
+
+#new:Data $logo_toggle {
+    00
+}
+
+#new:Data $logo_opacity {
+    FF
+}
+
+#export:Function $ToggleLogo {
+LA  T0, $logo_toggle
+LB  T1, 0000 (T0)
+XORI T1, T1, 0001
+SB  T1, 0000 (T0)
+JR  RA
+LI  V0, 2
+}
+
+#export:Function $SetTitleOpacity {
+    PUSH RA, S0, S1
+    
+	% get argument: opacity
+	COPY      S0, A0 % S0: Evt* script (function argument)
+	LW        S1, C (S0) % S1: Bytecode* args = script->ptrReadPos
+	
+	JAL       ~Func:get_variable 
+	LW        A1, 0 (S1) % arg A1: *args
+	
+	COPY      S1, V0 % S1: first arg opacity
+    LI t0, $logo_opacity
+    SW V0, 0 (t0)
+    
+    POP RA, S0, S1
+    JR RA
+    ORI V0, R0, 2
+}
+
+@Hook 82760
+{
+
+LAB  T0, $logo_toggle
+
+BEQ     T0, R0, .END
+ORI     A1, R0, 0C8
+
+LI t2, $logo_ptr
+LW A0, 0 (t2)
+LI      A2, 070
+LI      A3, 2
+
+ADDIU   SP, SP, -50
+LI  T0, 1
+SW  T0, 0010 (SP)
+LW  T0, 4 (t2)
+SW  T0, 0014 (SP)
+
+%%% pos stuff
+LI  T0, 60` % xpos
+LI  T1, 53` % ypos
+SW  T0, 0018 (SP)
+SW  T1, 001C (SP)
+
+SW  R0, 0020 (SP)
+SW  R0, 0024 (SP)
+LI  T0, 0140
+SW  T0, 0028 (SP)
+LI  T0, 00F0
+SW  T0, 002C (SP)
+
+LI t1, $logo_opacity
+LW t0, 0 (t1)
+
+JAL     ~Func:draw_ci_image_with_clipping
+SW  T0, 0030 (SP)
+ADDIU   SP, SP, 50
+
+.END
+LW      S7, 0084 (SP)
+LW      S6, 0080 (SP)
+J       800E92B8
+LW      RA, 008C (SP)
+}
