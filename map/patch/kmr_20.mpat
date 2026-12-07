@@ -355,7 +355,7 @@
     SBI 10` , 0006 (t0) % max fp
     SBI 10` , 0007 (t0) % true max fp
 	
-    SBI 9` , 0008 (t0) % max BP
+    SBI 30` , 0008 (t0) % max BP
     SBI 4` , 0009 (t0) % level
     SBI 1` , 000A (t0) % Lucky Star
 	
