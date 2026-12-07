@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_01" author="unnamed" textures="hos_tex">
 	<Editor>
-		<Camera pos="151.747253,-403.359039,-846.214661" pitch="35.680096" yaw="181.600662"/>
+		<Camera pos="78.083786,-391.133087,-855.495544" pitch="41.920090" yaw="181.600433"/>
 		<Camera pos="24.966862,65536.000000,-657.926941"/>
 		<Camera pos="65536.000000,174.316284,-501.975677"/>
 		<Camera pos="-2.177383,-367.993530,65536.000000"/>
@@ -6275,7 +6275,7 @@
 		<Marker ver="6" type="Position" pos="225,-538,-588" yaw="-90.000000">
 			<MapObject name="AttackFXBlock2" id="E"/>
 		</Marker>
-		<Marker ver="6" type="Position" pos="205,-538,-650" yaw="-135.000000">
+		<Marker ver="6" type="Position" pos="70,-538,-743" yaw="-135.000000">
 			<MapObject name="AttackFXBlock1" id="D"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="70,200,-1103" yaw="0.000000">
