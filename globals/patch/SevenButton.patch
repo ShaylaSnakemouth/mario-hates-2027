@@ -1,0 +1,8 @@
+
+#new:String $String_Seven {
+Seven?![End]
+}
+
+@Data 0016C230 {
+[28] $String_Seven
+}
