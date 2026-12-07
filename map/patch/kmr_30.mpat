@@ -4,29 +4,29 @@
 	Call  DisablePlayerInput    ( .True )
 	Call  InterpPlayerYaw   (  270`  0` )
 	Call  SetPlayerPos  (  520`  0`  -180` )
-	Call  SetNpcAnimation   ( .NpcID:ParadePeach_00 00D6000D )
-	Call  SetNpcYaw     ( .NpcID:ParadePeach_00  270` )
-	Call  SetNpcPos     ( .NpcID:ParadePeach_00  560`  0`  -180` )
+	% Call  SetNpcAnimation   ( .NpcID:ParadePeach_00 00D6000D )
+	% Call  SetNpcYaw     ( .NpcID:ParadePeach_00  270` )
+	% Call  SetNpcPos     ( .NpcID:ParadePeach_00  560`  0`  -180` )
 	Call  DisablePartnerAI  ( 00000000 )
-	Call  SetNpcFlagBits    ( .Npc:Partner 00000200 .False )
-	Call  SetNpcPos     ( .Npc:Partner  0`  -500`  0` )
+	% Call  SetNpcFlagBits    ( .Npc:Partner 00000200 .False )
+	% Call  SetNpcPos     ( .Npc:Partner  0`  -500`  0` )
 	Call  EnableGroup   ( ~Model:the_end .False )
 	Call  UseSettingsFrom   ( .Cam:Default  0`  0`  0` )
 	Call  SetPanTarget  ( .Cam:Default  0`  0`  0` )
 	Call  SetCamPitch   ( .Cam:Default *Fixed[8.0] *Fixed[-11.5] )
 	Call  SetCamSpeed   ( .Cam:Default *Fixed[90.0] )
 	Call  PanToTarget   ( .Cam:Default 00000000 00000001 )
-	Thread
-		Call  SetNpcSpeed       ( .NpcID:ParadePeach_00 *Fixed[2.0] )
-		Call  SetNpcFlagBits    ( .NpcID:ParadePeach_00 00000200 .True )
-		Call  SetNpcFlagBits    ( .NpcID:ParadePeach_00 00000008 .False )
-		Call  SetNpcAnimation   ( .NpcID:ParadePeach_00 00D6000F )
-		Call  NpcMoveTo ( .NpcID:ParadePeach_00  450`  -60`  0` )
-		Call  SetNpcAnimation   ( .NpcID:ParadePeach_00 00D60010 )
-		Call  NpcMoveTo ( .NpcID:ParadePeach_00  350`  -90`  0` )
-		Call  NpcMoveTo ( .NpcID:ParadePeach_00  330`  -130`  0` )
-		Call  SetNpcAnimation   ( .NpcID:ParadePeach_00 00D6000E )
-	EndThread
+	% Thread
+	% 	Call  SetNpcSpeed       ( .NpcID:ParadePeach_00 *Fixed[2.0] )
+	% 	Call  SetNpcFlagBits    ( .NpcID:ParadePeach_00 00000200 .True )
+	% 	Call  SetNpcFlagBits    ( .NpcID:ParadePeach_00 00000008 .False )
+	% 	Call  SetNpcAnimation   ( .NpcID:ParadePeach_00 00D6000F )
+	% 	Call  NpcMoveTo ( .NpcID:ParadePeach_00  450`  -60`  0` )
+	% 	Call  SetNpcAnimation   ( .NpcID:ParadePeach_00 00D60010 )
+	% 	Call  NpcMoveTo ( .NpcID:ParadePeach_00  350`  -90`  0` )
+	% 	Call  NpcMoveTo ( .NpcID:ParadePeach_00  330`  -130`  0` )
+	% 	Call  SetNpcAnimation   ( .NpcID:ParadePeach_00 00D6000E )
+	% EndThread
 	Call  SetPlayerSpeed        ( *Fixed[2.0] )
 	Call  PlayerMoveTo  (  450`  -60`  0` )
 	Call  PlayerMoveTo  (  320`  -80`  0` )
@@ -73,6 +73,10 @@
 			Wait  *Var0
 		EndLoop
 	EndThread
+%    B0:  	Call  FadeOutMusic  ( 00000000 00001388 )
+%    C4:  	Wait  390`
+%    D0:  	Call  SetMusicTrack ( 00000000 .Song:TheEnd 00000000 00000008 )
+%    EC:  EndThread
 	Thread
 		Wait  240`
 		Loop
@@ -141,3 +145,22 @@
 	End
 }
 
+@ $Script_Main
+{
+    0:  Set   *GB_WorldLocation  .Location:MariosHouse
+   10:  Call  SetSpriteShading  ( .Shading:kmr_30 )
+   20:  Call  SetCamPerspective ( .Cam:Default 00000003  25`  16`  4096` )
+   40:  Call  SetCamBGColor     ( .Cam:Default  0`  0`  0` )
+   5C:  Call  SetCamEnabled     ( .Cam:Default .True )
+   70:  Call  SetCamLeadPlayer  ( .Cam:Default .False )
+%    84:  Call  MakeNpcs  ( .False $NpcGroupList_802408FC )
+   98:  Call  EnableStatusMenu  ( .False )
+%    A8:  Thread
+%    B0:  	Call  FadeOutMusic  ( 00000000 00001388 )
+%    C4:  	Wait  390`
+%    D0:  	Call  SetMusicTrack ( 00000000 .Song:TheEnd 00000000 00000008 )
+%    EC:  EndThread
+   F4:  Exec  $Script_80240C10
+  100:  Return
+  108:  End
+}

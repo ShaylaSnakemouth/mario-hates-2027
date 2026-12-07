@@ -242,7 +242,7 @@ why don't we fight?[BR]
 
 #message:2F:(kmr_30_credits)
 {
-[Style Narrate]
+[Style Inspect]
 [SetPosX 40][Down 5][Color:05]-[Color:00] Mario [Color:07]hates[Color:00] 2027 [Color:05]-[Color:00][BR]
 [BR]
 [SetPosX 20][Up 10]A hack by Shayla, Wrymouth[BR]
