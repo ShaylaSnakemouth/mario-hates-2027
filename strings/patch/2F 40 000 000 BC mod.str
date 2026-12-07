@@ -243,3 +243,21 @@ why don't we fight?[BR]
 [Wait][END]
 }
 
+#message:2F:(kmr_30_credits)
+{
+[Style Narrate]
+[SetPosX 40][Down 5][Color:05]-[Color:00] Mario [Color:07]hates[Color:00] 2027 [Color:05]-[Color:00][BR]
+[BR]
+[SetPosX 20][Up 10]A hack by Shayla, Wrymouth[BR]
+[SetPosX 70]& Darxoon[BR]
+[Wait][Next]
+[Down 5]Thank you for playing our hack![BR]
+[Wait][Next]
+Special thanks to:[BR]
+Fraiseffddf4 for making the[BR]
+Rex sprites[BR]
+[Wait][Next]
+Shyblookster137 for helping with[BR]
+drawing the logos each era.[Wait][End]
+}
+

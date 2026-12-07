@@ -1698,6 +1698,7 @@
             Call PlaySound ( 019E )
             Call  SummonEnemy   ( $StoneChomp_1 00000000 )
 
+            Wait 15`
             Call PlaySound ( 02DD )
                                                             % start X/Y/Z, end X/Y/Z, duration
             Call  PlayEffect        ( ~FX:ShapeSpell:Projectile 45` 25` 20` 45` 25` 20` 20` 00000000 00000000 00000000 00000000 00000000 )
