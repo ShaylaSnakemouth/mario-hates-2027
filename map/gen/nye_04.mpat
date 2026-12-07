@@ -301,7 +301,7 @@
 #new:NpcGroup $NpcGroup_Generated
 {
 	.NpcID:NPC_PM64_Bowser $NpcSettings_NPC_PM64_Bowser ~Vec3f:NPC_PM64_Bowser
-	00000000 00000000 00000000 00000000 000000B4
+	00000000 $Script_NpcSetup_NPC_PM64_Bowser 00000000 00000000 000000B4
 	~NoDrops
 	~Movement:NPC_PM64_Bowser
 	~AnimationTable:NPC_PM64_Bowser
@@ -320,6 +320,14 @@
 	00800002 0000s 0000s
 	00000000 00000000 00000000 00000000 00000000 00000000
 	00000000 00000000 0000s 0000s
+}
+
+#new:Script $Script_NpcSetup_NPC_PM64_Bowser
+{
+	Call  BindNpcIdle       ( .Npc:Self $Script_NpcIdle_NPC_PM64_Bowser )
+	Call  BindNpcDefeat     ( .Npc:Self $Script_NpcDefeat_NPC_PM64_Bowser )
+	Return
+	End
 }
 
 #new:NpcSettings $NpcSettings_NPC_Muskular
@@ -375,6 +383,18 @@
 }
 
 #new:Script $Script_CreateExitTriggers
+{
+	Return
+	End
+}
+
+#new:Script $Script_NpcIdle_NPC_PM64_Bowser
+{
+	Return
+	End
+}
+
+#new:Script $Script_NpcDefeat_NPC_PM64_Bowser
 {
 	Return
 	End
