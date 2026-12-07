@@ -4,7 +4,7 @@
 % stats
 [Index]        C1b 
 [Level]       100`b 
-[MaxHP]        50`b 
+[MaxHP]        35`b 
 [Coins]         0`b 
 [Flags]       00000000 
 [StatusTable] $StatusTable_8022151C_23 
