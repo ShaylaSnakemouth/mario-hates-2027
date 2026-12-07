@@ -167,6 +167,7 @@
     Call CloseMessage ()
     
     Call ShowMessageAtScreenPos ( ~String:nye_04_chill_out_2 000000A0 00000028 )
+    Call $Function_GiveChillOut
     
     Add *MapVar[0] 1`
     If *MapVar[0] >= 2`
@@ -176,6 +177,16 @@
     Call DisablePlayerInput ( .False )
 	Return
 	End
+}
+
+#new:Function $Function_GiveChillOut {
+    LIO t0, 8010F290
+	
+    SBI 2, 0290 (t0) % star power
+    SBI 2, 028E (t0) % max star power
+	
+    JR RA
+    ORI v0, r0, 2
 }
 
 #new:Script $Script_Mario_JumpToBowser {
