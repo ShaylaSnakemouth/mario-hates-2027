@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_00" author="unnamed" background="kmr_bg" textures="kmr_tex">
 	<Editor>
-		<Camera pos="314.129272,427.495911,-266.881927" pitch="42.880032" yaw="118.560036"/>
+		<Camera pos="588.001282,338.397552,174.721771" pitch="21.920017" yaw="356.799805"/>
 		<Camera pos="597.931396,65536.000000,-125.437019"/>
 		<Camera pos="65536.000000,0.920635,-151.947830"/>
 		<Camera pos="702.658447,467.797180,65536.000000"/>
@@ -1940,7 +1940,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0" panUnit="0">
-			<MapObject name="Waterfall" id="16" hidden="true"/>
+			<MapObject name="Waterfall" id="16"/>
 			<ShapeMesh ver="3" texture="hos_naminami3tif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -1949,12 +1949,12 @@
 					<TriangleBatch ver="0">
 						<VertexTable>
 							<Vertex xyz="616,-113,-283" uv="400,-1920" rgba="68,186,212,0"/>
-							<Vertex xyz="633,367,-283" uv="264,1920" rgba="180,206,212,255"/>
-							<Vertex xyz="616,367,-283" uv="400,1920" rgba="68,186,212,0"/>
+							<Vertex xyz="633,367,-283" uv="264,1920" rgba="68,-70,-44,0"/>
+							<Vertex xyz="616,367,-283" uv="400,1920" rgba="68,-70,-44,0"/>
 							<Vertex xyz="633,-113,-283" uv="264,-1920" rgba="180,206,212,255"/>
-							<Vertex xyz="699,367,-283" uv="-264,1920" rgba="180,206,212,255"/>
+							<Vertex xyz="699,367,-283" uv="-264,1920" rgba="68,-70,-44,0"/>
 							<Vertex xyz="699,-113,-283" uv="-264,-1920" rgba="180,206,212,255"/>
-							<Vertex xyz="716,367,-283" uv="-400,1920" rgba="68,186,212,0"/>
+							<Vertex xyz="716,367,-283" uv="-400,1920" rgba="68,-70,-44,0"/>
 							<Vertex xyz="716,-113,-283" uv="-400,-1920" rgba="68,186,212,25"/>
 						</VertexTable>
 						<TriangleList>

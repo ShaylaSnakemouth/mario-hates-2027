@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_04" author="unnamed" textures="hos_tex">
 	<Editor>
-		<Camera pos="370.441315,94.000153,78.237076" pitch="12.240019" yaw="5.121263"/>
+		<Camera pos="342.916626,181.311676,322.834290" pitch="20.560020" yaw="356.161224"/>
 		<Camera pos="61.751400,65536.000000,-17.891554"/>
 		<Camera pos="65536.000000,-32.000000,-50.000000"/>
 		<Camera pos="93.521965,52.594040,65536.000000"/>
@@ -1247,7 +1247,7 @@
 		</Marker>
 		<Marker ver="6" type="NPC" pos="507,18,-48" yaw="0.000000">
 			<MapObject name="NPC_SMB1_Bowser" id="5"/>
-			<NPC generate="false" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
+			<NPC generate="true" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
 			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 			<Sprite sprite="EE" palette="0" defaultAnimation="1" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 		</Marker>
