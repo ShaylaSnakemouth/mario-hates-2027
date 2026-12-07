@@ -88,3 +88,25 @@
 	It shrinks every time you[BR]
 	jump on it![Wait][End]
 }
+
+#string:1C:06C
+{
+	[Style Right]
+	It's the Evil King Bowser![BR]
+	[Pause 10]Finally, after all this time![BR]
+	[Wait][Next]
+	Max HP: 40, Defense Power: 1[BR]
+	[Wait][Next]
+	He has a huge arsenal of[BR]
+	attacks, from blowing clouds[BR]
+	of fire to jumping on us.[BR]
+	[Wait][Next]
+	Fire Attack: 8,[BR]
+	Stamp Attack/Nail Attack: 6[BR]
+	[Wait][Next]
+	I'm sure he has other attacks[BR]
+	that I don't know.[BR]
+	[Pause 10]Boy, does he look nasty![BR]
+	[Wait][Next]
+	Let's take him, Mario![Wait][End]
+}
