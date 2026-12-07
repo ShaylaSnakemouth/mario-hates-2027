@@ -302,7 +302,7 @@
 #new:NpcGroup $NpcGroup_Generated
 {
 	.NpcID:NPC_SMB1_Bowser $NpcSettings_NPC_SMB1_Bowser ~Vec3f:NPC_SMB1_Bowser
-	00000000 00000000 00000000 00000000 FFFFFFA6
+	00000000 00000000 00000000 00000000 0000005A
 	~NoDrops
 	~Movement:NPC_SMB1_Bowser
 	~AnimationTable:NPC_SMB1_Bowser
@@ -355,6 +355,19 @@
 #new:Script $Script_NpcSetup_NPC_Muskular
 {
 	Call  BindNpcInteract   ( .Npc:Self $Script_NpcInteract_NPC_Muskular )
+	Return
+	End
+}
+
+#new:Script $Script_PanCamera_CamPan_Battle
+{
+	Call  UseSettingsFrom   ( .Cam:Default 309` -4` -60` )
+	Call  SetCamPitch       ( .Cam:Default *Fixed[15.000000] *Fixed[-6.000000] )
+	Call  SetCamDistance    ( .Cam:Default 450` )
+	Call  SetPanTarget      ( .Cam:Default ~Vec3d:CamPan_Battle )
+	Call  SetCamSpeed       ( .Cam:Default *Fixed[1.000000] )
+	Call  PanToTarget       ( .Cam:Default 00000000 00000001 )
+	Call  WaitForCam        ( .Cam:Default *Fixed[1.0] )
 	Return
 	End
 }

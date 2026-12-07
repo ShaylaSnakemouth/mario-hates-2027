@@ -194,6 +194,7 @@
 
 #new:Script $Script_Mario_JumpToBowser {
     Call DisablePlayerInput ( .True )
+    Call NpcFacePlayer ( .NpcID:NPC_SMB1_Bowser 0` )
 
     Call SetPlayerSpeed ( *Fixed[4.0] )
     Call PlayerMoveTo ( ~Vec2D:Pos_Mario_JumpTo1 0` )
@@ -202,12 +203,25 @@
 	Call PlayerJump        ( ~Vec3D:Pos_Mario_JumpTo2  25` )
     Call  SetMusicTrack ( 00000000 .Song:BowserTheme 00000000 00000008 )
     
+    
     Call SetPlayerSpeed ( *Fixed[4.0] )
     Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo2 0` )
+    ExecWait $Script_PanCamera_CamPan_Battle
     
     Set *MapVar[1] .True
     Return
     End
+}
+
+@ $Script_PanCamera_CamPan_Battle
+{
+	Call  UseSettingsFrom   ( .Cam:Default 309` -4` -60` )
+	Call  SetPanTarget      ( .Cam:Default ~Vec3d:CamPan_Battle )
+	Call  SetCamSpeed       ( .Cam:Default *Fixed[2.000000] )
+	Call  PanToTarget       ( .Cam:Default 00000000 00000001 )
+	Call  WaitForCam        ( .Cam:Default *Fixed[1.0] )
+	Return
+	End
 }
 
 @ $NpcGroupList_Generated {
@@ -235,6 +249,9 @@
     Call SetNpcJumpscale ( .NpcID:NPC_PM64_Bowser *Fixed[1.0] )
     Call NpcJump0 ( .NpcID:NPC_PM64_Bowser ~Vec3D:NPC_SMB1_Bowser 30` )
     Thread
+        Call PlaySound ( 0390 )
+                    % X/Y/Z, direction? X/Y/Z, num stars
+        Call  PlayEffect    ( ~FX:Stars:Fountain3 ~Vec3D:NPC_SMB1_Bowser ~Vec3D:Pos_SMB1_Bowser_JumpTo 00000005 00000000 00000000 00000000 00000000 00000000 )
         Call SetNpcJumpscale ( .NpcID:NPC_SMB1_Bowser *Fixed[0.75] )
         Call NpcJump0 ( .NpcID:NPC_SMB1_Bowser ~Vec3D:Pos_SMB1_Bowser_JumpTo 30` )
     EndThread
