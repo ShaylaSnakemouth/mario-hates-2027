@@ -352,9 +352,9 @@
     SBI 1, 0000 (t0) % set Boots
     SBI 1, 0001 (t0) % set Hammer
 	
-    SBI 10` , 0002 (t0) % set hp
-    SBI 10` , 0003 (t0) % max hp
-    SBI 10` , 0004 (t0) % true max hp
+    SBI 20` , 0002 (t0) % set hp
+    SBI 20` , 0003 (t0) % max hp
+    SBI 20` , 0004 (t0) % true max hp
 	
     SBI 10` , 0005 (t0) % set fp
     SBI 10` , 0006 (t0) % max fp

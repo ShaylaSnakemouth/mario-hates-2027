@@ -58,7 +58,12 @@ Uses 2 FP and 1 BP.[BR]
 #message:2F:(nye_03_tutankoopa)
 {
 [Style Left]
-Hiii[BR]
+Oh, an intruder! I was worried[BR]
+I would have to spend this[BR]
+New Years alone...[BR]
+[Wait][Next]
+Your company tonight will[BR]
+be fun.
 [Wait][END]
 }
 
@@ -73,7 +78,8 @@ Take [Color:07]2 Super Shrooms[Color:00]?[BR]
 #message:2F:(nye_02_fp_batch)
 {
 [Style Inspect]
-Take [Color:07]2 Maple Syrups[Color:00]?[BR]
+Take [Color:07]1 Coco Pop[Color:00] and[BR]
+[Color:07]1 Boiled Egg[Color:00]?[BR]
 [Yield][END]
 }
 
@@ -82,7 +88,7 @@ Take [Color:07]2 Maple Syrups[Color:00]?[BR]
 {
 [Style Inspect]
 Take [Color:07]1 Honey Super[Color:00] and[BR]
-[Color:07]1 Fire Flower[Color:00]?[BR]
+[Color:07]1 Egg Missile[Color:00]?[BR]
 [Yield][END]
 }
 
