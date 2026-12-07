@@ -311,17 +311,17 @@
 }
 
 #new:DefenseTable $DefenseTable_Two {
-    .Element:Normal 00000001
+    .Element:Normal 00000000
     .Element:End
 }
 
 #new:DefenseTable $DefenseTable_Zero {
-    .Element:Normal 00000001
+    .Element:Normal 00000000
     .Element:End
 }
 
 #new:DefenseTable $DefenseTable_Seven {
-    .Element:Normal 00000001
+    .Element:Normal 00000000
     .Element:End
 }
 
