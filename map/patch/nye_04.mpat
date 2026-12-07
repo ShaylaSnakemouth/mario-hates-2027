@@ -173,6 +173,8 @@
     If *MapVar[0] >= 2`
         ExecWait $Script_Mario_JumpToBowser
     EndIf
+
+    Call SetNpcPos ( .NpcID:NPC_Muskular 0` -1000` 0` )
     
     Call DisablePlayerInput ( .False )
 	Return
@@ -207,7 +209,7 @@
 }
 
 @ $NpcGroupList_Generated {
-	2` $NpcGroup_Generated 2F030000
+	3` $NpcGroup_Generated 2F030000
 	00000000 00000000 00000000
 }
 
@@ -218,10 +220,26 @@
         EndIf
         Wait 1`
     EndLoop
+
+    Call SetNpcJumpscale ( .NpcID:NPC_SMB1_Bowser *Fixed[1.0] )
+    Call NpcJump0 ( .NpcID:NPC_SMB1_Bowser ~Vec3D:NPC_SMB1_Bowser 15` )
+    Wait 10`
+    Call SetNpcJumpscale ( .NpcID:NPC_SMB1_Bowser *Fixed[1.0] )
+    Call NpcJump0 ( .NpcID:NPC_SMB1_Bowser ~Vec3D:NPC_SMB1_Bowser 15` )
+    Wait 10`
+    Call SetNpcJumpscale ( .NpcID:NPC_SMB1_Bowser *Fixed[1.0] )
+    Call NpcJump0 ( .NpcID:NPC_SMB1_Bowser ~Vec3D:NPC_SMB1_Bowser 15` )
+    Wait 10`
+    Call SetNpcJumpscale ( .NpcID:NPC_PM64_Bowser *Fixed[1.0] )
+    Call NpcJump0 ( .NpcID:NPC_PM64_Bowser ~Vec3D:NPC_SMB1_Bowser 30` )
+    Call ShakeCam ( .Cam:Default 1` 15` *Fixed[1.0] )
+    Call SetNpcJumpscale ( .NpcID:NPC_SMB1_Bowser *Fixed[0.75] )
+    Call NpcJump0 ( .NpcID:NPC_SMB1_Bowser ~Vec3D:Pos_SMB1_Bowser_JumpTo 30` )
+
     
     Call SpeakToPlayer ( .NpcID:NPC_PM64_Bowser 00800006 00800002 00000000 ~String:nye_04_bowser )
     Call $Function_GiveGoombario (  )
-    Call StartBossBattle ( .Song:SpecialBattle )
+    Call StartBossBattle ( .Song:FinalBowserBattle )
     
 	Return
 	End

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_04" author="unnamed" textures="hos_tex">
 	<Editor>
-		<Camera pos="342.916626,181.311676,322.834290" pitch="20.560020" yaw="356.161224"/>
-		<Camera pos="61.751400,65536.000000,-17.891554"/>
+		<Camera pos="254.641235,155.826736,212.282684" pitch="13.200019" yaw="359.041290"/>
+		<Camera pos="334.174652,65536.000000,-85.858940"/>
 		<Camera pos="65536.000000,-32.000000,-50.000000"/>
-		<Camera pos="93.521965,52.594040,65536.000000"/>
+		<Camera pos="354.231537,87.175049,65536.000000"/>
 	</Editor>
 	<ModelTree>
 		<Node name="Root" id="16">
@@ -54,7 +54,7 @@
 		</Node>
 	</ZoneTree>
 	<MarkerTree>
-		<Node name="Root" id="D">
+		<Node name="Root" id="E">
 			<Node name="Entrances" id="0">
 				<Node name="Entry0" id="FFFFFFFF"/>
 			</Node>
@@ -70,6 +70,7 @@
 			<Node name="Pos_Mario_JumpTo2" id="A"/>
 			<Node name="Pos_Mario_WalkTo2" id="B"/>
 			<Node name="Pos_Mario_JumpTo3" id="C"/>
+			<Node name="Pos_SMB1_Bowser_JumpTo" id="D"/>
 		</Node>
 	</MarkerTree>
 	<LightSets>
@@ -1216,7 +1217,10 @@
 	</Zones>
 	<Markers>
 		<Marker ver="6" type="Root">
-			<MapObject name="Root" id="D"/>
+			<MapObject name="Root" id="E"/>
+		</Marker>
+		<Marker ver="6" type="Position" pos="264,-120,-107" yaw="0.000000">
+			<MapObject name="Pos_SMB1_Bowser_JumpTo" id="D"/>
 		</Marker>
 		<Marker ver="6" type="Position" pos="455,18,-46" yaw="0.000000">
 			<MapObject name="Pos_Mario_JumpTo3" id="C"/>
@@ -1239,13 +1243,13 @@
 		<Marker ver="6" type="Position" pos="-70,41,-50" yaw="-90.000000">
 			<MapObject name="Pos_Mario_WalkTo1" id="7"/>
 		</Marker>
-		<Marker ver="6" type="NPC" pos="357,-3,-48" yaw="180.000000">
+		<Marker ver="6" type="NPC" pos="357,200,-48" yaw="180.000000">
 			<MapObject name="NPC_PM64_Bowser" id="6"/>
 			<NPC generate="true" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="24"/>
 			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 			<Sprite sprite="80" palette="0" defaultAnimation="2" animationOverrides="0" animations="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
 		</Marker>
-		<Marker ver="6" type="NPC" pos="507,18,-48" yaw="0.000000">
+		<Marker ver="6" type="NPC" pos="357,-3,-48" yaw="90.000000">
 			<MapObject name="NPC_SMB1_Bowser" id="5"/>
 			<NPC generate="true" flags="0" tattle="" height="0" radius="0" level="0" actionFlags="0" callbacks="0"/>
 			<Movement type="Stationary" data="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"/>
