@@ -57,10 +57,10 @@
 }
 
 #new:Stage $Stage_Nye03 {
-    "kmr_tex" %texture archive
+    "hos_tex" %texture archive
     "nye_bt03_shape" %shape file
     "nye_bt03_hit" %hit file
-    00000000 % BeforeBattle
+    $Script_SetupTexturePan_bt_03 % BeforeBattle
     00000000 % AfterBattle
     00000000 % background
     00000000 % foreground modellist
@@ -69,9 +69,33 @@
     00000000
 }
 
+#new:Script $Script_SetupTexturePan_bt_03
+{
+	Call     802C9000 	( ~Model:nye_bt03:Lava_FG 0 )
+	Call     802C9000 	( ~Model:nye_bt03:Lava_BG 0 )
+	Thread
+		Set  *Var[0] 0
+		Set  *Var[1] 32
+		Set  *Var[2] 0
+		Set  *Var[3] 0
+		Set  *Var[4] 0
+		Set  *Var[5] 1
+		Set  *Var[6] 0
+		Set  *Var[7] 0
+		Set  *Var[8] 0
+		Set  *Var[9] 0
+		Set  *Var[A] 0
+		Set  *Var[B] 0
+		Set  *Var[C] 0
+		Exec $Script_TexturePan_Update
+	EndThread
+	Return
+	End
+}
+
 #new:Script $Script_BeforeBattle_nye00
 {
-    Exec $Script_SetupTexturePan
+    Exec $Script_SetupTexturePan_bt_00
     % Exec $Script_RouletteSpin
     Call SetGroupEnabled ( ~Model:nye_bt00:SmallWheelGroup .False )
     Call SetBattleVar ( 3 .False ) % wheel disabled
@@ -117,7 +141,7 @@
 }
 
 #new:Formation $Formation_03 {
-    $23_Bowser1  00000001 0000000A 00000000 00000000 00000000 00000000
+    $23_Bowser1  00000002 0000000A 00000000 00000000 00000000 00000000
 }
 
 #new:Actor $Rex {
@@ -1553,7 +1577,7 @@
     End
 }
 
-#new:Script $Script_SetupTexturePan
+#new:Script $Script_SetupTexturePan_bt_00
 {
     Call     802C9000 	( ~Model:nye_bt00:UpperStars 1 )
     Call     802C9000 	( ~Model:nye_bt00:FivePillar 3 )
