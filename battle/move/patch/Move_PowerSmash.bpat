@@ -30,7 +30,7 @@
 				Case  ==  .Item:SpinJump % 2
 					Call  PlaySoundAtActor  ( .Actor:Player .Sound:Empty_010E )
 			EndSwitch
-			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Smash|Fire 00000019 00000000 *VarF 00000070 )
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Fire|Smash 00000019 00000000 *VarF 00000070 )
 		Default
 			Call  GetMenuSelection  ( *Var0 *Var1 *Var2 )
 			Switch  *Var1
@@ -41,7 +41,7 @@
 				Case  ==  .Item:SpinJump % 2
 					Call  PlaySoundAtActor  ( .Actor:Player .Sound:Empty_010E )
 			EndSwitch
-			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Smash|Fire 00000019 00000000 *VarE 00000030 )
+			Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:Fire|Smash 00000019 00000000 *VarE 00000030 )
 	EndSwitch
 	Switch  *Var0
 		CaseOR  ==  00000001 % 1
