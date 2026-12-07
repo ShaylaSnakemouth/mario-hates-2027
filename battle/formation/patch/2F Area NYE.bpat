@@ -1539,6 +1539,7 @@
         
         Call GetActorVar ( .Actor:Self 1` *Var0)
         If *Var0 == .True
+            Call SetActorVar ( .Actor:Self 1` .False)
             ExecWait $Script_SevenFail_Finish
         EndIf
     EndCaseGroup
