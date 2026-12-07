@@ -355,7 +355,7 @@
     SBI 10` , 0006 (t0) % max fp
     SBI 10` , 0007 (t0) % true max fp
 	
-    SBI 9` , 0008 (t0) % max BP
+    SBI 30` , 0008 (t0) % max BP
     SBI 4` , 0009 (t0) % level
     SBI 1` , 000A (t0) % Lucky Star
 	
@@ -390,32 +390,35 @@
 	% vanilla... :(
 	Set   *GB_WorldLocation  .Location:MariosHouse
 	Call  GetEntryID    ( *Var0 )
-	If  *Var0  ==  ~Entry:Entry2
-		Set   *GB_StoryProgress  .Story:Epilogue
+	If *Var0 == 5`
+		Call EnableGroup ( ~Model:DinoFoot_Group .False )
 	EndIf
-	Call  GetEntryID    ( *Var0 )
-	If  *Var0  ==  ~Entry:Entry4
-		Set   *MapFlag[0A]  .False
-		If  *GF_KMR20_ReunitedWithLuigi  ==  .False
-			Set   *GF_KMR20_ReunitedWithLuigi  .True
-			If  *GB_StoryProgress  <  .Story:Ch3_InvitedToBoosMansion % FFFFFFCE
-				Set   *MapFlag[0A]  .True
-			EndIf
-		EndIf
-	EndIf
-	Set   *MapFlag[0C]  .False
+	% If  *Var0  ==  ~Entry:Entry2
+	% 	Set   *GB_StoryProgress  .Story:Epilogue
+	% EndIf
+	% Call  GetEntryID    ( *Var0 )
+	% If  *Var0  ==  ~Entry:Entry4
+	% 	Set   *MapFlag[0A]  .False
+	% 	If  *GF_KMR20_ReunitedWithLuigi  ==  .False
+	% 		Set   *GF_KMR20_ReunitedWithLuigi  .True
+	% 		If  *GB_StoryProgress  <  .Story:Ch3_InvitedToBoosMansion % FFFFFFCE
+	% 			Set   *MapFlag[0A]  .True
+	% 		EndIf
+	% 	EndIf
+	% EndIf
+	% Set   *MapFlag[0C]  .False
 	Call  SetSpriteShading  ( .Shading:None )
 	Call  SetCamPerspective ( .Cam:Default 00000003  25`  16`  4096` )
 	Call  SetCamBGColor     ( .Cam:Default  0`  0`  0` )
 	Call  SetCamEnabled     ( .Cam:Default .True )
 	Call  SetCamLeadPlayer  ( .Cam:Default .False )
-	Exec  $Script_80242C40
-	Call  GetEntryID        ( *Var0 )
-	If  *Var0  <  ~Entry:Entry4
-		Call  MakeNpcs  ( .False $NpcGroupList_8024A88C )
-	Else
-		Call  MakeNpcs  ( .False $NpcGroupList_8024DEDC )
-	EndIf
+	% Exec  $Script_80242C40
+	% Call  GetEntryID        ( *Var0 )
+	% If  *Var0  <  ~Entry:Entry4
+	% 	Call  MakeNpcs  ( .False $NpcGroupList_8024A88C )
+	% Else
+	% 	Call  MakeNpcs  ( .False $NpcGroupList_8024DEDC )
+	% EndIf
 	ExecWait  $Script_MakeEntities
 	Call  EnableGroup   ( ~Model:g100 .False )
 	Exec  $Script_80246794

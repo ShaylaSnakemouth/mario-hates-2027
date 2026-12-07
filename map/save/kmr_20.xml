@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="kmr_20" author="unnamed" background="kmr_bg" textures="kmr_tex">
 	<Editor>
-		<Camera pos="845.403015,96.562950,-246.050507" pitch="6.320000" yaw="305.637878"/>
+		<Camera pos="1290.116943,131.567261,-398.912598" pitch="10.000000" yaw="-50.405754"/>
 		<Camera pos="1006.246216,65536.000000,-731.434265"/>
 		<Camera pos="65536.000000,12.198353,-728.702881"/>
 		<Camera pos="502.266022,27.504799,65536.000000"/>
@@ -13522,7 +13522,7 @@
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="MODEL" lightset="0">
-			<MapObject name="o365" id="51" hidden="true" dumped="true" fileOffset="1EC04"/>
+			<MapObject name="o365" id="51" dumped="true" fileOffset="1EC04"/>
 			<ShapeMesh ver="3" texture="kmr_fencetif">
 				<DisplayList>
 					<F3DEX2 cmd="E7000000,0"/>
@@ -19728,10 +19728,10 @@
 			<HitMesh ver="0">
 				<TriangleBatch ver="0">
 					<VertexTable>
-						<Vertex xyz="1066,0,-618"/>
-						<Vertex xyz="1099,0,-798"/>
-						<Vertex xyz="852,0,-1004"/>
-						<Vertex xyz="632,0,-806"/>
+						<Vertex xyz="1066,-10,-618"/>
+						<Vertex xyz="1099,-10,-798"/>
+						<Vertex xyz="852,-10,-1004"/>
+						<Vertex xyz="632,-10,-806"/>
 					</VertexTable>
 					<TriangleList>
 						<Triangle ijk="0,1,2"/>
