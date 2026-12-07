@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_bt00" author="unnamed" stage="true" textures="hos_tex">
 	<Editor>
-		<Camera pos="-67.840126,90.394135,30.967999" pitch="-3.519989" yaw="4.319957"/>
-		<Camera pos="-37.846703,65536.000000,-61.784508"/>
-		<Camera pos="65536.000000,-8.903973,-34.935429"/>
-		<Camera pos="3.440773,16.936960,65536.000000"/>
+		<Camera pos="0.000000,129.586548,495.134033" pitch="8.000000" yaw="0.000000"/>
+		<Camera pos="-76.239990,65536.000000,-51.683712"/>
+		<Camera pos="65536.000000,104.215622,-66.737526"/>
+		<Camera pos="-48.476093,107.260345,65536.000000"/>
 	</Editor>
 	<ModelTree>
-		<Node name="Root" id="24">
+		<Node name="Root" id="26">
 			<Node name="CylinderModel" id="0"/>
 			<Node name="Split Model" id="1"/>
 			<Node name="Split Model" id="2"/>
@@ -45,6 +45,9 @@
 				<Node name="Wheel_TL" id="21"/>
 				<Node name="Wheel_BR" id="22"/>
 			</Node>
+			<Node name="Wheel_Arrow_Group" id="25">
+				<Node name="Wheel_Arrow" id="24"/>
+			</Node>
 		</Node>
 	</ModelTree>
 	<ColliderTree>
@@ -79,9 +82,94 @@
 	</LightSets>
 	<Models>
 		<Model ver="2" type="ROOT" lightset="1">
-			<MapObject name="Root" id="24" dumped="true" fileOffset="36A0"/>
+			<MapObject name="Root" id="26" dumped="true" fileOffset="36A0"/>
 			<BoundingBox empty="false" min="-188,-195,-178" max="1137,175,436"/>
 			<PropertyList>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="GROUP" lightset="0">
+			<MapObject name="Wheel_Arrow_Group" id="25"/>
+			<BoundingBox empty="false" min="-83,120,-64" max="-53,140,-54"/>
+			<TransformMatrix m="1.000000,0.000000,0.000000,-68.000000,0.000000,1.000000,0.000000,130.000000,0.000000,0.000000,1.000000,-64.000000,0.000000,0.000000,0.000000,1.000000"/>
+			<PropertyList>
+				<Property v="60,0,0"/>
+				<Property v="60,0,1"/>
+			</PropertyList>
+		</Model>
+		<Model ver="2" type="MODEL" lightset="0">
+			<MapObject name="Wheel_Arrow" id="24"/>
+			<ShapeMesh ver="3" texture="hos_shiroyanetif">
+				<DisplayList>
+					<F3DEX2 cmd="E7000000,0"/>
+					<F3DEX2 cmd="D9FDFFFF,0"/>
+					<F3DEX2 cmd="D9FFFFFF,200400"/>
+					<TriangleBatch ver="0">
+						<VertexTable>
+							<Vertex xyz="15,10,0" uv="1536,0" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="15,10,10" uv="1024,0" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="15,0,10" uv="1024,512" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="0,0,0" uv="2048,-2048" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="0,0,10" uv="2048,-1024" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="15,10,10" uv="3072,-1024" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="15,0,0" uv="1536,512" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="15,10,0" uv="1536,0" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="15,0,10" uv="1024,512" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="15,10,10" uv="1024,0"/>
+							<Vertex xyz="0,0,10" uv="512,0"/>
+							<Vertex xyz="0,-10,10" uv="512,512"/>
+							<Vertex xyz="15,10,0" uv="3072,-2048" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="0,0,0" uv="2048,-2048" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="15,10,10" uv="3072,-1024" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="15,0,10" uv="1024,512"/>
+							<Vertex xyz="15,0,10" uv="1024,-1024"/>
+							<Vertex xyz="0,-10,10" uv="0,-1024"/>
+							<Vertex xyz="0,-10,0" uv="0,-2048"/>
+							<Vertex xyz="15,0,0" uv="1024,-2048"/>
+							<Vertex xyz="-15,0,0" uv="512,512" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="-15,0,10" uv="1024,512" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="-15,10,0" uv="512,0" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="-15,10,0" uv="512,0" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="-15,0,10" uv="1024,512" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="-15,10,10" uv="1024,0" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="-15,0,10" uv="1024,512"/>
+							<Vertex xyz="0,-10,10" uv="1536,512"/>
+							<Vertex xyz="-15,10,10" uv="1024,0"/>
+							<Vertex xyz="0,0,10" uv="1536,0"/>
+							<Vertex xyz="-15,10,0" uv="0,-2048" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="-15,10,10" uv="0,-1024" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="0,0,0" uv="1024,-2048" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="0,0,0" uv="1024,-2048" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="-15,10,10" uv="0,-1024" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="0,0,10" uv="1024,-1024" rgba="-65,-65,-65,-1"/>
+							<Vertex xyz="-15,0,0" uv="2048,-2048"/>
+							<Vertex xyz="0,-10,0" uv="3072,-2048"/>
+							<Vertex xyz="-15,0,10" uv="2048,-1024"/>
+							<Vertex xyz="0,-10,10" uv="3072,-1024"/>
+						</VertexTable>
+						<TriangleList>
+							<Triangle ijk="0,1,2"/>
+							<Triangle ijk="3,4,5"/>
+							<Triangle ijk="6,7,8"/>
+							<Triangle ijk="9,10,11"/>
+							<Triangle ijk="12,13,14"/>
+							<Triangle ijk="15,9,11"/>
+							<Triangle ijk="16,17,18"/>
+							<Triangle ijk="19,16,18"/>
+							<Triangle ijk="20,21,22"/>
+							<Triangle ijk="23,24,25"/>
+							<Triangle ijk="26,27,28"/>
+							<Triangle ijk="28,27,29"/>
+							<Triangle ijk="30,31,32"/>
+							<Triangle ijk="33,34,35"/>
+							<Triangle ijk="36,37,38"/>
+							<Triangle ijk="38,37,39"/>
+						</TriangleList>
+					</TriangleBatch>
+				</DisplayList>
+			</ShapeMesh>
+			<PropertyList>
+				<Property v="5C,0,1"/>
+				<Property v="5F,0,0"/>
 			</PropertyList>
 		</Model>
 		<Model ver="2" type="GROUP" lightset="0">
