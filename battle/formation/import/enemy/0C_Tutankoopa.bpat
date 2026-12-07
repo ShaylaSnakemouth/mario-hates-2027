@@ -2472,8 +2472,7 @@
       Call JumpToGoal ( .Actor:Self 15` .False .False .True )
       Call  SetAnimation  ( .Actor:Self 00000001 00680001 )
       Wait 2`
-      Call GetActorVar ( .Actor:Self 0` *Var0 )
-      Call EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 0 0 *Var0 20 )
+      Call EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:0 0 0 2` 20 )
       
       Switch *Var0
       CaseOR == .HitResult:Hit
