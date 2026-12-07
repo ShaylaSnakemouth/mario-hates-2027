@@ -2,8 +2,8 @@
 
 #new:Actor $0B_StoneChomp {
 % stats
-[Index]        0b 
-[Level]        14`b 
+[Index]        18b 
+[Level]        0`b 
 [MaxHP]         4`b 
 [Coins]         5`b 
 [Flags]       00000000 
