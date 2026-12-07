@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_01" author="unnamed" textures="hos_tex">
 	<Editor>
-		<Camera pos="70.000000,473.538177,77.703308" pitch="10.000000" yaw="0.000000"/>
-		<Camera pos="73.584061,65536.000000,-345.002594"/>
+		<Camera pos="72.206512,-475.963196,-1177.540161" pitch="10.000000" yaw="180.000000"/>
+		<Camera pos="28.338947,65536.000000,-682.784851"/>
 		<Camera pos="65536.000000,174.316284,-501.975677"/>
-		<Camera pos="-2.177383,-277.990540,65536.000000"/>
+		<Camera pos="-2.177383,-367.993530,65536.000000"/>
 	</Editor>
 	<ModelTree>
 		<Node name="Root" id="1E">
@@ -69,7 +69,7 @@
 		</Node>
 	</ZoneTree>
 	<MarkerTree>
-		<Node name="Root" id="14">
+		<Node name="Root" id="15">
 			<Node name="Entrances" id="0">
 				<Node name="Entry0" id="FFFFFFFF"/>
 			</Node>
@@ -92,6 +92,7 @@
 			<Node name="AttackFXBlock5" id="11"/>
 			<Node name="AttackFXBlock6" id="12"/>
 			<Node name="CameraPanZoom" id="13"/>
+			<Node name="HeartBlock" id="14"/>
 		</Node>
 	</MarkerTree>
 	<LightSets>
@@ -6249,7 +6250,11 @@
 	</Zones>
 	<Markers>
 		<Marker ver="6" type="Root">
-			<MapObject name="Root" id="14"/>
+			<MapObject name="Root" id="15"/>
+		</Marker>
+		<Marker ver="6" type="Entity" pos="162,-538,-700" yaw="-135.000000">
+			<MapObject name="HeartBlock" id="14"/>
+			<Entity type="802EA7E0"/>
 		</Marker>
 		<Marker ver="6" type="CamTarget" pos="70,328,-607" yaw="-135.000000">
 			<MapObject name="CameraPanZoom" id="13"/>
