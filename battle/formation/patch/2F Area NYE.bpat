@@ -146,7 +146,7 @@
 
 #new:Actor $Rex {
 [Index]        D7b 
-[Level]        32`b 
+[Level]        54`b 
 [MaxHP]        10`b 
 [Coins]         0`b
 [Flags]       00000000 
