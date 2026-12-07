@@ -7,9 +7,27 @@
     ~PaletteFile:CI-8:title_40MillionBC.png
 }
 
+#new:Data $logo_3000bc {
+    ~RasterFile:CI-8:title_3000BC.png
+}
+#new:Data $logo_pal_3000bc {
+    ~PaletteFile:CI-8:title_3000BC.png
+}
+
 #new:Data $logo_ptr {
     $logo_40mbc
     $logo_pal_40mbc
+}
+
+#export:Function $Use3000BCTitle {
+    LI t0, $logo_3000bc
+    LI t1, $logo_pal_3000bc
+    
+    LI t2, $logo_ptr
+    SW t0, 0 (t2)
+    SW t1, 4 (t2)
+    JR RA
+    ORI V0, R0, 2
 }
 
 #new:Data $logo_toggle {

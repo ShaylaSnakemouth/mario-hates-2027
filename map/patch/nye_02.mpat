@@ -395,6 +395,25 @@
 	EndLoop
 	Call SetPlayerAnimation ( 00010023 )
 	Wait 20`
+	
+	Call $Use3000BCTitle ( )
+	Call $SetTitleOpacity ( 0 )
+	Call $ToggleLogo ( )
+	Thread
+		Wait 10`
+		Call MakeLerp ( 0 FF 30` .Easing:Linear )
+		Loop
+			Call  UpdateLerp ( )
+			Call $SetTitleOpacity ( *Var0 )
+			
+			If  *Var1  ==  00000000
+				BreakLoop
+			EndIf
+			Wait  1`
+		EndLoop
+	EndThread
+	
+	
 	Call GetPlayerPos ( *Var0 *Var1 *Var2 )
 	Sub *Var1 200`
 	Call SetPlayerJumpscale ( *Fixed[1.0] )
@@ -404,6 +423,19 @@
 		Call PlaySound ( .Sound:PlayerLongFall )
 	EndThread
 	Call PlayerJump2 ( *Var0 *Var1 *Var2 30` )
+	
+	Wait 30`
+	Call MakeLerp ( FF 0 30` .Easing:Linear )
+	Loop
+		Call  UpdateLerp ( )
+		Call $SetTitleOpacity ( *Var0 )
+		
+		If  *Var1  ==  00000000
+			BreakLoop
+		EndIf
+		Wait  1`
+	EndLoop
+	Call $ToggleLogo ( )
 	Call GotoMap ( "nye_03" 0 )
 	Return
 	End
