@@ -124,7 +124,8 @@
     ExecWait $Script_PanCamera_Cam_Tutankoopa
     
     Wait 15`
-    
+    Call  SetMusicTrack ( 00000000 .Song:TutankoopaRevealed 00000000 00000008 )
+
 	Call PlaySound ( .Sound:LrawIskLowerStairs )
 	Thread
 		Call ShakeCam ( .Cam:Default 2` 60` *Fixed[0.4] )

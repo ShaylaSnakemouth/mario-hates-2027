@@ -198,6 +198,7 @@
     
 	Call SetPlayerJumpscale    ( *Fixed[1.0] )
 	Call PlayerJump        ( ~Vec3D:Pos_Mario_JumpTo2  25` )
+    Call  SetMusicTrack ( 00000000 .Song:BowserTheme 00000000 00000008 )
     
     Call SetPlayerSpeed ( *Fixed[4.0] )
     Call PlayerMoveTo ( ~Vec2D:Pos_Mario_WalkTo2 0` )
