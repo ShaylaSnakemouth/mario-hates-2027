@@ -31,6 +31,10 @@
 	Call  PlayerMoveTo  (  450`  -60`  0` )
 	Call  PlayerMoveTo  (  320`  -80`  0` )
 	Call  PlayerMoveTo  (  300`  -120`  0` )
+	Thread
+		WaitSeconds 10
+		Call ShowMessageAtScreenPos ( ~String:kmr_30_credits 000000A0 00000028 )
+	EndThread
     Loop
         Wait 1
     EndLoop
