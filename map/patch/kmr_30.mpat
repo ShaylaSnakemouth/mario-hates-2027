@@ -31,10 +31,8 @@
 	Call  PlayerMoveTo  (  450`  -60`  0` )
 	Call  PlayerMoveTo  (  320`  -80`  0` )
 	Call  PlayerMoveTo  (  300`  -120`  0` )
-	Thread
-		WaitSeconds 10
-		Call ShowMessageAtScreenPos ( ~String:kmr_30_credits 000000A0 00000028 )
-	EndThread
+	WaitSeconds 6
+	Call ShowMessageAtScreenPos ( ~String:kmr_30_credits 000000A0 00000028 )
 	Return
 	Wait  30`
 	Call  PlayEffect    ( ~FX:Firework:Rocket1 00000099 00000172 FFFFFEA2 FFFFFFFF 00000004 FFFFFFFF *Fixed[1.6] 00000046 00000000 00000000 00000000 00000000 )
