@@ -9,9 +9,11 @@ there?[BR]
 #message:2F:(nye_00_cutscene_1)
 {
 [Style Left]
-Those badges are ours and[BR]
-they're very important to us.[BR]
+Are you trying to interrupt[BR]
+our New Years Celebration??[BR]
 [Wait][Next]
+Those badges are very [BR]
+important to our celebration.[BR]
 Don't even think about[BR]
 stealing one or we will get you![BR]
 [Wait][END]
