@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Map name="nye_00" author="unnamed" background="kmr_bg" textures="kmr_tex">
 	<Editor>
-		<Camera pos="588.001282,338.397552,174.721771" pitch="21.920017" yaw="356.799805"/>
+		<Camera pos="630.023132,306.203217,5.197837" pitch="9.760019" yaw="0.799851"/>
 		<Camera pos="597.931396,65536.000000,-125.437019"/>
 		<Camera pos="65536.000000,0.920635,-151.947830"/>
-		<Camera pos="702.658447,467.797180,65536.000000"/>
+		<Camera pos="675.316711,278.705292,65536.000000"/>
 	</Editor>
 	<ModelTree>
 		<Node name="Root" id="32">
@@ -123,7 +123,7 @@
 	<Models>
 		<Model ver="2" type="ROOT" lightset="0">
 			<MapObject name="Root" id="32"/>
-			<BoundingBox empty="false" min="-600,-345,-471" max="1636,367,303"/>
+			<BoundingBox empty="false" min="-600,-345,-471" max="1636,343,303"/>
 			<PropertyList>
 			</PropertyList>
 		</Model>
@@ -1949,13 +1949,21 @@
 					<TriangleBatch ver="0">
 						<VertexTable>
 							<Vertex xyz="616,-113,-283" uv="400,-1920" rgba="68,186,212,0"/>
-							<Vertex xyz="633,367,-283" uv="264,1920" rgba="68,-70,-44,0"/>
-							<Vertex xyz="616,367,-283" uv="400,1920" rgba="68,-70,-44,0"/>
+							<Vertex xyz="633,285,-283" uv="264,1920" rgba="-76,-50,-44,-1"/>
+							<Vertex xyz="616,285,-283" uv="400,1920" rgba="68,186,212,0"/>
 							<Vertex xyz="633,-113,-283" uv="264,-1920" rgba="180,206,212,255"/>
-							<Vertex xyz="699,367,-283" uv="-264,1920" rgba="68,-70,-44,0"/>
+							<Vertex xyz="699,285,-283" uv="-264,1920" rgba="-76,-50,-44,-1"/>
 							<Vertex xyz="699,-113,-283" uv="-264,-1920" rgba="180,206,212,255"/>
-							<Vertex xyz="716,367,-283" uv="-400,1920" rgba="68,-70,-44,0"/>
+							<Vertex xyz="716,285,-283" uv="-400,1920" rgba="68,186,212,0"/>
 							<Vertex xyz="716,-113,-283" uv="-400,-1920" rgba="68,186,212,25"/>
+							<Vertex xyz="699,328,-283" uv="-264,2304" rgba="68,186,212,0"/>
+							<Vertex xyz="633,285,-283" uv="264,1920" rgba="-76,-50,-44,-1"/>
+							<Vertex xyz="699,285,-283" uv="-264,1920" rgba="-76,-50,-44,-1"/>
+							<Vertex xyz="716,328,-283" uv="-400,2304" rgba="68,186,212,0"/>
+							<Vertex xyz="633,328,-283" uv="264,2304" rgba="68,186,212,0"/>
+							<Vertex xyz="616,285,-283" uv="400,1920" rgba="68,186,212,0"/>
+							<Vertex xyz="616,328,-283" uv="400,2304" rgba="68,186,212,0"/>
+							<Vertex xyz="716,285,-283" uv="-400,1920" rgba="68,186,212,25"/>
 						</VertexTable>
 						<TriangleList>
 							<Triangle ijk="0,1,2"/>
@@ -1964,6 +1972,12 @@
 							<Triangle ijk="4,3,5"/>
 							<Triangle ijk="5,6,4"/>
 							<Triangle ijk="6,5,7"/>
+							<Triangle ijk="8,9,10"/>
+							<Triangle ijk="10,11,8"/>
+							<Triangle ijk="12,13,9"/>
+							<Triangle ijk="13,12,14"/>
+							<Triangle ijk="9,8,12"/>
+							<Triangle ijk="11,10,15"/>
 						</TriangleList>
 					</TriangleBatch>
 				</DisplayList>
