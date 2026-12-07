@@ -243,3 +243,24 @@ why don't we fight?[BR]
 [Wait][END]
 }
 
+#message:2F:(kmr_30_credits)
+{
+[Style Left]
+Mario, what are you doing here?[BR]
+I wanted to celebrate[BR]
+New Years with my loyal[BR]
+underlings,[BR]
+[Wait][Next]
+but then I was sent here![BR]
+This is not one of your doings,[BR]
+is it?[BR]
+[Wait][Next]
+Where is this even? Reminds me[BR]
+of one of my first castles.[BR]
+Mmmmm, the nostalgia.[BR]
+[Wait][Next]
+Anyway, now that you're here,[BR]
+why don't we fight?[BR]
+[Wait][END]
+}
+
