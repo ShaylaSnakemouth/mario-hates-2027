@@ -199,7 +199,7 @@
 #new:Actor $Zero {
 [Index]        D5b 
 [Level]        32`b 
-[MaxHP]        30`b 
+[MaxHP]        25`b 
 [Coins]         1`b 
 [Flags]       00000000 
 [StatusTable] $StatusTable_Zero
@@ -312,16 +312,19 @@
 
 #new:DefenseTable $DefenseTable_Two {
     .Element:Normal 00000000
+    .Element:Ice -1`
     .Element:End
 }
 
 #new:DefenseTable $DefenseTable_Zero {
     .Element:Normal 00000000
+    .Element:Fire -1`
     .Element:End
 }
 
 #new:DefenseTable $DefenseTable_Seven {
     .Element:Normal 00000000
+    .Element:Fire -1`
     .Element:End
 }
 
@@ -926,7 +929,7 @@
             EndThread
             Thread
                 Call  8026BF48  ( 00000001 )
-                Call  HealActor ( *Var0 00000005 .True )
+                Call  HealActor ( *Var0 00000004 .True )
                 Call  8026BF48  ( 00000000 )
             EndThread
         EndIf
@@ -1539,6 +1542,7 @@
         
         Call GetActorVar ( .Actor:Self 1` *Var0)
         If *Var0 == .True
+            Call SetActorVar ( .Actor:Self 1` .False)
             ExecWait $Script_SevenFail_Finish
         EndIf
     EndCaseGroup
