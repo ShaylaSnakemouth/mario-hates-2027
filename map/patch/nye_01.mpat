@@ -191,7 +191,7 @@
 
 #new:Script $Script_Interact_2022 {
     Call SpeakToPlayer ( .Npc:Self 00EA0000 00EA0000 00000000 002F001F )
-    Call StartBossBattle ( .Song:NormalBattle )
+    Call StartBossBattle ( .Song:MMBNBattle )
     Return
     End
 }
@@ -266,7 +266,7 @@
     Wait 10`
     Call ResetCam ( .Cam:Default *Fixed[3.0] )
 
-    Call StartBossBattle ( .Song:NormalBattle )
+    Call StartBossBattle ( .Song:MMBNBattle )
     Call DisablePlayerInput ( .False )
     Return
     End

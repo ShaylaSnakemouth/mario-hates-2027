@@ -146,8 +146,8 @@
 	<Song id="8F" name="Unused_8F" unused="true" bgm="2F_104.bgm"/>
 	<Song id="90" name="ParadeDay" bgm="88_324.bgm"/>
 	<Song id="91" name="ParadeNight" bgm="89_325.bgm"/>
-	<Song id="92" name="MilkyWayLegend" unused="true" bgm="92_MilkyWayLegend.bgm"/>
-	<Song id="93" name="Unused_93" unused="true" bgm="2F_104.bgm"/>
+	<Song id="92" name="MilkyWayLegend" bgm="92_MilkyWayLegend.bgm"/>
+	<Song id="93" name="MMBNBattle" bgm="MMBNBattleTheme.bgm"/>
 	<Song id="94" name="MarioBrosHouse" bgm="86_102.bgm"/>
 	<Song id="95" name="IntroStory" bgm="87_101.bgm"/>
 	<Song id="96" name="NewPartnerJP" unused="true" bgm="79_132.bgm"/>
