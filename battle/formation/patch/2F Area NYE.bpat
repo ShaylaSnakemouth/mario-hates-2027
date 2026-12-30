@@ -157,6 +157,7 @@
     Else
         Call SetHomePos ( .Actor:Enemy0 *Var0 *Var1 *Var2 )
         Call SetActorPos ( .Actor:Enemy0 *Var0 *Var1 *Var2 )
+        Call HPBarToHome ( .Actor:Enemy0 )
         Set *Var0 *Var3
         Set *Var1 *Var4
         Set *Var2 *Var5
@@ -173,6 +174,7 @@
     Else
         Call SetHomePos ( .Actor:Enemy1 *Var0 *Var1 *Var2 )
         Call SetActorPos ( .Actor:Enemy1 *Var0 *Var1 *Var2 )
+        Call HPBarToHome ( .Actor:Enemy1 )
         Set *Var0 *Var3
         Set *Var1 *Var4
         Set *Var2 *Var5
@@ -189,6 +191,7 @@
     Else
         Call SetHomePos ( .Actor:Enemy2 *Var0 50` *Var2 )
         Call SetActorPos ( .Actor:Enemy2 *Var0 50` *Var2 )
+        Call HPBarToHome ( .Actor:Enemy2 )
         Set *Var0 *Var3
         Set *Var1 *Var4
         Set *Var2 *Var5
@@ -205,6 +208,7 @@
     Else
         Call SetHomePos ( .Actor:Enemy3 *Var0 *Var1 *Var2 )
         Call SetActorPos ( .Actor:Enemy3 *Var0 *Var1 *Var2 )
+        Call HPBarToHome ( .Actor:Enemy3 )
         Set *Var0 *Var3
         Set *Var1 *Var4
         Set *Var2 *Var5
@@ -221,6 +225,7 @@
     Else
         Call SetHomePos ( .Actor:Enemy4 *Var0 *Var1 *Var2 )
         Call SetActorPos ( .Actor:Enemy4 *Var0 *Var1 *Var2 )
+        Call HPBarToHome ( .Actor:Enemy4 )
         Set *Var0 *Var3
         Set *Var1 *Var4
         Set *Var2 *Var5
