@@ -20,6 +20,7 @@
     "nye_01" $Stage_Nye01
     "nye_02" $Stage_Nye02
     "nye_03" $Stage_Nye03
+    "nye_04" $Stage_Nye04
     00000000 00000000
 }
 
@@ -77,11 +78,11 @@
 
 #new:Stage $Stage_Nye04 {
     "kmr_tex" %texture archive
-    "nye_bt01_shape" %shape file
-    "nye_bt01_hit" %hit file
+    "nye_bt04_shape" %shape file
+    "nye_bt04_hit" %hit file
     $Script_BeforeBattle_nye04 % BeforeBattle
     00000000 % AfterBattle
-    "iwa_bg" % background
+    "kmr_bg" % background
     00000000 % foreground modellist
     00000000
     00000000 % Special Formations
