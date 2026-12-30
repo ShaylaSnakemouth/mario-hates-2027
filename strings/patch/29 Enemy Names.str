@@ -18,3 +18,42 @@
 	Rex[End]
 }
 
+#string:29:04D
+{
+	Watt[End]
+}
+
+#string:29:04E
+{
+	Kooper[End]
+}
+
+#string:29:04F
+{
+	Goombario[End]
+}
+
+#string:29:050
+{
+	Sushie[End]
+}
+
+#string:29:051
+{
+	Lakilester[End]
+}
+
+#string:29:052
+{
+	Parakarry[End]
+}
+
+#string:29:053
+{
+	Bombette[End]
+}
+
+#string:29:054
+{
+	Bow[End]
+}

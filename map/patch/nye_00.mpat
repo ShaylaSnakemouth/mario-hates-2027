@@ -155,6 +155,10 @@
     Bind  $Script_UpperStaircase .Trigger:FloorTouch ~Collider:UpperStaircase_coll 00000001 00000000
     Bind  $Script_GetItem0 .Trigger:WallPressA ~Collider:IceStomp_Interact_coll 1 0
     Bind  $Script_GetItem1 .Trigger:WallPressA ~Collider:FireSmash_Interact_coll 1 0
+    
+    % TODO: remove this
+    Set *MF_KooperChosen .True
+    Set *MF_BombetteChosen .True
     Return
     End
 }
