@@ -175,20 +175,19 @@
 #string:1C:058
 {
 	[Style Right]
-	It's a Duplighost disguised[BR]
-	as Parakarry.[BR]
-	[Pause 10]Max HP: 15[BR]
+	It's our friend Parakarry![BR]
+	He doesn't seem too happy[BR]
+	to see you for some reason...[BR]
+	[Wait][Next]
+	[Pause 10]Max HP: 15, Defense Power: 1[BR]
 	[Wait][Next]
 	He looks even more intelligent[BR]
-	as an enemy.[BR]
-	[Wait][Next]
-	Its disguise is pretty much[BR]
-	perfect. Its attack power[BR]
-	is exactly the same as [BR]
-	Parakarry's.[BR]
+	from this angle![BR]
 	[Wait][Next]
 	Don't underestimate him, Mario.[BR]
-	He looks pretty serious.[Wait][End]
+	He looks pretty serious,[BR]
+	and we've seen what he's[BR]
+	capable of.[Wait][End]
 }
 
 #message:1C:059
