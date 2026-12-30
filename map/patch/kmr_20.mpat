@@ -178,7 +178,10 @@
 
 @ $Script_8024FB88
 {
-    Call  ShowEmote     ( 00000000 .Emote:Question  -45`  39` .False  0` 0` 0` 0` )
+	Call GetEntryID ( *Var0 )
+	If *Var0 == ~Entry:Entry0
+    	Call  ShowEmote     ( 00000000 .Emote:Question  -45`  39` .False  0` 0` 0` 0` )
+	EndIf
     Call  PlaySoundAtCollider   ( ~Collider:o246 .Sound:BasicDoorOpen 00000000 )
     Call  MakeLerp  ( 00000000 00000050 0000000E .Easing:QuadraticOut )
     Loop
@@ -393,7 +396,7 @@
 	% vanilla... :(
 	Set   *GB_WorldLocation  .Location:MariosHouse
 	Call  GetEntryID    ( *Var0 )
-	If *Var0 == ~Entry:Entry5
+	If *Var0 >= ~Entry:Entry5
 		Call EnableGroup ( ~Model:DinoFoot_Group .False )
 	EndIf
 	% If  *Var0  ==  ~Entry:Entry2
@@ -416,12 +419,12 @@
 	Call  SetCamEnabled     ( .Cam:Default .True )
 	Call  SetCamLeadPlayer  ( .Cam:Default .False )
 	% Exec  $Script_80242C40
-	Call  GetEntryID        ( *Var0 )
-	If  *Var0  <  ~Entry:Entry4
+	% Call  GetEntryID        ( *Var0 )
+	% If  *Var0  !=  ~Entry:Entry4
 		Call  MakeNpcs  ( .False $NpcGroupList_8024A88C )
-	Else
+	% Else
 		% Call  MakeNpcs  ( .False $NpcGroupList_8024DEDC )
-	EndIf
+	% EndIf
 	ExecWait  $Script_MakeEntities
 	Call  EnableGroup   ( ~Model:g100 .False )
 	Exec  $Script_80246794
@@ -433,7 +436,7 @@
 	EndIf
 	Call  GetEntryID    ( *Var0 )
 	Switch  *Var0
-		Case  ==  ~Entry:Entry0
+		Case  ==  ~Entry:Entry0 % MARIO HATES 40M BC
 			Call  $Function_80240310 ( )
 			Exec  $Script_8024FD70
 			Wait  5`
@@ -464,9 +467,27 @@
 				Set   *VarA  $Script_80243B64
 				Exec  $Script_80242DA0
 			EndIf
-		Case  ==  ~Entry:Entry5
+		Case  ==  ~Entry:Entry5 % Entry from 40M BC area
 			Set   *Var[0] $Script_CreateExitTriggers
 			Exec  EnterWalk
+		Case  ==  ~Entry:Entry6 % MARIO HATES 2001 - INTRO
+			Call  $Function_80240310 ( )
+			Exec  $Script_8024FD70_DUPE_FOR_2001
+			Wait  5`
+		Case  ==  ~Entry:Entry7 % MARIO HATES 2001 - PARTNERS ARRIVE
+			Call DisablePlayerInput ( .True )
+			Call  EnableGroup   ( ~Model:g94 .False )             
+            Call  EnableGroup   ( ~Model:g100 .True )
+			Call EnableModel ( ~Model:PrehistoricHills .False )
+			Call EnableModel ( ~Model:Dino_Imprint .False )
+			Call SetCamSpeed ( .Cam:Default *Fixed[200.00] )
+            Call  UseSettingsFrom   ( .Cam:Default  550`  0`  20` )
+            Call  SetPanTarget  ( .Cam:Default  550`  0`  20` )
+            Call  SetCamPitch   ( .Cam:Default *Fixed[15.0] *Fixed[-14.0] )
+			Call  SetCamDistance    ( .Cam:Default  450` )
+            Call  PanToTarget   ( .Cam:Default 00000000 00000001 )
+			% PUT YO CUTSCENE HERE, FISH!
+
 	EndSwitch
 	Return
 	End
@@ -479,13 +500,264 @@
 	~Vec4f:Entry3 %  100.0   44.0  -40.0   90.0
 	~Vec4f:Entry4 %  594.0   30.0 -216.0  180.0
 	~Vec4f:Entry5
+	~Vec4f:Entry6
+	~Vec4f:Entry7
 }
 
 @ $Header
 {
 	[MainScript]  $Script_Main
 	[EntryList]   $EntryList
-	[EntryCount]  00000006
+	[EntryCount]  00000008
 	[Background]  80200000
 	[MapTattle]   00190044
+}
+
+#new:Script $Script_8024FD70_DUPE_FOR_2001
+{
+    0:  Call  DisablePlayerInput    ( .True )
+		Call GetNpcPos ( 00000001 *Var0 *Var1 *Var2 )
+		Call SetPlayerPos ( *Var0 *Var1 *Var2 )
+		Call SetNpcPos ( 00000001 0 -1000` 0 )
+		Call EnableModel ( ~Model:PrehistoricHills .False )
+		Call EnableModel ( ~Model:Dino_Imprint .False )
+		Thread
+			Wait  5`
+			Call  SetMusicTrack ( 00000000 .Song:MailCall 00000000 00000008 )
+		EndThread
+		Call  InterpPlayerYaw   (  90`  0` )
+		Call  SetPlayerPos  (  220`  30`  -80` )
+
+   90:  Call  SetNpcPos     ( 00000000  720`  220`  -150` )
+   AC:  Call  SetNpcYaw     ( 00000000  270` )
+   C0:  Call  EnableGroup   ( ~Model:g94 .False )
+   D4:  Call  EnableGroup   ( ~Model:g100 .True )
+   E8:  Call  UseSettingsFrom   ( .Cam:Default  550`  0`  20` )
+  104:  Call  SetPanTarget  ( .Cam:Default  550`  0`  20` )
+  120:  Call  SetCamDistance    ( .Cam:Default  550` )
+  134:  Call  SetCamPitch   ( .Cam:Default *Fixed[15.0] *Fixed[-14.0] )
+  14C:  Call  SetCamSpeed   ( .Cam:Default *Fixed[90.0] )
+  160:  Call  PanToTarget   ( .Cam:Default 00000000 00000001 )
+  178:  Wait  1`
+  184:  Call  SetCamDistance    ( .Cam:Default  450` )
+  198:  Call  SetCamSpeed   ( .Cam:Default *Fixed[0.7] )
+  1AC:  Call  PanToTarget   ( .Cam:Default 00000000 00000001 )
+  1C4:  Thread
+  1CC:  	Wait  10`
+  1D8:  	Call  MakeLerp  ( 00000000 00000046 0000003C .Easing:Linear )
+  1F4:  	Loop
+  200:  		Call  UpdateLerp ( )
+  20C:  		Call  TranslateGroup    ( ~Model:g108 *Var0 00000000 00000000 )
+  228:  		SetF  *Var2  00000000
+  238:  		SubF  *Var2  *Var0
+  248:  		Call  TranslateGroup    ( ~Model:g106 *Var2 00000000 00000000 )
+  264:  		If  *Var1  ==  00000000
+  274:  			BreakLoop
+  27C:  		EndIf
+  284:  		Wait  1`
+  290:  	EndLoop
+  298:  EndThread
+  2A0:  Thread
+  2A8:  	Wait  30`
+  2B4:  	Call  MakeLerp  ( 00000000 00000032 00000028 .Easing:Linear )
+  2D0:  	Loop
+  2DC:  		Call  UpdateLerp ( )
+  2E8:  		Call  TranslateGroup    ( ~Model:g109 *Var0 00000000 00000000 )
+  304:  		SetF  *Var2  00000000
+  314:  		SubF  *Var2  *Var0
+  324:  		Call  TranslateGroup    ( ~Model:g107 *Var2 00000000 00000000 )
+  340:  		If  *Var1  ==  00000000
+  350:  			BreakLoop
+  358:  		EndIf
+  360:  		Wait  1`
+  36C:  	EndLoop
+  374:  EndThread
+  37C:  Thread
+  384:  	Wait  50`
+  390:  	Call  MakeLerp  ( 00000000 00000032 00000028 .Easing:Linear )
+  3AC:  	Loop
+  3B8:  		Call  UpdateLerp ( )
+  3C4:  		Call  TranslateGroup    ( ~Model:g105 *Var0 00000000 00000000 )
+  3E0:  		Call  TranslateGroup    ( ~Model:g102 *Var0 00000000 00000000 )
+  3FC:  		SetF  *Var2  00000000
+  40C:  		SubF  *Var2  *Var0
+  41C:  		Call  TranslateGroup    ( ~Model:g103 *Var2 00000000 00000000 )
+  438:  		Call  TranslateGroup    ( ~Model:g104 *Var2 00000000 00000000 )
+  454:  		Call  TranslateGroup    ( ~Model:g101 *Var2 00000000 00000000 )
+  470:  		If  *Var1  ==  00000000
+  480:  			BreakLoop
+  488:  		EndIf
+  490:  		Wait  1`
+  49C:  	EndLoop
+  4A4:  EndThread
+  		Exec $Script_2001_MarioFranticallyWalksAround
+  4AC:  Wait  120`
+  4B8:  Call  NpcFlyTo  ( 00000000  430`  20`  -165`  60`  -10` .Easing:Linear )
+  4E0:  Call  InterpNpcYaw      ( 00000000  45`  10` )
+  4F8:  Wait  20`
+  504:  Call  PlaySoundAtNpc    ( 00000000 .Sound:SouncCheckMailbox 00000000 )
+  51C:  Thread
+  524:  	Call  TranslateModel    ( ~Model:o222 00000002 00000000 00000000 )
+  540:  	Call  TranslateModel    ( ~Model:o223 00000002 00000000 00000000 )
+  55C:  	Call  TranslateModel    ( ~Model:o224 00000002 00000000 00000000 )
+  578:  	Wait  1`
+  584:  	Call  TranslateModel    ( ~Model:o222 FFFFFFFD 00000000 00000000 )
+  5A0:  	Call  TranslateModel    ( ~Model:o223 FFFFFFFD 00000000 00000000 )
+  5BC:  	Call  TranslateModel    ( ~Model:o224 FFFFFFFD 00000000 00000000 )
+  5D8:  	Wait  1`
+  5E4:  	Call  TranslateModel    ( ~Model:o222 00000002 00000000 00000000 )
+  600:  	Call  TranslateModel    ( ~Model:o223 00000002 00000000 00000000 )
+  61C:  	Call  TranslateModel    ( ~Model:o224 00000002 00000000 00000000 )
+  638:  	Wait  1`
+  644:  	Call  TranslateModel    ( ~Model:o222 FFFFFFFD 00000000 00000000 )
+  660:  	Call  TranslateModel    ( ~Model:o223 FFFFFFFD 00000000 00000000 )
+  67C:  	Call  TranslateModel    ( ~Model:o224 FFFFFFFD 00000000 00000000 )
+  698:  	Wait  1`
+  6A4:  	Call  TranslateModel    ( ~Model:o222 00000000 00000000 00000000 )
+  6C0:  	Call  TranslateModel    ( ~Model:o223 00000000 00000000 00000000 )
+  6DC:  	Call  TranslateModel    ( ~Model:o224 00000000 00000000 00000000 )
+  6F8:  EndThread
+  700:  Wait  35`
+  70C:  Call  InterpNpcYaw  ( 00000000  220`  5` )
+  724:  Wait  10`
+  730:  Call  SpeakToPlayer ( 00000000 00040006 00040001 00000005 0000001E ) % Mail... call?
+		Wait 5`
+		Call SetPlayerAnimation ( 00090001 )
+		Wait 25`
+		Call SetPlayerAnimation ( 00010002 )
+  		Call  SpeakToPlayer ( 00000000 00040006 00040001 00000005 0000001F ) % You look exhausted!
+		Call SetPlayerAnimation ( 00010021 )
+		Wait 25`
+
+		%
+		% TO DO: MARIO SMRGP ESCQUE EXPLANATION
+		%
+
+		% 40M BC: Jumps up to the terrace and walks down, imitates getting crushed
+		Call SetPlayerJumpscale ( *Fixed[1.5] )
+		Call PlayerJump ( ~Vec3D:Pos_2001_MarioOnTerrace 15` )
+		Call PlayerFaceNpc ( 0 .False )
+		Wait 15`
+		Call SetPlayerSpeed ( *Fixed[3.0] )
+		Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_4 0` )
+		Call InterpPlayerYaw ( 127` 0` )
+		Call SetPlayerAnimation ( 00010028 )
+		Wait  40`
+    	Call SetPlayerAnimation ( 0008001F )
+		Wait 15`
+		Call PlaySound ( .Sound:Trip )
+    	Call SetPlayerAnimation ( 00080003 )
+		Wait 30`
+    	Call SetPlayerAnimation ( 00010006 )
+		Wait 10`
+		Call SetPlayerJumpscale ( *Fixed[1.0] )
+		Call PlayerJump ( ~Vec3D:Pos_Intro_MarioWalkTo_4 15` )
+    	Call SetPlayerAnimation ( 00010002 )
+		Wait 40`
+
+
+		% 3000 BC: Jumps back onto the terrace and *walks on air* and imitates falling down and getting back up (again)
+		Call SetPlayerJumpscale ( *Fixed[1.5] )
+		Call PlayerJump ( ~Vec3D:Pos_2001_MarioOnTerrace 15` )
+		Call PlayerFaceNpc ( 0 .False )
+		Wait 15`
+		Call DisablePlayerPhysics ( .True )
+		Call SetPlayerSpeed ( *Fixed[2.5] )
+		Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_4 0` )
+		Wait 20`
+    	Call SetPlayerAnimation ( 00010023 )
+		Wait 10`
+    	Call SetPlayerAnimation ( 0001001B )
+		Call SetPlayerJumpscale ( *Fixed[1.0] )
+		Call PlayerJump2 ( ~Vec3D:Pos_Intro_MarioWalkTo_4 25` )
+		Call PlaySound ( .Sound:Trip )
+    	Call SetPlayerAnimation ( 00080003 )
+		Wait 30`
+    	Call SetPlayerAnimation ( 00010006 )
+		Wait 10`
+		Call PlayerJump ( ~Vec3D:Pos_Intro_MarioWalkTo_4 15` )
+    	Call SetPlayerAnimation ( 00010002 )
+		Wait 40`
+
+		Call DisablePlayerPhysics ( .False )
+
+		% 1985: Walks up into the house and comes out as 8bit mario, jumps all over the place and walks back in and comes out as PM Mario.
+		% Clearly he has lost his mind, at this point.
+		Call SetPlayerJumpscale ( *Fixed[1.5] )
+		Call PlayerJump ( ~Vec3D:Pos_2001_MarioOnTerrace 15` )
+		Wait 10`
+		Exec $Script_8024FCE4
+		Wait 25`
+		Call SetPlayerSpeed ( *Fixed[3.0] )
+		Call PlayerMoveTo ( 220` -80` 0` )
+		Call PlaySound ( .Sound:LavaPiranhaShrivel )
+		Call Disable8bitMario ( .False )
+		Call SetPlayerAnimation ( 00090002 )
+		Wait 25`
+		Exec $Script_8024FCE4
+		Wait 10`
+		Call PlayerMoveTo ( ~Vec2D:Pos_2001_MarioOnTerrace 0` )
+		Wait 5`
+		Call PlaySound ( .Sound:Jump8BITMario )
+		Call SetPlayerAnimation ( 00090005 )
+		Call PlayerJump1 ( ~Vec3D:Pos_Intro_MarioWalkTo_4 15` )
+		Call SetPlayerAnimation ( 00090002 )
+		Wait 5`
+		Call PlaySound ( .Sound:Jump8BITMario )
+		Call SetPlayerAnimation ( 00090005 )
+		Call PlayerJump1 ( ~Vec3D:Pos_Intro_MarioWalkTo_1 15` )
+		Call SetPlayerAnimation ( 00090002 )
+		Wait 5`
+		Call PlaySound ( .Sound:Jump8BITMario )
+		Call SetPlayerAnimation ( 00090005 )
+		Call PlayerJump1 ( ~Vec3D:Pos_Intro_MarioWalkTo_3 15` )
+		Call SetPlayerAnimation ( 00090002 )
+		Wait 5`
+		Call PlaySound ( .Sound:Jump8BITMario )
+		Call SetPlayerAnimation ( 00090005 )
+		Call PlayerJump1 ( ~Vec3D:Pos_2001_MarioOnTerrace 15` )
+		Call SetPlayerAnimation ( 00090002 )
+		Wait 10`
+		Exec $Script_8024FCE4
+		Call SetPlayerSpeed ( *Fixed[3.0] )
+		Call PlayerMoveTo ( 220` -80` 0` )
+		Wait 25`
+		Call PlaySound ( .Sound:Grow )
+		Call Disable8bitMario ( .True )
+		Wait 35`
+		Exec $Script_8024FCE4
+		Call SetPlayerSpeed ( *Fixed[4.0] )
+		Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_1 0` )
+
+		Wait 25`
+  		Call  SpeakToPlayer ( 00000000 00040006 00040001 00000005 00000020 ) % Okay... uhm...
+		Wait 10`
+		Call  NpcFlyTo      ( 00000000  360`  260`  60`  60`  -10` .Easing:Linear )
+		Call GotoMap ( "kmr_20" 7 )
+
+
+  EDC:  Return
+  EE4:  End
+}
+
+#new:Script $Script_2001_MarioFranticallyWalksAround
+{
+	Wait  30`                          
+	Exec  $Script_8024FCE4
+	Call SetPlayerSpeed ( *Fixed[4.0] )
+	Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_1 0` )
+	Call InterpPlayerYaw ( -127` 0` )
+	Wait 10`
+	Call InterpPlayerYaw ( 127` 0` )
+	Wait 15`
+	Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_2 0` )
+    Call SetPlayerAnimation ( 0001002A )
+    Wait 25`
+    Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_3 0` )
+    Call SetPlayerAnimation ( 0001002A )
+    Wait 30`
+    Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_1 0` )
+	Call InterpPlayerYaw ( 127` 0` )
+	Return
+	End
 }
