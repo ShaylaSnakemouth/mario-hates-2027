@@ -1,0 +1,26 @@
+#string:00:01E
+{
+	[Style Right]
+	Mail...[Pause:10] call?[BR]
+	[Wait][Next]
+	Is everything okay, Mario?[BR]
+	[Wait][End]
+}
+
+#string:00:01F
+{
+	[Style Right]
+	You look exhausted![Pause:10][BR]
+	What's going on?[BR]
+	[Wait][End]
+}
+
+#string:00:020
+{
+	[Style Right]
+	Okay...[Pause:10] uhm...[Pause:10][BR]
+	[Wait][Next]
+	Wait here, I'll go get the others[BR]
+	to, uhm, help you out.[BR]
+	[Wait][End]
+}
