@@ -60,15 +60,15 @@
 	<ActorType desc="WhiteClubba" id="38" name="0029004B" tattle="001C0051" sfxWalk="20C4,20C4" sfxFly="20C4,20C4" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
 	<ActorType desc="FrostPiranha" id="39" name="0029004A" tattle="001C0050" sfxWalk="3CE,3CE" sfxHurt="10F" sfxIncrement="30,30"/>
 	<ActorType desc="Swoopula" id="3A" name="00290056" tattle="001C005C" sfxWalk="351,351" sfxFly="351,351" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
-	<ActorType desc="Duplighost" id="3B" group="3B" name="0029004C" tattle="001C0052" sfxWalk="2CA,2CA" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
-	<ActorType desc="GhostGoombario" id="3C" group="3B" name="0029004F" tattle="001C0055" tattleCamOffset="0,6,0" sfxWalk="20DD,20DD" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
-	<ActorType desc="GhostKooper" id="3D" group="3B" name="0029004E" tattle="001C0054" tattleCamOffset="0,2,0" sfxWalk="100,100" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
-	<ActorType desc="GhostBombette" id="3E" group="3B" name="00290053" tattle="001C0059" tattleCamOffset="0,5,0" sfxWalk="20BA,3B4" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
-	<ActorType desc="GhostParakarry" id="3F" group="3B" name="00290052" tattle="001C0058" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
-	<ActorType desc="GhostBow" id="40" group="3B" name="00290054" tattle="001C005A" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
-	<ActorType desc="GhostWatt" id="41" group="3B" name="0029004D" tattle="001C0053" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
-	<ActorType desc="GhostSushie" id="42" group="3B" name="00290050" tattle="001C0056" tattleCamOffset="0,8,0" sfxWalk="29A,29A" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
-	<ActorType desc="GhostLakilester" id="43" group="3B" name="00290051" tattle="001C0057" sfxWalk="295,295" sfxFly="295,295" sfxJump="3E2" sfxHurt="10F" sfxIncrement="-5,-5"/>
+	<ActorType desc="Duplighost" id="3B" name="0029004C" tattle="001C0052" sfxWalk="2CA,2CA" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
+	<ActorType desc="GhostGoombario" id="3C" name="0029004F" tattle="001C0055" tattleCamOffset="0,6,0" sfxWalk="20DD,20DD" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
+	<ActorType desc="GhostKooper" id="3D" name="0029004E" tattle="001C0054" tattleCamOffset="0,2,0" sfxWalk="100,100" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
+	<ActorType desc="GhostBombette" id="3E" name="00290053" tattle="001C0059" tattleCamOffset="0,5,0" sfxWalk="20BA,3B4" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
+	<ActorType desc="GhostParakarry" id="3F" name="00290052" tattle="001C0058" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
+	<ActorType desc="GhostBow" id="40" name="00290054" tattle="001C005A" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
+	<ActorType desc="GhostWatt" id="41" name="0029004D" tattle="001C0053" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
+	<ActorType desc="GhostSushie" id="42" name="00290050" tattle="001C0056" tattleCamOffset="0,8,0" sfxWalk="29A,29A" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
+	<ActorType desc="GhostLakilester" id="43" name="00290051" tattle="001C0057" sfxWalk="295,295" sfxFly="295,295" sfxJump="3E2" sfxHurt="10F" sfxIncrement="-5,-5"/>
 	<ActorType desc="AlbinoDino" id="44" name="00290055" tattle="001C005B" sfxWalk="30B,2FD" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
 	<ActorType desc="Ember" id="45" name="00290059" tattle="001C0060" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>
 	<ActorType desc="BonyBeetle" id="46" name="0029005B" tattle="001C0062" tattleCamOffset="0,6,0" sfxWalk="20CD,20CD" sfxFly="20CD,20CD" sfxJump="3E2" sfxHurt="10F" sfxIncrement="30,30"/>

@@ -89,7 +89,7 @@
 	jump on it![Wait][End]
 }
 
-#string:1C:06C
+#message:1C:06C
 {
 	[Style Right]
 	It's the Evil King Bowser![BR]
@@ -109,4 +109,100 @@
 	[Pause 10]Boy, does he look nasty![BR]
 	[Wait][Next]
 	Let's take him, Mario![Wait][End]
+}
+
+#message:1C:053
+{
+	[Style Right]
+	This is our friend Watt,[BR]
+	although right now she is our foe![BR]
+	[Wait][Next]
+	I trust your judgement Mario,[BR]
+	even if that means fighting[BR]
+	our friends.[BR]
+	[Wait][Next]
+	Max HP: 15, Defense Power: 0[BR]
+	[Wait][Next]
+	Watch out, she will shock you,[BR]
+	just like she has always done[BR]
+	to our enemies.[BR]
+	[Wait][Next]
+	We should avoid touching her[BR]
+	directly, that would hurt.[BR]
+	[Wait][End]
+}
+
+#message:1C:054
+{
+	[Style Right]
+	This is our friend Kooper,[BR]
+	although he has turned against[BR]
+	us![BR]
+	[Wait][Next]
+	I will always be on your side,[BR]
+	Mario.[BR]
+	[Wait][Next]
+	Max HP: 15, Defense Power: 1[BR]
+	[Wait][Next]
+	His angry face looks even[BR]
+	funnier than his normal one![BR]
+	[Wait][Next]
+	He will attack us with his shell,[BR]
+	as usual. You'll have the best[BR]
+	luck beating him if you flip him.[BR]
+	[Wait][End]
+}
+
+#message:1C:056
+{
+	[Style Right]
+	This is our friend Sushie,[BR]
+	although we should spare our[BR]
+	sympathies for this fight.[BR]
+	[Wait][Next]
+	I wish we didn't have to do this.[BR]
+	[Wait][Next]
+	Max HP: 15, Defense Power: 0[BR]
+	[Wait][Next]
+	Her face looks even grouchier[BR]
+	than usual! She is intimidating.[BR]
+	[Wait][Next]
+	She will attack you with her[BR]
+	belly flop, as always.[BR]
+	[Wait][End]
+}
+
+#string:1C:058
+{
+	[Style Right]
+	It's a Duplighost disguised[BR]
+	as Parakarry.[BR]
+	[Pause 10]Max HP: 15[BR]
+	[Wait][Next]
+	He looks even more intelligent[BR]
+	as an enemy.[BR]
+	[Wait][Next]
+	Its disguise is pretty much[BR]
+	perfect. Its attack power[BR]
+	is exactly the same as [BR]
+	Parakarry's.[BR]
+	[Wait][Next]
+	Don't underestimate him, Mario.[BR]
+	He looks pretty serious.[Wait][End]
+}
+
+#message:1C:059
+{
+	[Style Right]
+	This is our friend Bombette.[BR]
+	She is short tempered today![BR]
+	[Wait][Next]
+	Max HP: 15, Defense Power: 0[BR]
+	[Wait][Next]
+	She will slam you and blow up[BR]
+	on you![BR]
+	[Wait][Next]
+	You should be careful even[BR]
+	though she looks cute.[BR]
+	[Wait][End]
 }
