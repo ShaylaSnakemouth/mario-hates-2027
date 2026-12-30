@@ -1,3 +1,8 @@
 000 = MF_StatsGiven
 001 = MF_IceStomp
 002 = MF_FireSmash
+003 = MF_KooperChosen
+004 = MF_BombetteChosen
+005 = MF_ParakarryChosen
+006 = MF_WattChosen
+007 = MF_SushieChosen

@@ -578,6 +578,7 @@
 		<Stage name="nye_bt01" nickname="40M BC Stage"/>
 		<Stage name="nye_bt02" nickname="Tutankoopa Stage"/>
 		<Stage name="nye_bt03" nickname="Bowser Stage"/>
+		<Stage name="nye_bt04" nickname="2000 - kmr_20"/>
 	</Area>
 	<Resource name="mac_tex" compressed="false"/>
 	<Resource name="tik_tex" compressed="false"/>
