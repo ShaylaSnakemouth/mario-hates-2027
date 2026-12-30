@@ -1,11 +1,15 @@
 #import enemy/23_Bowser1.bpat
 #import enemy/0C_Tutankoopa.bpat
+#import enemy/21_GhostKooper.bpat
+#import enemy/21_GhostBombette.bpat
+#import enemy/21_GhostWatt.bpat
 
 #new:FormationTable $FormationTable_NYE {
     "2027Boss" 4` $Formation_00 $Stage_Nye00 00000000
     "Rex" 2` $Formation_01 $Stage_Nye01 00000000
     "Tutankoopa" 1` $Formation_02 $Stage_Nye02 00000000
     "Bowser" 1` $Formation_03 $Stage_Nye03 00000000
+    "2001Partners" 3` $Formation_04 $Stage_Nye01 00000000
     00000000 00000000 00000000 00000000 00000000
 }
 
@@ -143,6 +147,12 @@
 
 #new:Formation $Formation_03 {
     $23_Bowser1  00000002 0000000A 00000000 00000000 00000000 00000000
+}
+
+#new:Formation $Formation_04 {
+    $21_GhostKooper     00000000 0000000A 00000000 00000000 00000000 00000000
+    $21_GhostBombette   00000001 00000009 00000000 00000000 00000000 00000000
+    $21_GhostWatt       00000002 00000008 00000000 00000000 00000000 00000000
 }
 
 #new:Actor $Rex {
@@ -1061,9 +1071,26 @@
             EndIf
             Add *Var2 360`
         EndLoop
-        Set *Var0 *Var2
-        Add *Var0 22`
-        Div *Var0 45`
+
+        Switch *Var2
+            Case <= 24`
+                Set *Var0 0
+            Case <= 76`
+                Set *Var0 1
+            Case <= 129`
+                Set *Var0 2
+            Case <= 180`
+                Set *Var0 3
+            Case <= 231`
+                Set *Var0 4
+            Case <= 283`
+                Set *Var0 5
+            Case <= 335`
+                Set *Var0 6
+            Default
+                Set *Var0 7
+        EndSwitch
+
         Call SetBattleVar ( 3 .True ) % wheel out
         Call SetActorVar ( .Actor:Self 0` *Var0 )
     EndThread
