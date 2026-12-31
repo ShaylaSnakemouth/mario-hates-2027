@@ -31,7 +31,7 @@
 	They look like they'd shatter[BR]
 	in a colder climate...[BR]
 	[Wait][Next]
-	His jaws can supposedly crush[BR]
+	Their jaws can supposedly crush[BR]
 	a Coconut.[BR]
 	[Pause 10]I don't know about you, but I[BR]
 	don't want to become a snack.[Wait][End]
@@ -106,8 +106,11 @@
 	[Wait][Next]
 	It has 10 HP, and 1 DEF.[BR]
 	[Wait][Next]
-	It shrinks every time you[BR]
-	jump on it![Wait][End]
+	[Pause 15]They shrink when you jump[BR]
+	on them? [Pause 10]What? [Pause 10]No?[BR]
+	[Pause 10]Who told you that? [Pause 5]They never[BR]
+	have.[BR]
+	[Wait][End]
 }
 
 #message:1C:06C
