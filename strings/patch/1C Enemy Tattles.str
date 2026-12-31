@@ -74,7 +74,28 @@
 	[Wait][Next]
 	It has a special attack which[BR]
 	deals damage based on the[BR]
-	outcome of a Wheel of Fortune![Wait][End]
+	outcome of a Wheel of Fortune![BR]
+	[Wait][Next]
+	When the wheel hits an even[BR]
+	number, it will attack twice[BR]
+	with half the number each.[BR]
+	[Wait][Next]
+	When the wheel hits an odd[BR]
+	number, it will combine the entire[BR]
+	number into one attack![BR]
+	[Wait][Next]
+	If it hits 0, it fails its attack.[BR]
+	You should see its face[BR]
+	when that happens.[BR]
+	[Wait][Next]
+	Should it hit 7, it will do[BR]
+	a critical attack and deal[BR]
+	7 damage two times! Wow![BR]
+	[Wait][Next]
+	This enemy is by far the most[BR]
+	dangerous out of all of these,[BR]
+	so watch out.[BR]
+	[Wait][End]
 }
 
 #message:1C:099
@@ -172,7 +193,7 @@
 	[Wait][End]
 }
 
-#string:1C:058
+#message:1C:058
 {
 	[Style Right]
 	It's our friend Parakarry![BR]
