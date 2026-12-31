@@ -159,7 +159,7 @@
     Call DisablePlayerInput ( .True )
     
     Call ShowMessageAtScreenPos ( ~String:nye_04_life_shroom 000000A0 00000028 )
-    Call ShowChoice ( ~String:nye_badge_choice )
+    Call ShowChoice ( ~String:nye_item_choice )
     
     If *Var0 == 1`
         Call CloseMessage ()

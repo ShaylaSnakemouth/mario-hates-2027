@@ -33,12 +33,12 @@
 #new:Script $Script_MakeEntities {
 	Call MakeItemEntity ( .Item:SuperShroom ~Vec3d:Pos_Item_1 .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[0] *Var0
-	Call MakeItemEntity ( .Item:SuperShroom ~Vec3d:Pos_Item_1B .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:FriedShroom ~Vec3d:Pos_Item_1B .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[1] *Var0
 	
-	Call MakeItemEntity ( .Item:CocoPop ~Vec3d:Pos_Item_2 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:BoiledEgg ~Vec3d:Pos_Item_2 .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[2] *Var0
-	Call MakeItemEntity ( .Item:BoiledEgg ~Vec3d:Pos_Item_2B .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:LemonCandy ~Vec3d:Pos_Item_2B .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[3] *Var0
 	
 	Call MakeItemEntity ( .Item:EggMissile ~Vec3d:Pos_Item_3 .ItemSpawnMode:Decoration 00000000 )
@@ -46,7 +46,7 @@
 	Call MakeItemEntity ( .Item:HoneySuper ~Vec3d:Pos_Item_3B .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[5] *Var0
 	
-	Call MakeItemEntity ( .Item:FireFlower ~Vec3d:Pos_Item_4 .ItemSpawnMode:Decoration 00000000 )
+	Call MakeItemEntity ( .Item:SnowmanDoll ~Vec3d:Pos_Item_4 .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[6] *Var0
 	Call MakeItemEntity ( .Item:ThunderRage ~Vec3d:Pos_Item_4B .ItemSpawnMode:Decoration 00000000 )
 	Set *MapVar[7] *Var0
@@ -77,8 +77,8 @@
     
     Call ShowGotItem   ( .Item:SuperShroom .True 00000000 )
     Call AddItem ( .Item:SuperShroom *Var0 )
-    Call ShowGotItem   ( .Item:SuperShroom .True 00000000 )
-    Call AddItem ( .Item:SuperShroom *Var0 )
+    Call ShowGotItem   ( .Item:FriedShroom .True 00000000 )
+    Call AddItem ( .Item:FriedShroom *Var0 )
     
 	Exec $Script_Trap_Cutscene
 	Wait 1`
@@ -110,8 +110,8 @@
     
     Call ShowGotItem   ( .Item:BoiledEgg .True 00000000 )
     Call AddItem ( .Item:BoiledEgg *Var0 )
-    Call ShowGotItem   ( .Item:CocoPop .True 00000000 )
-    Call AddItem ( .Item:CocoPop *Var0 )
+    Call ShowGotItem   ( .Item:LemonCandy .True 00000000 )
+    Call AddItem ( .Item:LemonCandy *Var0 )
     
 	Exec $Script_Trap_Cutscene
 	Wait 1`
@@ -174,8 +174,8 @@
         Call RemoveItemEntity ( *MapVar[7] )
     EndThread
     
-    Call ShowGotItem   ( .Item:FireFlower .True 00000000 )
-    Call AddItem ( .Item:FireFlower *Var0 )
+    Call ShowGotItem   ( .Item:SnowmanDoll .True 00000000 )
+    Call AddItem ( .Item:SnowmanDoll *Var0 )
     Call ShowGotItem   ( .Item:ThunderRage .True 00000000 )
     Call AddItem ( .Item:ThunderRage *Var0 )
     

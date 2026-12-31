@@ -200,7 +200,7 @@
 	<Item index="0C5" nameMsg="26-033" desc1Msg="23-033" desc2Msg="25-033" typeFlags="1087" targetFlags="0009" name="MapleSuper" sellValue="35" powA="10" powB="10"/>
 	<Item index="0C6" nameMsg="26-034" desc1Msg="23-034" desc2Msg="25-034" typeFlags="1087" targetFlags="0009" name="JellySuper" sellValue="100" powA="10" powB="50"/>
 	<Item index="0C7" nameMsg="26-047" desc1Msg="23-047" desc2Msg="25-047" typeFlags="1087" targetFlags="0009" name="Spaghetti" sellValue="7" powA="6" powB="4"/>
-	<Item index="0C8" nameMsg="26-048" desc1Msg="23-048" desc2Msg="25-048" typeFlags="1006" targetFlags="8003" name="EggMissile" sellValue="10" powA="6"/>
+	<Item index="0C8" nameMsg="26-048" desc1Msg="23-048" desc2Msg="25-048" typeFlags="1006" targetFlags="8003" name="EggMissile" sellValue="10" powA="8"/>
 	<Item index="0C9" nameMsg="26-049" desc1Msg="23-049" desc2Msg="25-049" typeFlags="1087" targetFlags="0009" name="FriedEgg" sellValue="7" powA="10"/>
 	<Item index="0CA" nameMsg="26-02F" desc1Msg="23-02F" desc2Msg="25-02F" typeFlags="1087" targetFlags="0009" name="HoneyShroom" sellValue="10" powA="5" powB="5"/>
 	<Item index="0CB" nameMsg="26-04A" desc1Msg="23-04A" desc2Msg="25-04A" typeFlags="1087" targetFlags="0009" name="HoneyCandy" sellValue="15" powB="20"/>

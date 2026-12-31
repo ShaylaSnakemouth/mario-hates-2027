@@ -70,7 +70,12 @@ be fun.
 #message:2F:(nye_02_hp_batch)
 {
 [Style Inspect]
-Take [Color:07]2 Super Shrooms[Color:00]?[BR]
+Take [Color:07]1 Super Shroom[Color:00] and[BR]
+[Color:07]1 Fried Shroom[Color:00]?[BR]
+[Wait][Next]
+[Color:07]Super Shroom[Color:00] heals 10 HP.[BR]
+[Color:07]Fried Shroom[Color:00] heals 6 HP[BR]
+and 2 FP.[BR]
 [Yield][END]
 }
 
@@ -78,8 +83,12 @@ Take [Color:07]2 Super Shrooms[Color:00]?[BR]
 #message:2F:(nye_02_fp_batch)
 {
 [Style Inspect]
-Take [Color:07]1 Coco Pop[Color:00] and[BR]
+Take [Color:07]1 Lemon Candy[Color:00] and[BR]
 [Color:07]1 Boiled Egg[Color:00]?[BR]
+[Wait][Next]
+[Color:07]Lemon Candy[Color:00] heals 5 HP[BR]
+and 15 FP.[BR]
+[Color:07]Boiled Egg[Color:00] heals 8 HP and FP.[BR]
 [Yield][END]
 }
 
@@ -89,6 +98,10 @@ Take [Color:07]1 Coco Pop[Color:00] and[BR]
 [Style Inspect]
 Take [Color:07]1 Honey Super[Color:00] and[BR]
 [Color:07]1 Egg Missile[Color:00]?[BR]
+[Wait][Next]
+[Color:07]Honey Super[Color:00] heals 10 HP[BR]
+and 5 FP.[BR]
+[Color:07]Egg Missile[Color:00] deals 8 Damage.[BR]
 [Yield][END]
 }
 
@@ -96,8 +109,13 @@ Take [Color:07]1 Honey Super[Color:00] and[BR]
 #message:2F:(nye_02_fight_batch)
 {
 [Style Inspect]
-Take [Color:07]1 Fire Flower[Color:00] and[BR]
+Take [Color:07]1 Snowman Doll[Color:00] and[BR]
 [Color:07]1 Thunder Rage[Color:00]?[BR]
+[Wait][Next]
+[Color:07]Snowman Doll[Color:00] deals 4 Ice[BR]
+Damage to all enemies.[BR]
+[Color:07]Thunder Rage[Color:00] deals 5 Electric[BR]
+Damage to all enemies.[BR]
 [Yield][END]
 }
 
