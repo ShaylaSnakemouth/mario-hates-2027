@@ -2,6 +2,8 @@
 	% get partner from arg
 	LW S0, 000C (A0)
 	LW S0, 0000 (S0)
+	LI S3, 8010F2A2 % 8010F290[12]
+	SB S0, 0000 (S3)
 	LI S1, 8010F2A4 % 8010F290[14]
 	SLL S0, S0, 3 % multiply S0 by 8 (size of partner data)
 	ADD S1, S0, S1
@@ -809,7 +811,40 @@
 	00070000 00070001 FFFFFFFF
 }
 
+#new:Script $CheckProceedWithFight {
+	If *MapVar[0] < 2
+		Return
+	EndIf
+
+	Wait 5`
+    Call SetPlayerAnimation (00010033)
+	Wait 20`
+
+	If *MF_ParakarryChosen == .False
+		% Parakarry says the line
+		Call  SpeakToPlayer ( 0000000C 00040006 00040001 00000000 ~String:TheRestAttack )
+		Call StartBossBattle ( .Song:SpecialBattle )
+		Return
+	EndIf
+	If *MF_KooperChosen == .False
+		% Kooper says the line
+		Call  SpeakToPlayer ( 00000006 0002000D 00020003 00000000 ~String:TheRestAttack )
+		Call StartBossBattle ( .Song:SpecialBattle )
+		Return
+	EndIf
+	% fallthrough: Sushie says the line
+	Call  SpeakToPlayer ( 0000000B 00070004 00070001 00000000 ~String:TheRestAttack )
+	Call StartBossBattle ( .Song:SpecialBattle )
+	Return
+	End
+}
+
 #new:Script $Script_Interact_Kooper {
+	If *MF_KooperChosen == .True
+		Call  SpeakToPlayer ( .Npc:Self 0002000D 00020003 00000000 ~String:kooper2 )
+		Return
+	EndIf
+
   	Call  SpeakToPlayer ( .Npc:Self 0002000D 00020003 00000000 ~String:kooper1 )
 	Call  ShowMessageAtScreenPos (~String:recruitKooper 160` 40`)
 	Call  ShowChoice ( 001E0004 )
@@ -819,14 +854,22 @@
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 0002000D 00020003 00000000 ~String:kooper2 )
 		Set *MF_KooperChosen .True
+		Add *MapVar[0] 1
 		Call  $Function_Api_RecruitPartner ( .Partner:Kooper )
 		Call  ShowMessageAtScreenPos (~String:KooperJoined 160` 40` )
     EndIf
+
+	ExecWait $CheckProceedWithFight
 	Return
 	End
 }
 
 #new:Script $Script_Interact_Bombette {
+	If *MF_BombetteChosen == .True
+		Call  SpeakToPlayer ( .Npc:Self 0003000E 00030003 00000000 ~String:bombette2 )
+		Return
+	EndIf
+
   	Call  SpeakToPlayer ( .Npc:Self 0003000E 00030003 00000000 ~String:bombette1 )
 	Call  ShowMessageAtScreenPos (~String:recruitBombette 160` 40`)
 	Call  ShowChoice ( 001E0004 )
@@ -836,15 +879,23 @@
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 0003000E 00030003 00000000 ~String:bombette2 )
 		Set *MF_BombetteChosen .True
+		Add *MapVar[0] 1
 		Call  $Function_Api_RecruitPartner ( .Partner:Bombette )
 		Call  ShowMessageAtScreenPos (~String:BombetteJoined 160` 40` )
     EndIf
+
+	ExecWait $CheckProceedWithFight
 	Return
 	End
 }
 
 #new:Script $Script_Interact_Parakarry {
-  	Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry1 )
+	If *MF_ParakarryChosen == .True
+		Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry2 )
+		Return
+	EndIf
+
+	Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry1 )
 	Call  ShowMessageAtScreenPos (~String:recruitParakarry 160` 40`)
 	Call  ShowChoice ( 001E0004 )
 	Call  CloseMessage ()
@@ -853,14 +904,22 @@
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry2 )
 		Set *MF_ParakarryChosen .True
+		Add *MapVar[0] 1
 		Call  $Function_Api_RecruitPartner ( .Partner:Parakarry )
 		Call  ShowMessageAtScreenPos (~String:ParakarryJoined 160` 40` )
     EndIf
+
+	ExecWait $CheckProceedWithFight
 	Return
 	End
 }
 
 #new:Script $Script_Interact_Watt {
+	If *MF_WattChosen == .True
+		Call  SpeakToPlayer ( .Npc:Self 00060004 00060001 00000000 ~String:watt2 )
+		Return
+	EndIf
+
   	Call  SpeakToPlayer ( .Npc:Self 00060004 00060001 00000000 ~String:watt1 )
 	Call  ShowMessageAtScreenPos (~String:recruitWatt 160` 40`)
 	Call  ShowChoice ( 001E0004 )
@@ -870,14 +929,22 @@
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 00060004 00060001 00000000 ~String:watt2 )
 		Set *MF_WattChosen .True
+		Add *MapVar[0] 1
 		Call  $Function_Api_RecruitPartner ( .Partner:Watt )
 		Call  ShowMessageAtScreenPos (~String:WattJoined 160` 40` )
     EndIf
+
+	ExecWait $CheckProceedWithFight
 	Return
 	End
 }
 
 #new:Script $Script_Interact_Sushie {
+	If *MF_SushieChosen == .True
+		Call  SpeakToPlayer ( .Npc:Self 00070004 00070001 00000000 ~String:sushie2 )
+		Return
+	EndIf
+
   	Call  SpeakToPlayer ( .Npc:Self 00070004 00070001 00000000 ~String:sushie1 )
 	Call  ShowMessageAtScreenPos (~String:recruitSushie 160` 40`)
 	Call  ShowChoice ( 001E0004 )
@@ -887,9 +954,12 @@
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 00070004 00070001 00000000 ~String:sushie2 )
 		Set *MF_SushieChosen .True
+		Add *MapVar[0] 1
 		Call  $Function_Api_RecruitPartner ( .Partner:Sushie )
 		Call  ShowMessageAtScreenPos (~String:SushieJoined 160` 40` )
     EndIf
+
+	ExecWait $CheckProceedWithFight
 	Return
 	End
 }
@@ -957,7 +1027,7 @@
 	~NoDrops
 	~Movement:Kooper
 	~AnimationTable:Kooper % .Sprite:WorldKooper
-	00000000 00000000 $ExtraAnimationList_80243F54 00000000 % no tattle string
+	00000000 00000000 0 00000000 % no tattle string
 	%
 	% $NpcGroup_802449F4[3E0]
 	00000007 $NpcSettings_80243D14 ~Vec3f:Bombette % 270 0 115
@@ -965,7 +1035,7 @@
 	~NoDrops
 	~Movement:Bombette
 	~AnimationTable:Bombette % .Sprite:WorldBombette
-	00000000 00000000 $ExtraAnimationList_80243F60 00000000 % no tattle string
+	00000000 00000000 0 00000000 % no tattle string
 	%
 	% $NpcGroup_802449F4[9B0]
 	0000000A $NpcSettings_80243D14 ~Vec3f:Watt % -235 0 85
@@ -973,7 +1043,7 @@
 	~NoDrops
 	~Movement:Watt
 	~AnimationTable:Watt % .Sprite:WorldWatt
-	00000000 00000000 $ExtraAnimationList_80243F84 00000000 % no tattle string
+	00000000 00000000 0 00000000 % no tattle string
 	%
 	% $NpcGroup_802449F4[BA0]
 	0000000B $NpcSettings_80243D14 ~Vec3f:Sushie % -190 0 50
@@ -981,9 +1051,9 @@
 	~NoDrops
 	~Movement:Sushie
 	~AnimationTable:Sushie % .Sprite:WorldSushie
-	00000000 00000000 $ExtraAnimationList_80243F90 00000000 % no tattle string
+	00000000 00000000 0 00000000 % no tattle string
 	%
-	00000000 $NpcSettings_80243D14 ~Vec3f:NPC_WorldParakarry_00 % 0 -1000 0
+	0000000C $NpcSettings_80243D14 ~Vec3f:NPC_WorldParakarry_00 % 0 -1000 0
 	00002D09 $Script_Init_Parakarry 00000000 00000000 0000005A
 	~NoDrops
 	~Movement:NPC_WorldParakarry_00
@@ -994,6 +1064,6 @@
 
 @ $NpcGroupList_8024A88C {
 	00000002 $NpcGroup_8024A4AC 00000000
-	00000005 $NpcGroup_Partners 00000000
+	00000005 $NpcGroup_Partners 2F040000
 	00000000 00000000 00000000
 }
