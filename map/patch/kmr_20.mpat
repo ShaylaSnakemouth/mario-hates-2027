@@ -401,6 +401,9 @@
         Call $Function_GivePlayerStartingStats (  )
         Set *MF_StatsGiven .True
 		Set *GB_StoryProgress 90
+		Call AddItem ( .Item:SuperShroom *Var0 )
+		Call AddItem ( .Item:HoneySyrup *Var0 )
+		Call AddItem ( .Item:Mystery *Var0 )
 		Call AddBadge ( .Item:GroupFocus *Var0 )
 		Call $Function_EquipBadge ( .Item:GroupFocus )
 		Call  GetEntryID    ( *Var0 )
@@ -814,6 +817,7 @@
 		Wait 5`
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 0002000D 00020003 00000000 ~String:kooper2 )
+		Set *MF_KooperChosen .True
 		Call  $Function_Api_RecruitPartner ( .Partner:Kooper )
 		Call  ShowMessageAtScreenPos (~String:KooperJoined 160` 40` )
     EndIf
@@ -830,6 +834,7 @@
 		Wait 5`
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 0003000E 00030003 00000000 ~String:bombette2 )
+		Set *MF_BombetteChosen .True
 		Call  $Function_Api_RecruitPartner ( .Partner:Bombette )
 		Call  ShowMessageAtScreenPos (~String:BombetteJoined 160` 40` )
     EndIf
@@ -846,6 +851,7 @@
 		Wait 5`
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry2 )
+		Set *MF_ParakarryChosen .True
 		Call  $Function_Api_RecruitPartner ( .Partner:Parakarry )
 		Call  ShowMessageAtScreenPos (~String:ParakarryJoined 160` 40` )
     EndIf
@@ -862,6 +868,7 @@
 		Wait 5`
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 00060004 00060001 00000000 ~String:watt2 )
+		Set *MF_WattChosen .True
 		Call  $Function_Api_RecruitPartner ( .Partner:Watt )
 		Call  ShowMessageAtScreenPos (~String:WattJoined 160` 40` )
     EndIf
@@ -878,6 +885,7 @@
 		Wait 5`
 		Call  SetPlayerAnimation ( 00080007 )
 		Call  SpeakToPlayer ( .Npc:Self 00070004 00070001 00000000 ~String:sushie2 )
+		Set *MF_SushieChosen .True
 		Call  $Function_Api_RecruitPartner ( .Partner:Sushie )
 		Call  ShowMessageAtScreenPos (~String:SushieJoined 160` 40` )
     EndIf
