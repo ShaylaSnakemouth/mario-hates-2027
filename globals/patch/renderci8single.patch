@@ -21,6 +21,13 @@
     ~PaletteFile:CI-8:title_1985.png
 }
 
+#new:Data $logo_2000 {
+    ~RasterFile:CI-8:title_2000.png
+}
+#new:Data $logo_pal_2000 {
+    ~PaletteFile:CI-8:title_2000.png
+}
+
 #new:Data $logo_ptr {
     $logo_40mbc
     $logo_pal_40mbc
@@ -51,6 +58,17 @@
 #export:Function $Use1985Title {
     LI t0, $logo_1985
     LI t1, $logo_pal_1985
+    
+    LI t2, $logo_ptr
+    SW t0, 0 (t2)
+    SW t1, 4 (t2)
+    JR RA
+    ORI V0, R0, 2
+}
+
+#export:Function $Use2000Title {
+    LI t0, $logo_2000
+    LI t1, $logo_pal_2000
     
     LI t2, $logo_ptr
     SW t0, 0 (t2)

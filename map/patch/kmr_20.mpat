@@ -755,7 +755,38 @@
 		Wait 25`
   		Call  SpeakToPlayer ( 00000000 00040006 00040001 00000005 00000020 ) % Okay... uhm...
 		Wait 10`
+		Thread
+			Wait 30`
+			Call $Use2000Title ( )
+			Call $SetTitleOpacity ( 0 )
+			Call $ToggleLogo ( )
+			Call MakeLerp ( 0 FF 30` .Easing:Linear )
+			Loop
+				Call  UpdateLerp ( )
+				Call $SetTitleOpacity ( *Var0 )
+				
+				If  *Var1  ==  00000000
+					BreakLoop
+				EndIf
+				Wait  1`
+			EndLoop
+		EndThread
+		
 		Call  NpcFlyTo      ( 00000000  360`  260`  60`  60`  -10` .Easing:Linear )
+		
+		Wait 45`
+		Call MakeLerp ( FF 0 30` .Easing:Linear )
+		Loop
+			Call  UpdateLerp ( )
+			Call $SetTitleOpacity ( *Var0 )
+			
+			If  *Var1  ==  00000000
+				BreakLoop
+			EndIf
+			Wait  1`
+		EndLoop
+		Call $ToggleLogo ( )
+		
 		Call $Function_GiveGoombario (  )
 		Call GotoMap ( "kmr_20" 7 )
 
