@@ -317,7 +317,7 @@
     Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
     Wait 30`
     Call  PlaySound ( .Sound:FLO_PuffPuffExplode )
-    Wait 30`
+    Wait 60`
     Call $Function_RemoveGoombario ( )
     Call GotoMapSpecial ( "kmr_20" 6` 7` ) % Slow fade to white
     Return

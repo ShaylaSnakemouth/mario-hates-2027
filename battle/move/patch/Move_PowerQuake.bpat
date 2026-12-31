@@ -1,0 +1,8 @@
+@ $Script_UseMove0 {
+[60]    Set   *VarF  5`
+[F0]    Set   *VarF  5`
+}
+
+@ $Script_802A3168 {
+[90C]   Call  PlayerDamageEnemy ( *Var0 ~Flags:DamageType:QuakeHammer|IgnoreDefense|NoContact|NoOtherDamagePopups|Quake 00000019 00000000 5` 00000070 )
+}
