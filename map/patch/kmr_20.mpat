@@ -922,26 +922,26 @@
 }
 
 #new:Script $Script_Interact_Parakarry {
-	If *MF_ParakarryChosen == .True
-		Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry2 )
-		Return
-	EndIf
+	% If *MF_ParakarryChosen == .True
+	% 	Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry2 )
+	% 	Return
+	% EndIf
 
 	Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry1 )
-	Call  ShowMessageAtScreenPos (~String:recruitParakarry 160` 40`)
-	Call  ShowChoice ( 001E0004 )
-	Call  CloseMessage ()
-    If *Var0 == 0`
-		Wait 5`
-		Call  SetPlayerAnimation ( 00080007 )
-		Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry2 )
-		Set *MF_ParakarryChosen .True
-		Add *MapVar[0] 1
-		Call  $Function_Api_RecruitPartner ( .Partner:Parakarry )
-		Call  ShowMessageAtScreenPos (~String:ParakarryJoined 160` 40` )
-    EndIf
+	% Call  ShowMessageAtScreenPos (~String:recruitParakarry 160` 40`)
+	% Call  ShowChoice ( 001E0004 )
+	% Call  CloseMessage ()
+    % If *Var0 == 0`
+	% 	Wait 5`
+	% 	Call  SetPlayerAnimation ( 00080007 )
+	% 	Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry2 )
+	% 	Set *MF_ParakarryChosen .True
+	% 	Add *MapVar[0] 1
+	% 	Call  $Function_Api_RecruitPartner ( .Partner:Parakarry )
+	% 	Call  ShowMessageAtScreenPos (~String:ParakarryJoined 160` 40` )
+    % EndIf
 
-	ExecWait $CheckProceedWithFight
+	% ExecWait $CheckProceedWithFight
 	Return
 	End
 }
