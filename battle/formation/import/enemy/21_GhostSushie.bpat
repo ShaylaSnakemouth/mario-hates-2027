@@ -312,9 +312,15 @@
    54:  	CaseOR  ==  .Event:Hit % A
    60:  		Call  GetLastElement    ( *Var1 )
    70:  		If  *Var1  &  00000020 
-   80:  			SetConst  *Var0  00000001 
-   90:  			SetConst  *Var1  000F000D 
-   A0:  			ExecWait  $Script_8021ACB4_21 
+                    SetConst  *Var0  00000001 
+                    SetConst  *Var1  000F000D 
+                    ExecWait  DoShockHit 
+                    SetConst  *Var0  00000001 
+                    SetConst  *Var1  000F000D 
+                    ExecWait  DoJumpBack 
+                    SetConst  *Var0  00000001 
+                    SetConst  *Var1  000F0003 
+                    ExecWait  DoReturnHome 
    AC:  			Return
    B4:  		Else
    BC:  			SetConst  *Var0  00000001 
@@ -374,7 +380,7 @@
   390:  		ExecWait  DoImmune 
   39C:  	EndCaseGroup
   3A4:  	Case  ==  .Event:Death % 20
-  3B0:  		ExecWait  $Script_8021AC7C_21 
+%   3B0:  		ExecWait  $Script_8021AC7C_21 
   3BC:  		SetConst  *Var0  00000001 
   3CC:  		SetConst  *Var1  000F000D 
   3DC:  		ExecWait  DoNormalHit 

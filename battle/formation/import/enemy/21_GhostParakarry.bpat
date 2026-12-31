@@ -304,6 +304,16 @@
     8:  End
 }
 
+#new:Script $Script_Parakarry_FlyHome {
+    0:  Call  SetAnimation  ( .Actor:Self 00000001 000C0003 )
+   18:  Call  SetGoalToHome ( .Actor:Self )
+   28:  Call  SetActorSpeed ( .Actor:Self *Fixed[8.0] )
+   3C:  Call  FlyToGoal     ( .Actor:Self  0`  1` .Easing:SinOut )
+   58:  Call  SetAnimation  ( .Actor:Self 00000001 000C0001 )
+   70:  Return
+   78:  End
+}
+
 #new:Script $Script_HandleEvent_802207E0_21 {
     0:  Call  UseIdleAnimation  ( .Actor:Self .False )
    14:  Call  EnableIdleScript  ( .Actor:Self 00000000 )
@@ -313,9 +323,13 @@
    54:  	CaseOR  ==  .Event:Hit % A
    60:  		Call  GetLastElement    ( *Var1 )
    70:  		If  *Var1  &  00000020 
-   80:  			SetConst  *Var0  00000001 
-   90:  			SetConst  *Var1  000C000E 
-   A0:  			ExecWait  $Script_8021ACB4_21 
+                    SetConst  *Var0  00000001 
+                    SetConst  *Var1  000C000E 
+                    ExecWait  DoShockHit 
+                    SetConst  *Var0  00000001 
+                    SetConst  *Var1  000C000D 
+                    ExecWait  DoJumpBack 
+                    ExecWait  $Script_Parakarry_FlyHome 
    AC:  			Return
    B4:  		Else
    BC:  			SetConst  *Var0  00000001 
@@ -375,7 +389,7 @@
   390:  		ExecWait  DoImmune 
   39C:  	EndCaseGroup
   3A4:  	Case  ==  .Event:Death % 20
-  3B0:  		ExecWait  $Script_8021AC7C_21 
+%   3B0:  		ExecWait  $Script_8021AC7C_21 
   3BC:  		SetConst  *Var0  00000001 
   3CC:  		SetConst  *Var1  000C000E 
   3DC:  		ExecWait  DoNormalHit 

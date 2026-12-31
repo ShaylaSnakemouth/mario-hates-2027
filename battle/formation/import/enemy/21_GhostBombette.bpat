@@ -204,15 +204,10 @@
    AC:  		ExecWait  DoNormalHit 
    B8:  		Call  GetLastElement    ( *Var1 )
    C8:  		If  *Var1  &  00000020 
-   D8:  			Call  SetAnimation  ( .Actor:Self 00000001 000B0013 )
-   F0:  			Wait  20`
-   FC:  			ExecWait  $Script_8021F55C_21 
-  108:  			ExecWait  $Script_8021AC7C_21 
-  114:  			Call  UseBattleCamPreset    ( 00000002 )
-  124:  			SetConst  *Var0  00000001 
-  134:  			SetConst  *Var1  000B0014 
-  144:  			Set   *Var2  FFFFCFC7 
-  154:  			ExecWait  DoDeath 
+                    SetConst  *Var0  00000001 
+                    SetConst  *Var1  000B0013 
+                    Set   *Var2  FFFFCFC7 
+                    ExecWait  DoDeath 
   160:  			Return
   168:  		EndIf
   170:  	Case  ==  .Event:BurnHit % E
@@ -274,7 +269,7 @@
   46C:  		ExecWait  DoImmune 
   478:  	EndCaseGroup
   480:  	Case  ==  .Event:Death % 20
-  48C:  		ExecWait  $Script_8021AC7C_21 
+%   48C:  		ExecWait  $Script_8021AC7C_21 
   498:  		SetConst  *Var0  00000001 
   4A8:  		SetConst  *Var1  000B0012 
   4B8:  		ExecWait  DoNormalHit 

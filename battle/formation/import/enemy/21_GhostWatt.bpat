@@ -6,7 +6,7 @@
 [Level]        23`b 
 [MaxHP]        15`b 
 [Coins]         2`b 
-[Flags]       00000200 
+[Flags]       00000000 
 [StatusTable] $StatusTable_802229CC_21 
 % ai
 [PartsCount]    2`s 
@@ -505,7 +505,7 @@
 
 #new:PartsTable $PartsTable_80222A78_21 {
 00020000 01000000 FF1400FF $IdleAnimations_8022296C_21 $DefenseTable_802229B8_21 00000080 00000000 00F80000 00000000 
-80800001 02003200 FFE200FF 00000000 $DefenseTable_802229B8_21 00000080 00000000 00F80000 00000000 
+80800001 02000000 FF1400FF 00000000 $DefenseTable_802229B8_21 00000080 00000000 00F80000 00000000 
 }
 
 #new:Script $Script_Init_80222AE8_21 {
@@ -575,7 +575,7 @@
   298:  	EndCaseGroup
   2A0:  	Case  ==  .Event:Death % 20
   2AC:  		Call  $Function_80219304_21 ( )
-  2B8:  		ExecWait  $Script_8021AC7C_21 
+%   2B8:  		ExecWait  $Script_8021AC7C_21 
   2C4:  		SetConst  *Var0  00000001 
   2D4:  		SetConst  *Var1  000E000C 
   2E4:  		ExecWait  DoNormalHit 

@@ -156,9 +156,10 @@
     Bind  $Script_GetItem0 .Trigger:WallPressA ~Collider:IceStomp_Interact_coll 1 0
     Bind  $Script_GetItem1 .Trigger:WallPressA ~Collider:FireSmash_Interact_coll 1 0
     
-    % TODO: remove this
-    Set *MF_KooperChosen .True
-    Set *MF_BombetteChosen .True
+    % Set *MF_KooperChosen .False
+    % Set *MF_BombetteChosen .False
+    % Set *MF_WattChosen .True
+    % Set *MF_SushieChosen .True
     Return
     End
 }
