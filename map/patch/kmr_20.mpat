@@ -151,6 +151,7 @@
 	Exec $Script_DinoFootRotate
 	ExecWait $Script_DinoFootMove
 	
+	Call $Use40MBCTitle ( )
 	Call $SetTitleOpacity ( 0 )
 	Call $ToggleLogo ( )
 	Thread

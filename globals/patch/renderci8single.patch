@@ -26,6 +26,17 @@
     $logo_pal_40mbc
 }
 
+#export:Function $Use40MBCTitle {
+    LI t0, $logo_40mbc
+    LI t1, $logo_pal_40mbc
+    
+    LI t2, $logo_ptr
+    SW t0, 0 (t2)
+    SW t1, 4 (t2)
+    JR RA
+    ORI V0, R0, 2
+}
+
 #export:Function $Use3000BCTitle {
     LI t0, $logo_3000bc
     LI t1, $logo_pal_3000bc
