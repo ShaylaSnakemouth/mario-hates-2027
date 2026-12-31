@@ -45,7 +45,16 @@ raw
 
 /strings/**/*.png
 /strings/**/*.xml
-/battle/formation/import/*
+
+/battle/formation/import/enemy/*
+!/battle/formation/import/enemy/0B_StoneChomp.bpat
+!/battle/formation/import/enemy/0C_Tutankoopa.bpat
+!/battle/formation/import/enemy/21_GhostBombette.bpat
+!/battle/formation/import/enemy/21_GhostKooper.bpat
+!/battle/formation/import/enemy/21_GhostParakarry.bpat
+!/battle/formation/import/enemy/21_GhostSushie.bpat
+!/battle/formation/import/enemy/21_GhostWatt.bpat
+!/battle/formation/import/enemy/23_Bowser1.bpat
 
 !/map/build
 /map/build/*

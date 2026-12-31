@@ -347,7 +347,7 @@
   15C:  		SetConst  *Var1  000C000F 
   16C:  		SetConst  *Var2  000C0010 
   17C:  		ExecWait  DoBurnHit 
-  188:  		ExecWait  $Script_8021AC7C_21 
+  % 188:  		ExecWait  $Script_8021AC7C_21 
   194:  		Wait  10`
   1A0:  		SetConst  *Var0  00000001 
   1B0:  		SetConst  *Var1  000C0010 
@@ -358,7 +358,7 @@
   1F0:  		SetConst  *Var1  000C000E 
   200:  		ExecWait  DoSpinSmashHit 
   20C:  	Case  ==  .Event:SpinSmashDeath % 21
-  218:  		ExecWait  $Script_8021AC7C_21 
+  % 218:  		ExecWait  $Script_8021AC7C_21 
   224:  		SetConst  *Var0  00000001 
   234:  		SetConst  *Var1  000C000E 
   244:  		ExecWait  DoSpinSmashHit 
@@ -372,7 +372,7 @@
   2B0:  		ExecWait  $Script_8021B178_21 
   2BC:  		Return
   2C4:  	Case  ==  .Event:ShockDeath % 26
-  2D0:  		ExecWait  $Script_8021AC7C_21 
+  % 2D0:  		ExecWait  $Script_8021AC7C_21 
   2DC:  		SetConst  *Var0  00000001 
   2EC:  		SetConst  *Var1  000C000D 
   2FC:  		Set   *Var2  00000016 

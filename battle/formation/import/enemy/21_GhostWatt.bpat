@@ -547,7 +547,7 @@
   124:  		SetConst  *Var2  000E000E 
   134:  		ExecWait  DoBurnHit 
   140:  		Call  $Function_80219304_21 ( )
-  14C:  		ExecWait  $Script_8021AC7C_21 
+%   14C:  		ExecWait  $Script_8021AC7C_21 
   158:  		SetConst  *Var0  00000001 
   168:  		SetConst  *Var1  000E000E 
   178:  		ExecWait  DoDeath 
@@ -558,7 +558,7 @@
   1B8:  		ExecWait  DoSpinSmashHit 
   1C4:  	Case  ==  .Event:SpinSmashDeath % 21
   1D0:  		Call  $Function_80219304_21 ( )
-  1DC:  		ExecWait  $Script_8021AC7C_21 
+%   1DC:  		ExecWait  $Script_8021AC7C_21 
   1E8:  		SetConst  *Var0  00000001 
   1F8:  		SetConst  *Var1  000E000C 
   208:  		ExecWait  DoSpinSmashHit 

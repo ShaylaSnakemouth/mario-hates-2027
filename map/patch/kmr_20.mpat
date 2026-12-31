@@ -753,6 +753,7 @@
   		Call  SpeakToPlayer ( 00000000 00040006 00040001 00000005 00000020 ) % Okay... uhm...
 		Wait 10`
 		Call  NpcFlyTo      ( 00000000  360`  260`  60`  60`  -10` .Easing:Linear )
+		Call $Function_GiveGoombario (  )
 		Call GotoMap ( "kmr_20" 7 )
 
 

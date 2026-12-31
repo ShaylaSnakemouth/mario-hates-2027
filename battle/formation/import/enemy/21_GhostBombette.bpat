@@ -216,7 +216,7 @@
   19C:  		SetConst  *Var2  000B0014 
   1AC:  		ExecWait  DoBurnHit 
   1B8:  		ExecWait  $Script_8021F55C_21 
-  1C4:  		ExecWait  $Script_8021AC7C_21 
+  % 1C4:  		ExecWait  $Script_8021AC7C_21 
   1D0:  		SetConst  *Var0  00000001 
   1E0:  		SetConst  *Var1  000B0014 
   1F0:  		Set   *Var2  FFFFCFC7 
@@ -228,7 +228,7 @@
   240:  		SetConst  *Var2  000B0014 
   250:  		ExecWait  DoBurnHit 
   25C:  		ExecWait  $Script_8021F55C_21 
-  268:  		ExecWait  $Script_8021AC7C_21 
+  % 268:  		ExecWait  $Script_8021AC7C_21 
   274:  		SetConst  *Var0  00000001 
   284:  		SetConst  *Var1  000B0014 
   294:  		Set   *Var2  FFFFCFC7 
@@ -239,7 +239,7 @@
   2D4:  		SetConst  *Var1  000B0012 
   2E4:  		ExecWait  DoSpinSmashHit 
   2F0:  	Case  ==  .Event:SpinSmashDeath % 21
-  2FC:  		ExecWait  $Script_8021AC7C_21 
+  % 2FC:  		ExecWait  $Script_8021AC7C_21 
   308:  		SetConst  *Var0  00000001 
   318:  		SetConst  *Var1  000B0012 
   328:  		ExecWait  DoSpinSmashHit 
@@ -253,7 +253,7 @@
   390:  		Call  SetAnimation  ( .Actor:Self 00000001 000B0013 )
   3A8:  		Wait  20`
   3B4:  		ExecWait  $Script_8021F55C_21 
-  3C0:  		ExecWait  $Script_8021AC7C_21 
+  % 3C0:  		ExecWait  $Script_8021AC7C_21 
   3CC:  		Call  UseBattleCamPreset    ( 00000002 )
   3DC:  		SetConst  *Var0  00000001 
   3EC:  		SetConst  *Var1  000B0014 
@@ -269,7 +269,7 @@
   46C:  		ExecWait  DoImmune 
   478:  	EndCaseGroup
   480:  	Case  ==  .Event:Death % 20
-%   48C:  		ExecWait  $Script_8021AC7C_21 
+  % 48C:  		ExecWait  $Script_8021AC7C_21 
   498:  		SetConst  *Var0  00000001 
   4A8:  		SetConst  *Var1  000B0012 
   4B8:  		ExecWait  DoNormalHit 
