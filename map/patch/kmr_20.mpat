@@ -652,10 +652,6 @@
 		Call SetPlayerAnimation ( 00010021 )
 		Wait 25`
 
-		%
-		% TO DO: MARIO SMRGP ESCQUE EXPLANATION
-		%
-
 		% 40M BC: Jumps up to the terrace and walks down, imitates getting crushed
 		Call SetPlayerJumpscale ( *Fixed[1.5] )
 		Call PlayerJump ( ~Vec3D:Pos_2001_MarioOnTerrace 15` )
@@ -849,8 +845,25 @@
 	EndIf
 
 	Wait 5`
+	Call SetPlayerSpeed ( *Fixed[2.0] )
+	Call GetPlayerPos ( *Var0 0` 0` )
+	Call PlayerMoveTo ( ~Vec2D:Pos_Intro_MarioWalkTo_1 0 )
     Call SetPlayerAnimation (00010033)
-	Wait 20`
+	Wait 10`
+	If *Var0 > 450 % CHeck if mario is to the left or right of the center, then look around accordingly
+		Call PlayerFaceNpc ( 06 0 )
+		Wait 20`
+		Call PlayerFaceNpc ( 0B 0 )
+		Wait 30`
+		Call PlayerFaceNpc ( 06 0 )
+	Else
+		Call PlayerFaceNpc ( 0B 0 )
+		Wait 20`
+		Call PlayerFaceNpc ( 06 0 )
+		Wait 30`
+		Call PlayerFaceNpc ( 0B 0 )
+	EndIf
+	Wait 25`
 
 	If *MF_ParakarryChosen == .False
 		% Parakarry says the line
@@ -1003,6 +1016,7 @@
 		Return
 	EndIf
 	Call BindNpcInteract ( .Npc:Self $Script_Interact_Kooper )
+	Call BindNpcDefeat ( .Npc:Self $Script_Defeat_All )
 	Return
 	End
 }
@@ -1014,6 +1028,7 @@
 		Return
 	EndIf
 	Call BindNpcInteract ( .Npc:Self $Script_Interact_Bombette )
+	Call BindNpcDefeat ( .Npc:Self $Script_Defeat_All )
 	Return
 	End
 }
@@ -1026,6 +1041,7 @@
 	EndIf
 	Call SetNpcPos (.Npc:Self ~Vec3d:Parakarry)
 	Call BindNpcInteract ( .Npc:Self $Script_Interact_Parakarry )
+	Call BindNpcDefeat ( .Npc:Self $Script_Defeat_All )
 	Return
 	End
 }
@@ -1037,6 +1053,7 @@
 		Return
 	EndIf
 	Call BindNpcInteract ( .Npc:Self $Script_Interact_Watt )
+	Call BindNpcDefeat ( .Npc:Self $Script_Defeat_All )
 	Return
 	End
 }
@@ -1048,6 +1065,7 @@
 		Return
 	EndIf
 	Call BindNpcInteract ( .Npc:Self $Script_Interact_Sushie )
+	Call BindNpcDefeat ( .Npc:Self $Script_Defeat_All )
 	Return
 	End
 }
@@ -1059,7 +1077,7 @@
 	~NoDrops
 	~Movement:Kooper
 	~AnimationTable:Kooper % .Sprite:WorldKooper
-	00000000 00000000 0 00000000 % no tattle string
+	00000000 00000000 0 ~string:partner_map_tattles_male % no tattle string
 	%
 	% $NpcGroup_802449F4[3E0]
 	00000007 $NpcSettings_80243D14 ~Vec3f:Bombette % 270 0 115
@@ -1067,7 +1085,7 @@
 	~NoDrops
 	~Movement:Bombette
 	~AnimationTable:Bombette % .Sprite:WorldBombette
-	00000000 00000000 0 00000000 % no tattle string
+	00000000 00000000 0 ~string:partner_map_tattles_female % no tattle string
 	%
 	% $NpcGroup_802449F4[9B0]
 	0000000A $NpcSettings_80243D14 ~Vec3f:Watt % -235 0 85
@@ -1075,7 +1093,7 @@
 	~NoDrops
 	~Movement:Watt
 	~AnimationTable:Watt % .Sprite:WorldWatt
-	00000000 00000000 0 00000000 % no tattle string
+	00000000 00000000 0 ~string:partner_map_tattles_female % no tattle string
 	%
 	% $NpcGroup_802449F4[BA0]
 	0000000B $NpcSettings_80243D14 ~Vec3f:Sushie % -190 0 50
@@ -1083,14 +1101,14 @@
 	~NoDrops
 	~Movement:Sushie
 	~AnimationTable:Sushie % .Sprite:WorldSushie
-	00000000 00000000 0 00000000 % no tattle string
+	00000000 00000000 0 ~string:partner_map_tattles_female % no tattle string
 	%
 	0000000C $NpcSettings_80243D14 ~Vec3f:NPC_WorldParakarry_00 % 0 -1000 0
 	00002D09 $Script_Init_Parakarry 00000000 00000000 0000005A
 	~NoDrops
 	~Movement:NPC_WorldParakarry_00
 	~AnimationTable:NPC_WorldParakarry_00 % .Sprite:WorldParakarry
-	00000000 00000000 00000000 00000000 % no tattle string
+	00000000 00000000 00000000 ~string:partner_map_tattles_male % no tattle string
 	%
 }
 
@@ -1098,4 +1116,80 @@
 	00000002 $NpcGroup_8024A4AC 00000000
 	00000005 $NpcGroup_Partners 2F040000
 	00000000 00000000 00000000
+}
+
+#new:Script $Script_Defeat_All
+{
+    Call SetPlayerAnimation (00010033)
+
+	If *MF_KooperChosen == .True
+		Call SetNpcPos ( 06 0 -1000` 0 )
+	EndIf
+	If *MF_BombetteChosen == .True
+		Call SetNpcPos ( 07 0 -1000` 0 )
+	EndIf
+	If *MF_WattChosen == .True
+		Call SetNpcPos ( 0A 0 -1000` 0 )
+	EndIf
+	If *MF_SushieChosen == .True
+		Call SetNpcPos ( 0B 0 -1000` 0 )
+	EndIf
+
+	Call  SpeakToNpc ( 0C 00040006 00040001 00000000 0B ~String:parakarry_2001_ending_1 )
+
+	If *MF_KooperChosen == .False
+		Call  SpeakToNpc ( 06 0002000D 00020003 00000000 0C ~String:kooper_response_2001_ending )
+		Wait 10`
+	EndIf
+	If *MF_BombetteChosen == .False
+		Call  SpeakToNpc ( 07 0003000E 00030003 00000000 0C ~String:bombette_response_2001_ending )
+		Wait 10`
+	EndIf
+	If *MF_WattChosen == .False
+		Call  SpeakToNpc ( 0A 00060004 00060001 00000000 0C ~String:watt_response_2001_ending )
+		Wait 10`
+	EndIf
+	If *MF_SushieChosen == .False
+		Call  SpeakToNpc ( 0B 00070004 00070001 00000000 0C ~String:sushie_response_2001_ending )
+		Wait 10`
+	EndIf
+
+	Call  SpeakToPlayer ( 0C 00040006 00040001 00000000 ~String:parakarry_2001_ending_2 )
+	Call NpcFaceNpc ( 0C 06 0` )
+	Wait 15`
+	Call NpcFacePlayer ( 0C 0` )
+	Wait 25`
+	Call NpcFaceNpc ( 0C 06 0` )
+	Wait 10`
+	Call  NpcFlyTo      ( 0C  ~Vec3D:Pos_Parakarry_JumpAway  60`  -10` .Easing:Linear )
+
+	If *MF_KooperChosen == .False
+		Call SetNpcJumpscale ( 06 *Fixed[1.0] )
+		Call PlaySound ( .Sound:NpcJump )
+		Call NpcJump0 ( 07 ~Vec3D:Pos_Kooper_JumpAway 25` )
+	EndIf
+
+	If *MF_BombetteChosen == .False
+		Call SetNpcJumpscale ( 07 *Fixed[1.0] )
+		Call PlaySound ( .Sound:NpcJump )
+		Call NpcJump0 ( 07 ~Vec3D:Pos_Bombette_JumpAway 25` )
+	EndIf
+
+	If *MF_WattChosen == .False
+		Call SetNpcJumpscale ( 0A *Fixed[1.0] )
+		Call PlaySound ( .Sound:NpcJump )
+		Call NpcJump0 ( 0A ~Vec3D:Pos_Watt_JumpAway 25` )
+	EndIf
+
+	If *MF_SushieChosen == .False
+		Call SetNpcJumpscale ( 0B *Fixed[1.0] )
+		Call PlaySound ( .Sound:NpcJump )
+		Call NpcJump0 ( 0B ~Vec3D:Pos_Sushie_JumpAway 25` )
+	EndIf
+
+	Call GotoMap ( "nye_01" 0 )
+	Wait 300`
+
+	Return
+	End
 }

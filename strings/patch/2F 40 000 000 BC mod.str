@@ -3,7 +3,7 @@
 [Style Left]
 Hey! What are you doing[BR]
 there?[BR]
-[Wait][END]
+[Wait][End]
 }
 
 #message:2F:(nye_00_cutscene_1)
@@ -16,14 +16,14 @@ Those badges are very [BR]
 important to our celebration.[BR]
 Don't even think about[BR]
 stealing one or we will get you![BR]
-[Wait][END]
+[Wait][End]
 }
 
 #message:2F:(nye_00_cutscene_2)
 {
 [Style Left]
 What did we say?! Go, at him![BR]
-[Wait][END]
+[Wait][End]
 }
 
 #message:2F:(nye_00_ice_jump)
@@ -33,7 +33,7 @@ Take and equip [Color:07]Ice Jump[Color:00]?[BR]
 Mario stomps on a single enemy[BR]
 using ice power.[BR]
 Uses 2 FP and 1 BP.[BR]
-[Yield][END]
+[Yield][End]
 }
 
 #message:2F:(nye_00_flame_smash)
@@ -43,7 +43,7 @@ Take and equip [Color:07]Flame Smash[Color:00]?[BR]
 Hammers an enemy using fire[BR]
 power.[BR]
 Uses 2 FP and 1 BP.[BR]
-[Yield][END]
+[Yield][End]
 }
 
 #message:2F:(nye_badge_choice)
@@ -59,12 +59,12 @@ Uses 2 FP and 1 BP.[BR]
 {
 [Style Left]
 Oh, an intruder! I was worried[BR]
-I would have to spend this[BR]
+I would have to spEnd this[BR]
 New Years alone...[BR]
 [Wait][Next]
 Your company tonight will[BR]
 be fun.
-[Wait][END]
+[Wait][End]
 }
 
 #message:2F:(nye_02_hp_batch)
@@ -76,7 +76,7 @@ Take [Color:07]1 Super Shroom[Color:00] and[BR]
 [Color:07]Super Shroom[Color:00] heals 10 HP.[BR]
 [Color:07]Fried Shroom[Color:00] heals 6 HP[BR]
 and 2 FP.[BR]
-[Yield][END]
+[Yield][End]
 }
 
 
@@ -89,7 +89,7 @@ Take [Color:07]1 Lemon Candy[Color:00] and[BR]
 [Color:07]Lemon Candy[Color:00] heals 5 HP[BR]
 and 15 FP.[BR]
 [Color:07]Boiled Egg[Color:00] heals 8 HP and FP.[BR]
-[Yield][END]
+[Yield][End]
 }
 
 
@@ -102,7 +102,7 @@ Take [Color:07]1 Honey Super[Color:00] and[BR]
 [Color:07]Honey Super[Color:00] heals 10 HP[BR]
 and 5 FP.[BR]
 [Color:07]Egg Missile[Color:00] deals 8 Damage.[BR]
-[Yield][END]
+[Yield][End]
 }
 
 
@@ -116,7 +116,7 @@ Take [Color:07]1 Snowman Doll[Color:00] and[BR]
 Damage to all enemies.[BR]
 [Color:07]Thunder Rage[Color:00] deals 5 Electric[BR]
 Damage to all enemies.[BR]
-[Yield][END]
+[Yield][End]
 }
 
 #message:2F:(nye_item_choice)
@@ -200,7 +200,7 @@ Take and equip [Color:07]Damage Dodge[Color:00]?[BR]
 If you do the action command,[BR]
 decreases Mario's damage by 1.[BR]
 Uses 3 BP.[BR]
-[Yield][END]
+[Yield][End]
 }
 
 #message:2F:(nye_04_quake_hammer)
@@ -210,14 +210,14 @@ Take and equip [Color:07]Power Quake[Color:00]?[BR]
 Greatly damages all enemies on[BR]
 the ground or ceiling.[BR]
 Uses 4 FP and 2 BP.[BR]
-[Yield][END]
+[Yield][End]
 }
 
 #message:2F:(nye_04_life_shroom)
 {
 [Style Inspect]
 Take [Color:07]1 Life Shroom[Color:00]?[BR]
-[Yield][END]
+[Yield][End]
 }
 
 #message:2F:(nye_04_chill_out)
@@ -227,14 +227,14 @@ Hey Mario! I can give you[BR]
 [Color:20]Chill Out[Color:0A]. If it works, will[BR]
 briefly lower enemy's attack[BR]
 power by [Color:20]2[Color:0A]. Uses 2 SP.[BR]
-[Yield][END]
+[Yield][End]
 }
 
 #message:2F:(nye_04_chill_out_2)
 {
 [Style Inspect]
 Mario gained [Color:07]Chill Out[Color:00]!
-[Wait][END]
+[Wait][End]
 }
 
 #message:2F:(nye_04_bowser)
@@ -255,7 +255,7 @@ Mmmmm, the nostalgia.[BR]
 [Wait][Next]
 Anyway, now that you're here,[BR]
 why don't we fight?[BR]
-[Wait][END]
+[Wait][End]
 }
 
 #message:2F:(kmr_30_credits)
@@ -279,24 +279,24 @@ drawing the logos each era.[Wait][End]
 #message:2F:(kooper1)
 {
 [Style Right]Mario, what's going on?
-[Wait][END]
+[Wait][End]
 }
 
 #message:2F:(kooper2)
 {
 [Style Right]Oh, I guess that makes sense.[BR]
-Let's go, then.[Wait][END]
+Let's go, then.[Wait][End]
 }
 
 #message:2F:(bombette1)
 {
 [Style Right]Mario, you seem upset.[BR]
-Anything we can do to help?[Wait][END]
+Anything we can do to help?[Wait][End]
 }
 
 #message:2F:(bombette2)
 {
-[Style Right]I see! Let's go, then![Wait][END]
+[Style Right]I see! Let's go, then![Wait][End]
 }
 
 #message:2F:(parakarry1)
@@ -312,88 +312,155 @@ atleast give it try![BR]
 {
 [Style Right]You just won't drop it, eh?[BR]
 Fine, I'll join you. Let's see what[BR]
-this is all about.[Wait][END]
+this is all about.[Wait][End]
 }
 
 #message:2F:(watt1)
 {
 [Style Right]Hi Mario![BR]
 Are you, um, okay?[BR]
-You look a little, um, red![Wait][END]
+You look a little, um, red![Wait][End]
 }
 
 #message:2F:(watt2)
 {
 [Style Right]Oh! We gotta do something about[BR]
-that! I'll help you, Mario![Wait][END]
+that! I'll help you, Mario![Wait][End]
 }
 
 #message:2F:(sushie1)
 {
 [Style Right]Mario, you're acting strange.[BR]
-Is everything alright?[Wait][END]
+Is everything alright?[Wait][End]
 }
 
 #message:2F:(sushie2)
 {
 [Style Right]Oh, what a troubling situation![BR]
-Let me help![Wait][END]
+Let me help![Wait][End]
 }
 
 #message:2F:(recruitKooper)
 {
-[Style Inspect]Recruit [Color:07]Kooper[Color:0]?[Yield][END]
+[Style Inspect]Recruit [Color:07]Kooper[Color:0]?[Yield][End]
 }
 
 #message:2F:(recruitBombette)
 {
-[Style Inspect]Recruit [Color:07]Bombette[Color:0]?[Yield][END]
+[Style Inspect]Recruit [Color:07]Bombette[Color:0]?[Yield][End]
 }
 
 #message:2F:(recruitWatt)
 {
-[Style Inspect]Recruit [Color:07]Watt[Color:0]?[Yield][END]
+[Style Inspect]Recruit [Color:07]Watt[Color:0]?[Yield][End]
 }
 
 #message:2F:(recruitParakarry)
 {
-[Style Inspect]Recruit [Color:07]Parakarry[Color:0]?[Yield][END]
+[Style Inspect]Recruit [Color:07]Parakarry[Color:0]?[Yield][End]
 }
 
 #message:2F:(recruitSushie)
 {
-[Style Inspect]Recruit [Color:07]Sushie[Color:0]?[Yield][END]
+[Style Inspect]Recruit [Color:07]Sushie[Color:0]?[Yield][End]
 }
 
 #message:2F:(TheRestAttack)
 {
 [Style Right]Woah, Mario, calm down![BR]
-What are you doing?[Wait][END]
+What are you doing?[Wait][End]
 }
 
 #message:2F:(KooperJoined)
 {
-[Style Inspect][Color:07]Kooper[Color:0] joined the party![Wait][END]
+[Style Inspect][Color:07]Kooper[Color:0] joined the party![Wait][End]
 }
 
 #message:2F:(BombetteJoined)
 {
-[Style Inspect][Color:07]Bombette[Color:0] joined the party![Wait][END]
+[Style Inspect][Color:07]Bombette[Color:0] joined the party![Wait][End]
 }
 
 #message:2F:(ParakarryJoined)
 {
-[Style Inspect][Color:07]Parakarry[Color:0] joined the party![Wait][END]
+[Style Inspect][Color:07]Parakarry[Color:0] joined the party![Wait][End]
 }
 
 #message:2F:(WattJoined)
 {
-[Style Inspect][Color:07]Watt[Color:0] joined the party![Wait][END]
+[Style Inspect][Color:07]Watt[Color:0] joined the party![Wait][End]
 }
 
 #message:2F:(SushieJoined)
 {
-[Style Inspect][Color:07]Sushie[Color:0] joined the party![Wait][END]
+[Style Inspect][Color:07]Sushie[Color:0] joined the party![Wait][End]
 }
 
+#message:2F:(parakarry_2001_ending_1)
+{
+[Style Right]
+We did what we can...[BR]
+Hey guys, wanna go to[BR]
+Koopa Koot's place?[BR]
+[Wait][Next]
+He invited me to play cards when[BR]
+I brought him his mail earlier.[Pause:10][BR]
+I bet he wouldn't mind some[BR]
+additional company.[BR]
+[Wait][End]
+}
 
+#message:2F:(kooper_response_2001_ending)
+{
+[Style Right]
+Sure, I haven't played him in[BR]
+a while.[BR]
+[Wait][End]
+}
+
+#message:2F:(bombette_response_2001_ending)
+{
+[Style Right]
+Absolutely![Pause:10] It's always a blast[BR]
+playing with him.[BR]
+[Wait][End]
+}
+
+#message:2F:(watt_response_2001_ending)
+{
+[Style Right]
+Yeah, that sounds fun![BR]
+[Wait][End]
+}
+
+#message:2F:(sushie_response_2001_ending)
+{
+[Style Right]
+Been a while since I played at[BR]
+all...[Pause:10] But sure! That seems fun.[BR]
+[Wait][End]
+}
+
+#message:2F:(parakarry_2001_ending_2)
+{
+[Style Right]
+Alright, then let's get going.[Pause:10][BR]
+Mario, I hope you get better.[BR]
+[Wait][End]
+}
+
+#message:2F:(partner_map_tattles_male)
+{
+[Style Right]
+What are you asking me for?[BR]
+You know him better than I do![BR]
+[Wait][End]
+}
+
+#message:2F:(partner_map_tattles_female)
+{
+[Style Right]
+What are you asking me for?[BR]
+You know her better than I do![BR]
+[Wait][End]
+}
