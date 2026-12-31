@@ -1,3 +1,17 @@
+#new:Function $Function_Api_RecruitPartner {
+	% get partner from arg
+	LW S0, 000C (A0)
+	LW S0, 0000 (S0)
+	LI S1, 8010F2A4 % 8010F290[14]
+	SLL S0, S0, 3 % multiply S0 by 8 (size of partner data)
+	ADD S1, S0, S1
+	LI S2, 1 % enable, and also rank super
+	SB S2, 0000 (S1) % enable
+	SB S2, 0001 (S1) % super rank
+	JR RA
+	ORI V0, R0, 2
+}
+
 @ $Script_8024FD70
 {
 	Call  DisablePlayerInput    ( .True )
@@ -379,6 +393,7 @@
 }
 
 @ $Script_Main {
+	Call ModifyColliderFlags (0 ~Collider:PartnerChooseCollider 00010000)
 	% give starting stats
     If *MF_StatsGiven == .False
         Set *GF_Tutorial_SaveBlock .True
@@ -429,7 +444,10 @@
 	Call  EnableGroup   ( ~Model:g100 .False )
 	Exec  $Script_80246794
 	Exec  $Script_8024721C
-	Exec  $Script_80244228
+	Call GetEntryID (*Var0)
+	If *Var0 < ~Entry:Entry7
+  		Exec  $Script_80244228
+    EndIf
 	Exec  $Script_80245638
 	If  *GB_StoryProgress  <  .Story:Epilogue % 60
 		Exec  $Script_8024A3A0
@@ -475,9 +493,9 @@
 			Exec  $Script_8024FD70_DUPE_FOR_2001
 			Wait  5`
 		Case  ==  ~Entry:Entry7 % MARIO HATES 2001 - PARTNERS ARRIVE
-			Call DisablePlayerInput ( .True )
 			Call  EnableGroup   ( ~Model:g94 .False )             
-            Call  EnableGroup   ( ~Model:g100 .True )
+            Call  EnableGroup   ( ~Model:g100 .False )
+			Call ModifyColliderFlags (1 ~Collider:PartnerChooseCollider 00010000)
 			Call EnableModel ( ~Model:PrehistoricHills .False )
 			Call EnableModel ( ~Model:Dino_Imprint .False )
 			Call SetCamSpeed ( .Cam:Default *Fixed[200.00] )
@@ -487,7 +505,6 @@
 			Call  SetCamDistance    ( .Cam:Default  450` )
             Call  PanToTarget   ( .Cam:Default 00000000 00000001 )
 			% PUT YO CUTSCENE HERE, FISH!
-
 	EndSwitch
 	Return
 	End
@@ -760,4 +777,214 @@
 	Call InterpPlayerYaw ( 127` 0` )
 	Return
 	End
+}
+
+#new:NpcSettings $NpcSettings_80243D14
+{
+	00000000 00180018 00000000 00000000 00000000 00000000 00000000 00000000
+	00000000 00000000 00630000
+}
+
+#new:ExtraAnimationList $ExtraAnimationList_80243F54
+{
+	00020000 00020003 FFFFFFFF
+}
+
+#new:ExtraAnimationList $ExtraAnimationList_80243F60
+{
+	00030000 00030003 FFFFFFFF
+}
+
+#new:ExtraAnimationList $ExtraAnimationList_80243F84
+{
+	00060000 00060001 FFFFFFFF
+}
+
+#new:ExtraAnimationList $ExtraAnimationList_80243F90
+{
+	00070000 00070001 FFFFFFFF
+}
+
+#new:Script $Script_Interact_Kooper {
+  	Call  SpeakToPlayer ( .Npc:Self 0002000D 00020003 00000000 ~String:kooper1 )
+	Call  ShowMessageAtScreenPos (~String:recruitKooper 160` 40`)
+	Call  ShowChoice ( 001E0004 )
+	Call  CloseMessage ()
+    If *Var0 == 0`
+		Wait 5`
+		Call  SetPlayerAnimation ( 00080007 )
+		Call  SpeakToPlayer ( .Npc:Self 0002000D 00020003 00000000 ~String:kooper2 )
+		Call  $Function_Api_RecruitPartner ( .Partner:Kooper )
+		Call  ShowMessageAtScreenPos (~String:KooperJoined 160` 40` )
+    EndIf
+	Return
+	End
+}
+
+#new:Script $Script_Interact_Bombette {
+  	Call  SpeakToPlayer ( .Npc:Self 0003000E 00030003 00000000 ~String:bombette1 )
+	Call  ShowMessageAtScreenPos (~String:recruitBombette 160` 40`)
+	Call  ShowChoice ( 001E0004 )
+	Call  CloseMessage ()
+    If *Var0 == 0`
+		Wait 5`
+		Call  SetPlayerAnimation ( 00080007 )
+		Call  SpeakToPlayer ( .Npc:Self 0003000E 00030003 00000000 ~String:bombette2 )
+		Call  $Function_Api_RecruitPartner ( .Partner:Bombette )
+		Call  ShowMessageAtScreenPos (~String:BombetteJoined 160` 40` )
+    EndIf
+	Return
+	End
+}
+
+#new:Script $Script_Interact_Parakarry {
+  	Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry1 )
+	Call  ShowMessageAtScreenPos (~String:recruitParakarry 160` 40`)
+	Call  ShowChoice ( 001E0004 )
+	Call  CloseMessage ()
+    If *Var0 == 0`
+		Wait 5`
+		Call  SetPlayerAnimation ( 00080007 )
+		Call  SpeakToPlayer ( .Npc:Self 00040006 00040001 00000000 ~String:parakarry2 )
+		Call  $Function_Api_RecruitPartner ( .Partner:Parakarry )
+		Call  ShowMessageAtScreenPos (~String:ParakarryJoined 160` 40` )
+    EndIf
+	Return
+	End
+}
+
+#new:Script $Script_Interact_Watt {
+  	Call  SpeakToPlayer ( .Npc:Self 00060004 00060001 00000000 ~String:watt1 )
+	Call  ShowMessageAtScreenPos (~String:recruitWatt 160` 40`)
+	Call  ShowChoice ( 001E0004 )
+	Call  CloseMessage ()
+    If *Var0 == 0`
+		Wait 5`
+		Call  SetPlayerAnimation ( 00080007 )
+		Call  SpeakToPlayer ( .Npc:Self 00060004 00060001 00000000 ~String:watt2 )
+		Call  $Function_Api_RecruitPartner ( .Partner:Watt )
+		Call  ShowMessageAtScreenPos (~String:WattJoined 160` 40` )
+    EndIf
+	Return
+	End
+}
+
+#new:Script $Script_Interact_Sushie {
+  	Call  SpeakToPlayer ( .Npc:Self 00070004 00070001 00000000 ~String:sushie1 )
+	Call  ShowMessageAtScreenPos (~String:recruitSushie 160` 40`)
+	Call  ShowChoice ( 001E0004 )
+	Call  CloseMessage ()
+    If *Var0 == 0`
+		Wait 5`
+		Call  SetPlayerAnimation ( 00080007 )
+		Call  SpeakToPlayer ( .Npc:Self 00070004 00070001 00000000 ~String:sushie2 )
+		Call  $Function_Api_RecruitPartner ( .Partner:Sushie )
+		Call  ShowMessageAtScreenPos (~String:SushieJoined 160` 40` )
+    EndIf
+	Return
+	End
+}
+
+#new:Script $Script_Init_Kooper {
+	Call GetEntryID (*Var0)
+	If *Var0 < ~Entry:Entry7
+		Call SetNpcPos (.Npc:Self 0 -1000` 0 )
+		Return
+	EndIf
+	Call BindNpcInteract ( .Npc:Self $Script_Interact_Kooper )
+	Return
+	End
+}
+
+#new:Script $Script_Init_Bombette {
+	Call GetEntryID (*Var0)
+	If *Var0 < ~Entry:Entry7
+		Call SetNpcPos (.Npc:Self 0 -1000` 0 )
+		Return
+	EndIf
+	Call BindNpcInteract ( .Npc:Self $Script_Interact_Bombette )
+	Return
+	End
+}
+
+#new:Script $Script_Init_Parakarry {
+	Call GetEntryID (*Var0)
+	If *Var0 < ~Entry:Entry7
+		Call SetNpcPos (.Npc:Self 0 -1000` 0 )
+		Return
+	EndIf
+	Call SetNpcPos (.Npc:Self ~Vec3d:Parakarry)
+	Call BindNpcInteract ( .Npc:Self $Script_Interact_Parakarry )
+	Return
+	End
+}
+
+#new:Script $Script_Init_Watt {
+	Call GetEntryID (*Var0)
+	If *Var0 < ~Entry:Entry7
+		Call SetNpcPos (.Npc:Self 0 -1000` 0 )
+		Return
+	EndIf
+	Call BindNpcInteract ( .Npc:Self $Script_Interact_Watt )
+	Return
+	End
+}
+
+#new:Script $Script_Init_Sushie {
+	Call GetEntryID (*Var0)
+	If *Var0 < ~Entry:Entry7
+		Call SetNpcPos (.Npc:Self 0 -1000` 0 )
+		Return
+	EndIf
+	Call BindNpcInteract ( .Npc:Self $Script_Interact_Sushie )
+	Return
+	End
+}
+
+#new:NpcGroup $NpcGroup_Partners
+{
+	00000006 $NpcSettings_80243D14 ~Vec3f:Kooper % 225 0 225
+	00002D09 $Script_Init_Kooper 00000000 00000000 0000010E
+	~NoDrops
+	~Movement:Kooper
+	~AnimationTable:Kooper % .Sprite:WorldKooper
+	00000000 00000000 $ExtraAnimationList_80243F54 00000000 % no tattle string
+	%
+	% $NpcGroup_802449F4[3E0]
+	00000007 $NpcSettings_80243D14 ~Vec3f:Bombette % 270 0 115
+	00002D09 $Script_Init_Bombette 00000000 00000000 0000010E
+	~NoDrops
+	~Movement:Bombette
+	~AnimationTable:Bombette % .Sprite:WorldBombette
+	00000000 00000000 $ExtraAnimationList_80243F60 00000000 % no tattle string
+	%
+	% $NpcGroup_802449F4[9B0]
+	0000000A $NpcSettings_80243D14 ~Vec3f:Watt % -235 0 85
+	00002D09 $Script_Init_Watt 00000001 00000000 0000005A
+	~NoDrops
+	~Movement:Watt
+	~AnimationTable:Watt % .Sprite:WorldWatt
+	00000000 00000000 $ExtraAnimationList_80243F84 00000000 % no tattle string
+	%
+	% $NpcGroup_802449F4[BA0]
+	0000000B $NpcSettings_80243D14 ~Vec3f:Sushie % -190 0 50
+	00002D09 $Script_Init_Sushie 00000000 00000000 0000005A
+	~NoDrops
+	~Movement:Sushie
+	~AnimationTable:Sushie % .Sprite:WorldSushie
+	00000000 00000000 $ExtraAnimationList_80243F90 00000000 % no tattle string
+	%
+	00000000 $NpcSettings_80243D14 ~Vec3f:NPC_WorldParakarry_00 % 0 -1000 0
+	00002D09 $Script_Init_Parakarry 00000000 00000000 0000005A
+	~NoDrops
+	~Movement:NPC_WorldParakarry_00
+	~AnimationTable:NPC_WorldParakarry_00 % .Sprite:WorldParakarry
+	00000000 00000000 00000000 00000000 % no tattle string
+	%
+}
+
+@ $NpcGroupList_8024A88C {
+	00000002 $NpcGroup_8024A4AC 00000000
+	00000005 $NpcGroup_Partners 00000000
+	00000000 00000000 00000000
 }

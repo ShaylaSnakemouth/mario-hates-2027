@@ -258,3 +258,121 @@ Shyblookster137 for helping with[BR]
 drawing the logos each era.[Wait][End]
 }
 
+#message:2F:(kooper1)
+{
+[Style Right]Mario, what's going on?
+[Wait][END]
+}
+
+#message:2F:(kooper2)
+{
+[Style Right]Oh, I guess that makes sense.[BR]
+Let's go, then.[Wait][END]
+}
+
+#message:2F:(bombette1)
+{
+[Style Right]Mario, you seem upset.[BR]
+Anything we can do to help?[Wait][END]
+}
+
+#message:2F:(bombette2)
+{
+[Style Right]I see! Let's go, then![Wait][END]
+}
+
+#message:2F:(parakarry1)
+{
+[Style Right]Well, Mario, feeling better?
+[Wait][END]
+}
+
+#message:2F:(parakarry2)
+{
+[Style Right]You just won't drop it, eh?[BR]
+Fine, I'll join you. Let's see what[BR]
+this is all about.[Wait][END]
+}
+
+#message:2F:(watt1)
+{
+[Style Right]Hi Mario![BR]
+Are you, um, okay?[BR]
+You look a little, um, red![Wait][END]
+}
+
+#message:2F:(watt2)
+{
+[Style Right]Oh! We gotta do something about[BR]
+that! I'll help you, Mario![Wait][END]
+}
+
+#message:2F:(sushie1)
+{
+[Style Right]Mario, you're acting strange.[BR]
+Is everything alright?[Wait][END]
+}
+
+#message:2F:(sushie2)
+{
+[Style Right]Oh, what a troubling situation![BR]
+Let me help![Wait][END]
+}
+
+#message:2F:(recruitKooper)
+{
+[Style Inspect]Recruit [Color:07]Kooper[Color:0]?[Yield][END]
+}
+
+#message:2F:(recruitBombette)
+{
+[Style Inspect]Recruit [Color:07]Bombette[Color:0]?[Yield][END]
+}
+
+#message:2F:(recruitWatt)
+{
+[Style Inspect]Recruit [Color:07]Watt[Color:0]?[Yield][END]
+}
+
+#message:2F:(recruitParakarry)
+{
+[Style Inspect]Recruit [Color:07]Parakarry[Color:0]?[Yield][END]
+}
+
+#message:2F:(recruitSushie)
+{
+[Style Inspect]Recruit [Color:07]Sushie[Color:0]?[Yield][END]
+}
+
+#message:2F:(TheRestAttack)
+{
+[Style Right]Woah, Mario, calm down![BR]
+What are you doing?[Wait][END]
+}
+
+#message:2F:(KooperJoined)
+{
+[Style Inspect][Color:07]Kooper[Color:0] joined the party![Wait][END]
+}
+
+#message:2F:(BombetteJoined)
+{
+[Style Inspect][Color:07]Bombette[Color:0] joined the party![Wait][END]
+}
+
+#message:2F:(ParakarryJoined)
+{
+[Style Inspect][Color:07]Parakarry[Color:0] joined the party![Wait][END]
+}
+
+#message:2F:(WattJoined)
+{
+[Style Inspect][Color:07]Watt[Color:0] joined the party![Wait][END]
+}
+
+#message:2F:(SushieJoined)
+{
+[Style Inspect][Color:07]Sushie[Color:0] joined the party![Wait][END]
+}
+
+
