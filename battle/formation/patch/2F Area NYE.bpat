@@ -960,7 +960,6 @@
             Call UseIdleAnimation ( .Actor:Self .True )
             Return
     EndSwitch
-    Wait 2`
     Call RemoveEffect ( *BlurEffect )
     Call EnemyDamageTarget ( .Actor:Self *Var0 ~Flags:DamageType:Fire 0 0 3` 20 )
     Call EnableIdleScript  ( .Actor:Self 00000001 )
