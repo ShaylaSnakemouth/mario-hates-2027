@@ -301,8 +301,11 @@ Anything we can do to help?[Wait][END]
 
 #message:2F:(parakarry1)
 {
-[Style Right]Well, Mario, feeling better?
-[Wait][END]
+[Style Right]
+Well, Mario, maybe talking to the[BR]
+others will help you?[Pause:10] You should[BR]
+atleast give it try![BR]
+[Wait][End]
 }
 
 #message:2F:(parakarry2)
