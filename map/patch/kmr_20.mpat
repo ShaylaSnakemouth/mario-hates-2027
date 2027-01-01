@@ -510,6 +510,7 @@
             Call  SetCamPitch   ( .Cam:Default *Fixed[15.0] *Fixed[-14.0] )
 			Call  SetCamDistance    ( .Cam:Default  450` )
             Call  PanToTarget   ( .Cam:Default 00000000 00000001 )
+			Call SetMusicTrack (0 .Song:MarioBrosHouse 0 8)
 			% PUT YO CUTSCENE HERE, FISH!
 	EndSwitch
 	Return
